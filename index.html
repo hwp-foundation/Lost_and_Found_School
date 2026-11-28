@@ -12,96 +12,57 @@
 
     <style>
         :root {
-            --primary: #6366F1;
-            --primary-dark: #4F46E5;
-            --primary-light: #818CF8;
-            --primary-50: #EEF2FF;
-            --primary-100: #E0E7FF;
-            --success: #10B981;
-            --success-dark: #059669;
-            --success-50: #ECFDF5;
-            --success-100: #D1FAE5;
-            --danger: #EF4444;
-            --danger-dark: #DC2626;
-            --danger-50: #FEF2F2;
-            --danger-100: #FEE2E2;
-            --warning: #F59E0B;
-            --warning-dark: #D97706;
-            --warning-50: #FFFBEB;
-            --warning-100: #FEF3C7;
-            --pending-purple: #8B5CF6;
-            --pending-purple-dark: #7C3AED;
-            --admin-gold: #FFD700;
-            --student-blue: #3B82F6;
-            --teacher-red: #DC2626;
-            --bg: #F8FAFC;
-            --card: #FFFFFF;
-            --text: #0F172A;
-            --text-secondary: #475569;
-            --text-muted: #94A3B8;
-            --border: #E2E8F0;
-            --border-light: #F1F5F9;
-            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-            --radius: 12px;
-            --radius-lg: 16px;
-            --radius-xl: 24px;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --primary: #6366F1; --primary-dark: #4F46E5; --primary-light: #818CF8;
+            --primary-50: #EEF2FF; --primary-100: #E0E7FF;
+            --success: #10B981; --success-dark: #059669; --success-50: #ECFDF5; --success-100: #D1FAE5;
+            --danger: #EF4444; --danger-dark: #DC2626; --danger-50: #FEF2F2; --danger-100: #FEE2E2;
+            --warning: #F59E0B; --warning-dark: #D97706; --warning-50: #FFFBEB; --warning-100: #FEF3C7;
+            --pending-purple: #8B5CF6; --pending-purple-dark: #7C3AED;
+            --admin-gold: #FFD700; --student-blue: #3B82F6; --teacher-red: #DC2626;
+            --bg: #F8FAFC; --card: #FFFFFF;
+            --text: #0F172A; --text-secondary: #475569; --text-muted: #94A3B8;
+            --border: #E2E8F0; --border-light: #F1F5F9;
+            --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+            --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.25);
+            --radius: 12px; --radius-lg: 16px; --radius-xl: 24px;
+            --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+            --transition-fast: all 0.2s cubic-bezier(0.4,0,0.2,1);
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body { 
-            font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif; 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
-            color: var(--text); 
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            user-select: none;
-            -webkit-user-select: none;
-            overflow-x: hidden;
-        }
-        
+        body { font-family: 'Prompt', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; overflow-x: hidden; }
         .hidden { display: none !important; }
-        .fade-in { animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .fade-in { animation: fadeIn 0.4s cubic-bezier(0.4,0,0.2,1); }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
         @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes bounceIn { 0% { opacity: 0; transform: scale(0.3); } 50% { opacity: 1; transform: scale(1.05); } 70% { transform: scale(0.9); } 100% { transform: scale(1); } }
         @keyframes zoomIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
-
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: var(--border-light); border-radius: 4px; }
         ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 
-        /* ===== AUTH PAGE ===== */
         #page-auth { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
-        .auth-box { width: 100%; max-width: 520px; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(20px); padding: 40px; border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .auth-box { width: 100%; max-width: 520px; background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); padding: 40px; border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); border: 1px solid rgba(255,255,255,0.2); }
         .auth-header { text-align: center; margin-bottom: 28px; }
         .auth-logo { width: 96px; height: 96px; border-radius: 50%; object-fit: contain; margin-bottom: 18px; box-shadow: var(--shadow-lg); padding: 10px; background: white; border: 3px solid var(--primary-light); transition: var(--transition); }
         .auth-logo:hover { transform: scale(1.05); }
         .auth-header h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
         .auth-header p { color: var(--text-secondary); font-size: 14px; }
-        
         .form-group { margin-bottom: 16px; }
         .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 13px; color: var(--text); }
         .form-group label .req { color: var(--danger); }
         .form-control { width: 100%; padding: 12px 16px; border: 2px solid var(--border); border-radius: var(--radius); font-family: inherit; font-size: 14px; transition: var(--transition); background: white; resize: none; user-select: text; -webkit-user-select: text; }
-        .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
-        .form-control.error { border-color: var(--danger); }
+        .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(99,102,241,0.1); }
         textarea.form-control { min-height: 90px; max-height: 300px; }
         .field-hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
         .field-hint.warn { color: var(--warning-dark); }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        
-        /* Role Selector */
+
         .role-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
         .role-option { position: relative; cursor: pointer; }
         .role-option input { position: absolute; opacity: 0; }
@@ -114,7 +75,6 @@
         .role-option input[value="teacher"]:checked + .role-option-card { border-color: var(--teacher-red); background: #FEF2F2; }
         .role-option input[value="teacher"]:checked + .role-option-card i, .role-option input[value="teacher"]:checked + .role-option-card .role-name { color: var(--teacher-red); }
         .role-option-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-
         .pending-notice { background: linear-gradient(135deg, #F5F3FF, #EDE9FE); border: 2px solid var(--pending-purple); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 18px; font-size: 13px; color: #5B21B6; display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
         .pending-notice i { font-size: 20px; color: var(--pending-purple); margin-top: 2px; }
 
@@ -135,7 +95,6 @@
         .btn-sm { padding: 9px 14px; font-size: 12px; width: auto; }
         .btn-guest { background: linear-gradient(135deg, #9CA3AF, #6B7280); color: white; margin-top: 10px; }
         .btn-guest:hover { transform: translateY(-2px); }
-        
         .auth-switch { text-align: center; margin-top: 18px; font-size: 13px; color: var(--text-secondary); }
         .auth-switch a { color: var(--primary); font-weight: 600; cursor: pointer; text-decoration: none; }
         .auth-switch a:hover { text-decoration: underline; }
@@ -143,7 +102,6 @@
         .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
         .auth-divider span { padding: 0 12px; }
 
-        /* ===== APP ===== */
         #app-container { display: flex; flex-direction: column; min-height: 100vh; }
         .top-header { background: linear-gradient(135deg, #D4A373 0%, #BC8A5F 100%); padding: 16px 32px; box-shadow: var(--shadow-lg); display: flex; align-items: center; justify-content: space-between; gap: 16px; position: sticky; top: 0; z-index: 100; }
         .header-left { display: flex; align-items: center; gap: 16px; }
@@ -163,7 +121,6 @@
         .nav-btn.active { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; box-shadow: 0 4px 12px rgba(99,102,241,0.3); }
         .nav-btn i { font-size: 18px; width: 24px; }
         .nav-btn.disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
-
         .main-content { flex: 1; padding: 32px; overflow-y: auto; }
         .page-header { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; }
         .back-btn { background: white; border: 2px solid var(--border); width: 46px; height: 46px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); box-shadow: var(--shadow); color: var(--text); }
@@ -177,7 +134,6 @@
         .user-name { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
         .user-nickname { font-size: 15px; color: var(--primary); font-weight: 600; margin-bottom: 4px; }
         .user-email { color: var(--text-secondary); font-size: 14px; margin-bottom: 8px; }
-        
         .role-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
         .role-badge.student { background: linear-gradient(135deg, var(--student-blue), #2563EB); color: white; }
         .role-badge.teacher { background: linear-gradient(135deg, var(--teacher-red), #B91C1C); color: white; }
@@ -186,7 +142,7 @@
         .role-badge.pending { background: linear-gradient(135deg, var(--pending-purple), var(--pending-purple-dark)); color: white; }
 
         .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
-        .stat-card { background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); padding: 24px; border-radius: var(--radius-lg); border: 2px solid var(--border); box-shadow: var(--shadow); transition: var(--transition); cursor: pointer; position: relative; overflow: hidden; }
+        .stat-card { background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); padding: 24px; border-radius: var(--radius-lg); border: 2px solid var(--border); box-shadow: var(--shadow); transition: var(--transition); cursor: pointer; }
         .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
         .stat-value { font-size: 34px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
         .stat-label { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
@@ -237,7 +193,6 @@
         .modal-close { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text-muted); transition: var(--transition-fast); width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
         .modal-close:hover { color: var(--danger); background: var(--danger-50); }
 
-        /* ===== LIGHTBOX ===== */
         #lightbox-modal .modal-overlay { background: rgba(0,0,0,0.88); }
         .lightbox-inner { position: relative; max-width: 92vw; max-height: 88vh; display: flex; flex-direction: column; align-items: center; }
         .lightbox-img { max-width: 92vw; max-height: 78vh; object-fit: contain; border-radius: var(--radius); box-shadow: 0 0 60px rgba(0,0,0,0.6); animation: zoomIn 0.3s ease; }
@@ -245,7 +200,6 @@
         .lightbox-close { position: absolute; top: -52px; right: 0; background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.3); color: white; width: 44px; height: 44px; border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
         .lightbox-close:hover { background: var(--danger); border-color: var(--danger); transform: rotate(90deg); }
 
-        /* ===== ANNOUNCEMENT ===== */
         .announcement-section { background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); border: 2px solid var(--primary-light); border-radius: var(--radius-xl); padding: 32px; margin-bottom: 32px; box-shadow: var(--shadow-lg); }
         .announcement-section h3 { color: var(--primary-dark); margin-bottom: 24px; font-size: 22px; display: flex; align-items: center; gap: 12px; }
         .announcement-form-group { margin-bottom: 18px; }
@@ -274,7 +228,6 @@
         .status-badge.resolved { background: var(--success-100); color: var(--success-dark); }
         .status-badge.rejected { background: var(--danger-100); color: var(--danger-dark); }
 
-        /* Pending user cards in admin */
         .pending-user-card { background: linear-gradient(135deg, #F5F3FF, #EDE9FE); border: 2px solid var(--pending-purple); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 16px; box-shadow: var(--shadow); }
         .pending-user-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
         .pending-user-name { font-size: 18px; font-weight: 700; color: #5B21B6; }
@@ -282,13 +235,13 @@
         .pending-user-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-bottom: 16px; }
         .pending-user-field { background: white; padding: 10px 14px; border-radius: 8px; border: 1px solid #DDD6FE; }
         .pending-user-field .puf-label { font-size: 11px; color: var(--text-muted); }
-        .pending-user-field .puf-value { font-size: 13px; font-weight: 600; color: var(--text); word-break: break-all; }
+        .pending-user-field .puf-value { font-size: 13px; font-weight: 600; word-break: break-all; }
         .pending-user-actions { display: flex; gap: 10px; flex-wrap: wrap; }
         .pending-user-actions .btn { flex: 1; min-width: 120px; }
 
         .admin-report-card { background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); display: flex; flex-direction: column; border: 1px solid var(--border-light); }
         .admin-report-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
-        .admin-report-image { width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid var(--border-light); }
+        .admin-report-image { width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid var(--border-light); cursor: zoom-in; }
         .admin-report-content { padding: 24px; flex: 1; display: flex; flex-direction: column; }
         .admin-report-subject { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
         .admin-report-meta { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
@@ -297,21 +250,48 @@
         .admin-report-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
         .admin-report-actions .btn { flex: 1; min-width: 100px; }
 
-        .settings-section { margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
-        .settings-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-        .settings-title { font-size: 20px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
-        .settings-row { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
-        .settings-row .form-control { max-width: 380px; flex: 1; }
-
-        #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 12px; }
-        .toast { background: white; padding: 18px 24px; border-radius: var(--radius); box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 14px; min-width: 320px; border-left: 5px solid var(--primary); animation: slideIn 0.4s cubic-bezier(0.4,0,0.2,1); }
-        .toast.success { border-left-color: var(--success); }
-        .toast.error { border-left-color: var(--danger); }
-        .toast.warning { border-left-color: var(--warning); }
-        .toast.info { border-left-color: var(--primary); }
-
-        #loading-overlay { position: fixed; inset: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 9998; }
-        .spinner { width: 56px; height: 56px; border: 5px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
+        /* ===== NEW SETTINGS DESIGN ===== */
+        .settings-container { max-width: 780px; margin: 0 auto; }
+        .settings-hero { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; padding: 28px 32px; background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(238,242,255,0.98)); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); margin-bottom: 24px; position: relative; overflow: hidden; }
+        .settings-hero::before { content: ''; position: absolute; top: -40px; right: -40px; width: 160px; height: 160px; border-radius: 50%; background: linear-gradient(135deg, var(--primary-light), var(--primary)); opacity: 0.12; }
+        .settings-hero-avatar { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 4px solid white; box-shadow: var(--shadow-md); }
+        .settings-hero-info { flex: 1; min-width: 200px; }
+        .settings-hero-name { font-size: 22px; font-weight: 700; margin-bottom: 2px; }
+        .settings-hero-email { font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
+        .settings-tabs { display: flex; gap: 6px; background: var(--border-light); padding: 6px; border-radius: 14px; margin-left: auto; }
+        .settings-tab-btn { padding: 10px 20px; border: none; border-radius: 10px; background: transparent; font-family: inherit; font-weight: 600; font-size: 13px; cursor: pointer; color: var(--text-secondary); transition: var(--transition); display: flex; align-items: center; gap: 8px; }
+        .settings-tab-btn.active { background: white; color: var(--primary); box-shadow: var(--shadow-sm); }
+        .settings-tab-btn:not(.active):hover { color: var(--primary-dark); }
+        .settings-card { background: white; border-radius: var(--radius-xl); padding: 28px 32px; box-shadow: var(--shadow); margin-bottom: 20px; border: 1px solid var(--border-light); }
+        .settings-card-title { font-size: 17px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 12px; color: var(--text); }
+        .settings-card-title .st-icon { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: white; font-size: 15px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); box-shadow: 0 4px 10px rgba(99,102,241,0.3); }
+        .settings-card-title .st-icon.green { background: linear-gradient(135deg, var(--success), var(--success-dark)); box-shadow: 0 4px 10px rgba(16,185,129,0.3); }
+        .settings-card-title .st-icon.amber { background: linear-gradient(135deg, var(--warning), var(--warning-dark)); box-shadow: 0 4px 10px rgba(245,158,11,0.3); }
+        .settings-card-title .st-icon.red { background: linear-gradient(135deg, var(--danger), var(--danger-dark)); box-shadow: 0 4px 10px rgba(239,68,68,0.3); }
+        .settings-card-title .st-icon.purple { background: linear-gradient(135deg, var(--pending-purple), var(--pending-purple-dark)); box-shadow: 0 4px 10px rgba(139,92,246,0.3); }
+        .info-row { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: var(--radius); background: var(--border-light); margin-bottom: 12px; transition: var(--transition); flex-wrap: wrap; }
+        .info-row:hover { background: var(--primary-50); }
+        .info-row .ir-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; flex-shrink: 0; background: linear-gradient(135deg, var(--primary-light), var(--primary)); }
+        .info-row .ir-icon.blue { background: linear-gradient(135deg, #60A5FA, var(--student-blue)); }
+        .info-row .ir-icon.green { background: linear-gradient(135deg, #34D399, var(--success-dark)); }
+        .info-row .ir-icon.amber { background: linear-gradient(135deg, #FBBF24, var(--warning-dark)); }
+        .info-row .ir-icon.pink { background: linear-gradient(135deg, #F472B6, #DB2777); }
+        .info-row .ir-icon.teal { background: linear-gradient(135deg, #2DD4BF, #0D9488); }
+        .info-row .ir-body { flex: 1; min-width: 180px; }
+        .info-row .ir-label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .info-row .ir-input { width: 100%; padding: 10px 14px; border: 2px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 14px; background: white; transition: var(--transition); user-select: text; -webkit-user-select: text; }
+        .info-row .ir-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+        .info-row .ir-value { font-size: 14px; font-weight: 600; word-break: break-all; }
+        .info-row .btn { width: auto; flex-shrink: 0; }
+        .account-summary { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+        .account-chip { background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); border: 1px solid var(--primary-light); border-radius: var(--radius); padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+        .account-chip i { color: var(--primary); font-size: 18px; width: 20px; text-align: center; }
+        .account-chip .ac-label { font-size: 11px; color: var(--text-muted); }
+        .account-chip .ac-value { font-size: 13px; font-weight: 700; word-break: break-all; }
+        .avatar-settings { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .avatar-settings img { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary); box-shadow: var(--shadow-md); }
+        .danger-zone { border: 2px solid var(--danger-100); background: linear-gradient(135deg, var(--danger-50), white); }
+        .danger-zone .settings-card-title { color: var(--danger-dark); }
 
         .notification-page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; }
         .notification-actions-bar { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -358,12 +338,6 @@
         .user-detail-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; font-weight: 500; }
         .user-detail-value { font-size: 14px; font-weight: 600; word-break: break-all; }
 
-        .account-info-box { background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); border: 1px solid var(--primary-light); border-radius: var(--radius); padding: 16px; margin-top: 16px; }
-        .account-info-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
-        .account-info-item:last-child { margin-bottom: 0; }
-        .account-info-item i { color: var(--primary); width: 16px; }
-        .account-info-item span { color: var(--text-secondary); font-weight: 500; }
-
         .password-strength { margin-top: 8px; font-size: 12px; }
         .strength-bar { height: 4px; background: var(--border); border-radius: 2px; margin-top: 4px; overflow: hidden; }
         .strength-fill { height: 100%; transition: var(--transition); border-radius: 2px; }
@@ -372,12 +346,9 @@
         .strength-strong { background: var(--success); width: 100%; }
 
         .guest-banner { background: linear-gradient(135deg, var(--warning), var(--warning-dark)); color: white; padding: 12px 20px; border-radius: var(--radius); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-md); }
-        .guest-banner i { font-size: 20px; }
-        .guest-banner span { font-weight: 600; }
+        .guest-banner i { font-size: 20px; } .guest-banner span { font-weight: 600; }
         .pending-banner { background: linear-gradient(135deg, var(--pending-purple), var(--pending-purple-dark)); color: white; padding: 12px 20px; border-radius: var(--radius); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-md); }
-        .pending-banner i { font-size: 20px; }
-        .pending-banner span { font-weight: 600; }
-
+        .pending-banner i { font-size: 20px; } .pending-banner span { font-weight: 600; }
         .guest-settings-container { display: flex; justify-content: center; align-items: center; min-height: 400px; }
         .guest-logout-btn { max-width: 400px; width: 100%; }
 
@@ -412,14 +383,16 @@
             .avatar-large { width: 100px; height: 100px; }
             .user-name { font-size: 22px; }
             .items-grid { grid-template-columns: 1fr; }
-            .settings-row { flex-direction: column; align-items: stretch; }
-            .settings-row .form-control { max-width: 100%; }
             .view-toggle-container { flex-direction: column; }
             .announcement-actions { flex-direction: column; }
             .user-detail-grid { grid-template-columns: 1fr; }
             .modal-content { padding: 24px; width: 95%; }
             .auth-box { padding: 28px 20px; }
             .form-row { grid-template-columns: 1fr; }
+            .settings-hero { padding: 20px; }
+            .settings-tabs { margin-left: 0; width: 100%; }
+            .settings-tab-btn { flex: 1; justify-content: center; }
+            .info-row .btn { width: 100%; }
         }
         @media (max-width: 480px) {
             .btn { padding: 12px 18px; font-size: 13px; }
@@ -455,7 +428,6 @@
                 </button>
             </form>
 
-            <!-- ===== REGISTER FORM (NEW) ===== -->
             <form id="form-register" class="hidden fade-in">
                 <div class="role-selector">
                     <label class="role-option">
@@ -486,7 +458,6 @@
                     <input type="text" id="reg-realname" class="form-control" placeholder="เช่น เด็กชายสมชาย ใจดี" required>
                 </div>
 
-                <!-- Student only -->
                 <div id="reg-student-only">
                     <div class="form-group">
                         <label>ชื่อเล่น <span class="req">*</span></label>
@@ -572,13 +543,11 @@
                     <span>บัญชีของคุณอยู่ระหว่าง "กำลังยืนยัน" กรุณารอผู้ดูแลระบบอนุมัติก่อนใช้งาน</span>
                 </div>
 
-                <!-- HOME -->
                 <div id="page-home" class="page-section fade-in">
                     <div class="page-header"><h2 class="page-title">หน้าหลัก</h2></div>
                     <div class="card profile-card" id="home-profile-card"></div>
                 </div>
 
-                <!-- REPORT -->
                 <div id="page-report" class="page-section hidden fade-in">
                     <div class="page-header">
                         <button class="back-btn" onclick="App.nav('home')"><i class="fa-solid fa-arrow-left"></i></button>
@@ -605,7 +574,6 @@
                     </div>
                 </div>
 
-                <!-- REPORT PROBLEM -->
                 <div id="page-report-problem" class="page-section hidden fade-in">
                     <div class="page-header">
                         <button class="back-btn" onclick="App.nav('report')"><i class="fa-solid fa-arrow-left"></i></button>
@@ -636,7 +604,6 @@
                     </div>
                 </div>
 
-                <!-- REPORT LOST -->
                 <div id="page-report-lost" class="page-section hidden fade-in">
                     <div class="page-header">
                         <button class="back-btn" onclick="App.nav('report')"><i class="fa-solid fa-arrow-left"></i></button>
@@ -680,7 +647,6 @@
                     </div>
                 </div>
 
-                <!-- REPORT FOUND -->
                 <div id="page-report-found" class="page-section hidden fade-in">
                     <div class="page-header">
                         <button class="back-btn" onclick="App.nav('report')"><i class="fa-solid fa-arrow-left"></i></button>
@@ -723,7 +689,6 @@
                     </div>
                 </div>
 
-                <!-- VIEW LOST -->
                 <div id="page-view-lost" class="page-section hidden fade-in">
                     <div class="page-header">
                         <button class="back-btn" onclick="App.nav('home')"><i class="fa-solid fa-arrow-left"></i></button>
@@ -736,7 +701,6 @@
                     <div id="lost-list" class="items-grid"></div>
                 </div>
 
-                <!-- NOTIFICATIONS -->
                 <div id="page-notifications" class="page-section hidden fade-in">
                     <div class="notification-page-header">
                         <div style="display:flex; align-items:center; gap:16px;">
@@ -764,7 +728,6 @@
                         <h2 class="page-title">แผงควบคุม Admin</h2>
                     </div>
 
-                    <!-- NEW: Pending Member Approvals -->
                     <div class="card" id="admin-pending-card">
                         <div class="admin-section" style="background: linear-gradient(135deg, #F5F3FF, #EDE9FE); border: 2px solid var(--pending-purple);">
                             <h3 style="color: #5B21B6;"><i class="fa-solid fa-user-clock"></i> คำร้องขอจากผู้ใช้งาน (รออนุมัติสมาชิกใหม่)</h3>
@@ -815,71 +778,124 @@
                     </div>
                 </div>
 
-                <!-- SETTINGS -->
+                <!-- SETTINGS (NEW DESIGN) -->
                 <div id="page-settings" class="page-section hidden fade-in">
                     <div class="page-header">
                         <button class="back-btn" onclick="App.nav('home')"><i class="fa-solid fa-arrow-left"></i></button>
                         <h2 class="page-title">ตั้งค่าบัญชี</h2>
                     </div>
-                    <div class="card" style="max-width: 700px; margin: 0 auto;">
+                    <div class="settings-container">
                         <div id="guest-settings" class="guest-settings-container hidden">
                             <button class="btn btn-danger guest-logout-btn" onclick="App.logout()"><i class="fa-solid fa-arrow-left-to-bracket"></i> กลับหน้า login</button>
                         </div>
+
                         <div id="regular-settings">
-                            <div class="settings-section">
-                                <h3 class="settings-title"><i class="fa-solid fa-image"></i> รูปโปรไฟล์</h3>
-                                <div class="settings-row">
-                                    <img src="" id="settings-avatar-preview" class="avatar-large" style="width: 100px; height: 100px; margin: 0; border: 3px solid var(--primary);">
-                                    <div style="flex: 1; display: flex; gap: 12px; flex-wrap: wrap;">
-                                        <input type="file" id="settings-avatar-input" accept="image/png,image/jpeg" class="hidden">
-                                        <button class="btn btn-primary" style="width: auto;" onclick="document.getElementById('settings-avatar-input').click()"><i class="fa-solid fa-upload"></i> เลือกรูปใหม่</button>
-                                        <button class="btn btn-outline" style="width: auto;" onclick="App.deleteAvatar()"><i class="fa-solid fa-trash"></i> ลบรูปโปรไฟล์</button>
+                            <!-- HERO -->
+                            <div class="settings-hero">
+                                <img src="" id="settings-avatar-preview" class="settings-hero-avatar" alt="Avatar">
+                                <div class="settings-hero-info">
+                                    <h3 class="settings-hero-name" id="settings-hero-name">-</h3>
+                                    <p class="settings-hero-email" id="settings-hero-email">-</p>
+                                    <span id="settings-hero-badge"></span>
+                                </div>
+                                <div class="settings-tabs">
+                                    <button class="settings-tab-btn active" id="tab-btn-profile" onclick="App.switchSettingsTab('profile')"><i class="fa-solid fa-id-card"></i> ข้อมูลส่วนตัว</button>
+                                    <button class="settings-tab-btn" id="tab-btn-security" onclick="App.switchSettingsTab('security')"><i class="fa-solid fa-shield-halved"></i> ความปลอดภัย</button>
+                                </div>
+                            </div>
+
+                            <!-- TAB: PROFILE -->
+                            <div id="tab-profile">
+                                <div class="settings-card">
+                                    <h3 class="settings-card-title"><span class="st-icon"><i class="fa-solid fa-camera"></i></span> รูปโปรไฟล์</h3>
+                                    <div class="avatar-settings">
+                                        <img src="" id="settings-avatar-preview2" alt="Avatar">
+                                        <div style="flex:1; display:flex; gap:12px; flex-wrap:wrap;">
+                                            <input type="file" id="settings-avatar-input" accept="image/png,image/jpeg" class="hidden">
+                                            <button class="btn btn-primary" style="width:auto;" onclick="document.getElementById('settings-avatar-input').click()"><i class="fa-solid fa-upload"></i> เลือกรูปใหม่</button>
+                                            <button class="btn btn-outline" style="width:auto;" onclick="App.deleteAvatar()"><i class="fa-solid fa-trash"></i> ลบรูป</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="settings-card">
+                                    <h3 class="settings-card-title"><span class="st-icon green"><i class="fa-solid fa-user-pen"></i></span> ข้อมูลส่วนตัว</h3>
+                                    <div class="info-row">
+                                        <div class="ir-icon blue"><i class="fa-solid fa-signature"></i></div>
+                                        <div class="ir-body">
+                                            <div class="ir-label">ชื่อ-นามสกุล</div>
+                                            <input type="text" id="settings-username" class="ir-input" placeholder="ชื่อ-นามสกุล">
+                                        </div>
+                                        <button class="btn btn-primary btn-sm" onclick="App.updateUsername()"><i class="fa-solid fa-save"></i> บันทึก</button>
+                                    </div>
+                                    <div class="info-row">
+                                        <div class="ir-icon pink"><i class="fa-solid fa-cake-candles"></i></div>
+                                        <div class="ir-body">
+                                            <div class="ir-label">วันเกิด</div>
+                                            <input type="date" id="settings-birthday" class="ir-input">
+                                        </div>
+                                        <button class="btn btn-primary btn-sm" onclick="App.updateBirthday()"><i class="fa-solid fa-save"></i> บันทึก</button>
+                                    </div>
+                                    <div class="info-row">
+                                        <div class="ir-icon teal"><i class="fa-solid fa-door-open"></i></div>
+                                        <div class="ir-body">
+                                            <div class="ir-label">ห้อง Homeroom</div>
+                                            <input type="text" id="settings-homeroom" class="ir-input" placeholder="เช่น 101, 205">
+                                        </div>
+                                        <button class="btn btn-primary btn-sm" onclick="App.updateHomeroom()"><i class="fa-solid fa-save"></i> บันทึก</button>
+                                    </div>
+                                    <div class="info-row">
+                                        <div class="ir-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                                        <div class="ir-body">
+                                            <div class="ir-label">ระดับชั้น</div>
+                                            <select id="settings-grade" class="ir-input"><option value="">เลือกระดับชั้น</option></select>
+                                        </div>
+                                        <button class="btn btn-primary btn-sm" onclick="App.updateGrade()"><i class="fa-solid fa-save"></i> บันทึก</button>
+                                    </div>
+                                    <div class="info-row">
+                                        <div class="ir-icon amber"><i class="fa-solid fa-phone"></i></div>
+                                        <div class="ir-body">
+                                            <div class="ir-label">เบอร์ติดต่อ</div>
+                                            <input type="tel" id="settings-phone" class="ir-input" placeholder="000-000-0000" maxlength="12">
+                                        </div>
+                                        <button class="btn btn-primary btn-sm" onclick="App.updatePhone()"><i class="fa-solid fa-save"></i> บันทึก</button>
+                                    </div>
+                                </div>
+
+                                <div class="settings-card">
+                                    <h3 class="settings-card-title"><span class="st-icon purple"><i class="fa-solid fa-circle-info"></i></span> สรุปข้อมูลบัญชี</h3>
+                                    <div class="account-summary">
+                                        <div class="account-chip"><i class="fa-solid fa-envelope"></i><div><div class="ac-label">อีเมล</div><div class="ac-value" id="account-email">-</div></div></div>
+                                        <div class="account-chip"><i class="fa-solid fa-shield-halved"></i><div><div class="ac-label">ยศ</div><div class="ac-value" id="account-role">-</div></div></div>
+                                        <div class="account-chip"><i class="fa-solid fa-user"></i><div><div class="ac-label">ชื่อเล่น</div><div class="ac-value" id="account-nickname">-</div></div></div>
+                                        <div class="account-chip"><i class="fa-solid fa-clock"></i><div><div class="ac-label">สร้างเมื่อ</div><div class="ac-value" id="account-created">-</div></div></div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="settings-section">
-                                <h3 class="settings-title"><i class="fa-solid fa-user-pen"></i> ข้อมูลส่วนตัว</h3>
-                                <div class="settings-row">
-                                    <input type="text" id="settings-username" class="form-control" placeholder="ชื่อ-นามสกุล">
-                                    <button class="btn btn-primary" style="width: auto;" onclick="App.updateUsername()"><i class="fa-solid fa-save"></i> บันทึกชื่อ</button>
-                                </div>
-                                <div class="settings-row">
-                                    <input type="date" id="settings-birthday" class="form-control">
-                                    <button class="btn btn-primary" style="width: auto;" onclick="App.updateBirthday()"><i class="fa-solid fa-save"></i> บันทึกวันเกิด</button>
-                                </div>
-                                <div class="settings-row">
-                                    <input type="text" id="settings-homeroom" class="form-control" placeholder="ห้อง Homeroom">
-                                    <button class="btn btn-primary" style="width: auto;" onclick="App.updateHomeroom()"><i class="fa-solid fa-save"></i> บันทึกห้อง</button>
-                                </div>
-                                <div class="settings-row">
-                                    <select id="settings-grade" class="form-control"><option value="">เลือกระดับชั้น</option></select>
-                                    <button class="btn btn-primary" style="width: auto;" onclick="App.updateGrade()"><i class="fa-solid fa-save"></i> บันทึกระดับชั้น</button>
-                                </div>
-                                <div class="settings-row">
-                                    <input type="tel" id="settings-phone" class="form-control" placeholder="000-000-0000" maxlength="12">
-                                    <button class="btn btn-primary" style="width: auto;" onclick="App.updatePhone()"><i class="fa-solid fa-save"></i> บันทึกเบอร์</button>
-                                </div>
-                                <div class="account-info-box">
-                                    <div class="account-info-item"><i class="fa-solid fa-envelope"></i><span>อีเมล: <strong id="account-email">-</strong></span></div>
-                                    <div class="account-info-item"><i class="fa-solid fa-shield-halved"></i><span>ยศ: <strong id="account-role">-</strong></span></div>
-                                    <div class="account-info-item"><i class="fa-solid fa-user"></i><span>ชื่อเล่น: <strong id="account-nickname">-</strong></span></div>
-                                    <div class="account-info-item"><i class="fa-solid fa-clock"></i><span>บัญชีถูกสร้างเมื่อ: <strong id="account-created">-</strong></span></div>
-                                </div>
-                            </div>
-                            <div class="settings-section">
-                                <h3 class="settings-title"><i class="fa-solid fa-key"></i> รหัสผ่าน</h3>
-                                <div class="settings-row">
-                                    <input type="password" id="settings-password" class="form-control" placeholder="รหัสผ่านใหม่ (อย่างน้อย 8 ตัว)" oninput="App.checkPasswordStrength(this.value)">
-                                    <div class="password-strength hidden" id="settings-password-strength">
-                                        <div>ความแข็งแรง: <span id="settings-strength-text">-</span></div>
-                                        <div class="strength-bar"><div class="strength-fill" id="settings-strength-fill"></div></div>
+
+                            <!-- TAB: SECURITY -->
+                            <div id="tab-security" class="hidden">
+                                <div class="settings-card">
+                                    <h3 class="settings-card-title"><span class="st-icon green"><i class="fa-solid fa-key"></i></span> รหัสผ่าน</h3>
+                                    <div class="info-row">
+                                        <div class="ir-icon"><i class="fa-solid fa-lock"></i></div>
+                                        <div class="ir-body">
+                                            <div class="ir-label">รหัสผ่านใหม่ (อย่างน้อย 8 ตัว)</div>
+                                            <input type="password" id="settings-password" class="ir-input" placeholder="••••••••" oninput="App.checkPasswordStrength(this.value)">
+                                            <div class="password-strength hidden" id="settings-password-strength">
+                                                <div>ความแข็งแรง: <span id="settings-strength-text">-</span></div>
+                                                <div class="strength-bar"><div class="strength-fill" id="settings-strength-fill"></div></div>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-primary btn-sm" onclick="App.updatePassword()"><i class="fa-solid fa-save"></i> เปลี่ยน</button>
                                     </div>
-                                    <button class="btn btn-primary" style="width: auto;" onclick="App.updatePassword()"><i class="fa-solid fa-save"></i> เปลี่ยนรหัสผ่าน</button>
+                                    <div class="alert-box info" style="margin-top:16px; margin-bottom:0;"><i class="fa-solid fa-shield-halved"></i><span>ใช้รหัสผ่านที่ผสมตัวอักษรใหญ่, เล็ก, ตัวเลข และสัญลักษณ์ เพื่อความปลอดภัยสูงสุด</span></div>
                                 </div>
-                            </div>
-                            <div class="settings-section" style="border-top: 2px solid var(--danger); padding-top: 24px; margin-top: 24px; background: linear-gradient(135deg, var(--danger-50), white);">
-                                <h3 class="settings-title" style="color: var(--danger);"><i class="fa-solid fa-right-from-bracket"></i> โซนอันตราย</h3>
-                                <button class="btn btn-danger" style="max-width: 300px;" onclick="App.logout()"><i class="fa-solid fa-power-off"></i> ออกจากระบบ</button>
+
+                                <div class="settings-card danger-zone">
+                                    <h3 class="settings-card-title"><span class="st-icon red"><i class="fa-solid fa-right-from-bracket"></i></span> โซนอันตราย</h3>
+                                    <button class="btn btn-danger" style="max-width: 300px;" onclick="App.logout()"><i class="fa-solid fa-power-off"></i> ออกจากระบบ</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -888,7 +904,7 @@
         </div>
     </div>
 
-    <!-- LIGHTBOX MODAL -->
+    <!-- LIGHTBOX -->
     <div id="lightbox-modal" class="hidden">
         <div class="modal-overlay" onclick="App.closeLightbox(event)">
             <div class="lightbox-inner" onclick="event.stopPropagation()">
@@ -951,28 +967,6 @@
                     <button class="modal-close" onclick="App.closeUserDetailModal()"><i class="fa-solid fa-xmark"></i></button>
                 </div>
                 <div id="user-detail-content"></div>
-            </div>
-        </div>
-    </div>
-
-    <div id="change-role-modal" class="hidden">
-        <div class="modal-overlay" onclick="App.closeChangeRoleModal(event)">
-            <div class="modal-content" onclick="event.stopPropagation()">
-                <div class="modal-header">
-                    <h3 class="modal-title"><i class="fa-solid fa-user-tag" style="color: var(--primary);"></i> เปลี่ยนยศ</h3>
-                    <button class="modal-close" onclick="App.closeChangeRoleModal()"><i class="fa-solid fa-xmark"></i></button>
-                </div>
-                <form id="form-change-role">
-                    <input type="hidden" id="change-role-user-id">
-                    <div class="form-group">
-                        <label>ยศใหม่ <span class="req">*</span></label>
-                        <select id="new-role" class="form-control" required>
-                            <option value="student">นักเรียน</option>
-                            <option value="teacher">ครู</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> บันทึก</button>
-                </form>
             </div>
         </div>
     </div>
@@ -1071,7 +1065,6 @@
                 window.location.href = 'https://www.youtube.com/watch?v=GBIIQ0kP15E';
             },
 
-            // ===== REGISTER ROLE TOGGLE =====
             toggleRegRole: (role) => {
                 App.regRole = role;
                 const studentOnly = document.getElementById('reg-student-only');
@@ -1093,7 +1086,6 @@
                 }
             },
 
-            // ===== LIGHTBOX =====
             openLightbox: (url, caption) => {
                 document.getElementById('lightbox-image').src = url;
                 document.getElementById('lightbox-caption').textContent = caption || '';
@@ -1177,7 +1169,7 @@
 
             loadUsersForAnnouncement: async () => {
                 try {
-                    const { data: users } = await sb.from('profiles').select('id, full_name, email, role').neq('role', 'admin').neq('role', 'guest').neq('role', 'pending').order('full_name');
+                    const { data: users } = await sb.from('profiles').select('id, full_name, email, role').neq('role','admin').neq('role','guest').neq('role','pending').order('full_name');
                     document.getElementById('announcement-users').innerHTML = (users || []).map(u => `<option value="${u.id}">${u.full_name || u.email} (${u.email})</option>`).join('');
                 } catch (err) { console.error(err); }
             },
@@ -1273,10 +1265,10 @@
                     let { data: profile } = await sb.from('profiles').select('*').eq('id', App.user.id).single();
                     if (!profile) {
                         const isAdmin = App.user.email === 'administrator@hwp.ac.th';
-                        const { data: created } = await sb.from('profiles').insert({
+                        const { data: created } = await sb.from('profiles').upsert({
                             id: App.user.id, email: App.user.email, full_name: App.user.email.split('@')[0],
                             role: isAdmin ? 'admin' : 'student', status: 'approved'
-                        }).select('*').single();
+                        }, { onConflict: 'id' }).select('*').single();
                         profile = created || { full_name: App.user.email.split('@')[0], role: isAdmin ? 'admin' : 'student', status: 'approved', is_banned: false };
                     }
                     if (profile.is_banned && profile.role !== 'admin') {
@@ -1407,7 +1399,7 @@
                 finally { App.showLoading(false); }
             },
 
-            // ===== NEW REGISTER WITH ROLE =====
+            // ===== FIX: ใช้ upsert บังคับ role='pending' (แก้ปัญหา Trigger สร้าง student ก่อน) =====
             handleRegister: async (e) => {
                 e.preventDefault();
                 const role = App.regRole;
@@ -1419,7 +1411,6 @@
                 const phone = document.getElementById('reg-phone').value.trim();
                 const password = document.getElementById('reg-pass').value;
 
-                // Validation
                 if (!realName) { App.toast('error', 'กรอกข้อมูลไม่ครบ', 'กรุณากรอกชื่อ-นามสกุลจริง'); return; }
                 if (role === 'student' && !nickname) { App.toast('error', 'กรอกข้อมูลไม่ครบ', 'นักเรียนกรุณากรอกชื่อเล่น'); return; }
                 if (role === 'student' && !/@hwp\.ac\.th$/i.test(email)) { App.toast('error', 'อีเมลไม่ถูกต้อง', 'นักเรียนต้องใช้รูปแบบ @hwp.ac.th เท่านั้น'); return; }
@@ -1432,9 +1423,10 @@
                 try {
                     const { data: authData, error: signUpError } = await sb.auth.signUp({ email, password, options: { data: { full_name: realName } } });
                     if (signUpError) throw signUpError;
-                    if (!authData.user) { App.toast('error', 'สมัครไม่สำเร็จ', 'ระบบอาจจำกัดการสมัครซ้ำ หรืออีเมลถูกใช้แล้ว'); return; }
+                    if (!authData.user) { App.toast('error', 'สมัครไม่สำเร็จ', 'อีเมลถูกใช้แล้ว หรือระบบจำกัดการสมัคร'); return; }
 
-                    const { error: profileError } = await sb.from('profiles').insert({
+                    // upsert: ถ้า Trigger สร้างแถวไว้แล้ว (role=student) จะถูกอัปเดตเป็น pending
+                    const { error: profileError } = await sb.from('profiles').upsert({
                         id: authData.user.id,
                         email: email,
                         full_name: realName,
@@ -1445,7 +1437,7 @@
                         role: 'pending',
                         requested_role: role,
                         status: 'pending'
-                    });
+                    }, { onConflict: 'id' });
                     if (profileError) throw profileError;
 
                     App.toast('success', 'สมัครสำเร็จ', 'บัญชีอยู่ระหว่าง "กำลังยืนยัน" กรุณาเข้าสู่ระบบและรอ Admin อนุมัติ');
@@ -1567,10 +1559,8 @@
 
             getProfileName: (id) => { const p = App.profilesCache[id]; if (!p) return 'ไม่ระบุชื่อ'; return p.nickname ? `${p.full_name} (${p.nickname})` : (p.full_name || 'ไม่ระบุชื่อ'); },
             getProfileRole: (id) => App.profilesCache[id]?.role || 'student',
-
             formatDateTime: (d) => { const date = new Date(d); return `${date.toLocaleDateString('th-TH')} ${date.toLocaleTimeString('th-TH', {hour:'2-digit', minute:'2-digit'})} น.`; },
 
-            // ===== ITEMS WITH LIGHTBOX =====
             loadLostItems: async () => {
                 const container = document.getElementById('lost-list');
                 container.innerHTML = '<div style="text-align:center; padding:60px;"><div class="spinner" style="margin:0 auto;"></div></div>';
@@ -1589,7 +1579,7 @@
                         const authorName = App.getProfileName(item.user_id);
                         const authorRole = App.getProfileRole(item.user_id);
                         const mediaHtml = item.image_url
-                            ? `<img src="${item.image_url}" class="item-image" alt="${item.title}" onclick="App.openLightbox('${item.image_url}', '${item.title.replace(/'/g, "\\'")}')">`
+                            ? `<img src="${item.image_url}" class="item-image" alt="${item.title}" onclick="App.openLightbox('${item.image_url}', '${(item.title||'').replace(/'/g, "\\'")}')">`
                             : `<div class="item-image" style="display:flex;align-items:center;justify-content:center;cursor:default;"><i class="fa-solid fa-image" style="font-size:48px; color:#D1D5DB;"></i></div>`;
                         return `
                         <div class="item-card">
@@ -1601,7 +1591,7 @@
                                 <div class="item-info"><i class="fa-solid fa-location-dot"></i> ${item.location || '-'}</div>
                                 <div class="item-info"><i class="fa-solid fa-tag"></i> ${item.category}</div>
                                 <p style="margin-top:10px; font-size:13px; color:var(--text-secondary); flex:1;">${item.description}</p>
-                                <div style="margin-top:10px; font-size:12px; color:var(--text-muted);"><i class="fa-regular fa-clock"></i> ${App.formatDateTime(item.created_at)} <span style="margin-left:8px; color:var(--primary);"><i class="fa-solid fa-magnifying-glass-plus"></i> คลิกภาพเพื่อดูขนาดเต็ม</span></div>
+                                <div style="margin-top:10px; font-size:12px; color:var(--text-muted);"><i class="fa-regular fa-clock"></i> ${App.formatDateTime(item.created_at)} ${item.image_url ? `<span style="margin-left:8px; color:var(--primary);"><i class="fa-solid fa-magnifying-glass-plus"></i> คลิกภาพเพื่อดูขนาดเต็ม</span>` : ''}</div>
                                 <div class="item-actions">
                                     ${(isOwner || isAdmin) && !App.isGuest && App.profile?.role !== 'pending' ? `
                                         <button class="btn btn-warning btn-sm" style="flex:1;" onclick="App.editItem('${item.id}')"><i class="fa-solid fa-pen"></i> แก้ไข</button>
@@ -1712,7 +1702,6 @@
                 await App.loadAdminUsers();
             },
 
-            // ===== NEW: PENDING USER APPROVAL =====
             loadPendingUsers: async () => {
                 const container = document.getElementById('admin-pending-users-list');
                 container.innerHTML = '<div style="text-align:center; padding:30px;"><div class="spinner" style="margin:0 auto;"></div></div>';
@@ -1754,7 +1743,7 @@
                 if (!confirm(`ยืนยันอนุมัติให้ผู้ใช้เป็น ${role === 'teacher' ? 'คุณครู' : 'นักเรียน'}?`)) return;
                 App.showLoading(true);
                 try {
-                    const { data: user } = await sb.from('profiles').select('full_name, email').eq('id', userId).single();
+                    const { data: user } = await sb.from('profiles').select('full_name').eq('id', userId).single();
                     const { error } = await sb.from('profiles').update({ role: role, status: 'approved' }).eq('id', userId);
                     if (error) throw error;
                     await sb.from('notifications').insert({ user_id: userId, type: 'admin_response', title: 'คำร้องสมัครสมาชิกได้รับการอนุมัติ', message: `ยินดีต้อนรับ ${user?.full_name || ''} บัญชีของคุณได้รับอนุมัติเป็น${role === 'teacher' ? 'คุณครู' : 'นักเรียน'}แล้ว กรุณาออกจากระบบแล้วเข้าสู่ระบบใหม่เพื่อรับสิทธิ์`, is_read: false });
@@ -1860,6 +1849,7 @@
                 finally { App.showLoading(false); }
             },
 
+            // ===== FIX: ลบปุ่มเปลี่ยนยศออก =====
             loadAdminUsers: async () => {
                 const container = document.getElementById('admin-users-list');
                 container.innerHTML = '<div style="text-align:center; padding:40px;"><div class="spinner" style="margin:0 auto;"></div></div>';
@@ -1879,10 +1869,9 @@
                                         <td>${u.is_banned ? '<span class="banned-badge">ถูกแบน</span>' : '<span style="color:var(--success);">ปกติ</span>'}</td>
                                         <td><div style="display:flex; gap:6px; flex-wrap:wrap;">
                                             ${u.role !== 'admin' ? `
-                                                <button class="btn btn-primary btn-sm" onclick="App.openUserDetailModal('${u.id}')"><i class="fa-solid fa-eye"></i></button>
-                                                <button class="btn btn-info btn-sm" onclick="App.openChangeNameModal('${u.id}', '${(u.full_name||'').replace(/'/g,"\\'")}')"><i class="fa-solid fa-user-pen"></i></button>
-                                                <button class="btn btn-warning btn-sm" onclick="App.openChangeRoleModal('${u.id}', '${u.role}')"><i class="fa-solid fa-user-tag"></i></button>
-                                                <button class="btn btn-${u.is_banned ? 'success' : 'danger'} btn-sm" onclick="App.toggleBanUser('${u.id}', ${!u.is_banned})"><i class="fa-solid fa-${u.is_banned ? 'unlock' : 'ban'}"></i></button>` : '<span style="color:var(--text-muted);">-</span>'}
+                                                <button class="btn btn-primary btn-sm" onclick="App.openUserDetailModal('${u.id}')" title="ดูรายละเอียด"><i class="fa-solid fa-eye"></i></button>
+                                                <button class="btn btn-info btn-sm" onclick="App.openChangeNameModal('${u.id}', '${(u.full_name||'').replace(/'/g,"\\'")}')" title="เปลี่ยนชื่อ"><i class="fa-solid fa-user-pen"></i></button>
+                                                <button class="btn btn-${u.is_banned ? 'success' : 'danger'} btn-sm" onclick="App.toggleBanUser('${u.id}', ${!u.is_banned})" title="${u.is_banned ? 'ปลดแบน' : 'แบน'}"><i class="fa-solid fa-${u.is_banned ? 'unlock' : 'ban'}"></i></button>` : '<span style="color:var(--text-muted);">-</span>'}
                                         </div></td>
                                     </tr>`;
                                 }).join('')}
@@ -1914,18 +1903,7 @@
                 document.getElementById('user-detail-modal').classList.remove('hidden');
             },
             closeUserDetailModal: (event) => { if (!event || event.target === event.currentTarget) document.getElementById('user-detail-modal').classList.add('hidden'); },
-            openChangeRoleModal: (id, r) => { document.getElementById('change-role-user-id').value = id; document.getElementById('new-role').value = r; document.getElementById('change-role-modal').classList.remove('hidden'); },
-            closeChangeRoleModal: (event) => { if (!event || event.target === event.currentTarget) document.getElementById('change-role-modal').classList.add('hidden'); },
-            handleChangeRole: async (e) => {
-                e.preventDefault();
-                const id = document.getElementById('change-role-user-id').value;
-                const nr = document.getElementById('new-role').value;
-                if (!confirm('ยืนยันเปลี่ยนยศ?')) return;
-                App.showLoading(true);
-                try { await sb.from('profiles').update({ role: nr }).eq('id', id); App.toast('success', 'สำเร็จ', ''); App.closeChangeRoleModal(); App.loadAdminUsers(); }
-                catch (err) { App.toast('error', 'เกิดข้อผิดพลาด', err.message); }
-                finally { App.showLoading(false); }
-            },
+
             openChangeNameModal: (id, n) => { document.getElementById('change-name-user-id').value = id; document.getElementById('new-name').value = n; document.getElementById('change-name-modal').classList.remove('hidden'); },
             closeChangeNameModal: (event) => { if (!event || event.target === event.currentTarget) document.getElementById('change-name-modal').classList.add('hidden'); },
             handleChangeName: async (e) => {
@@ -1938,6 +1916,7 @@
                 catch (err) { App.toast('error', 'เกิดข้อผิดพลาด', err.message); }
                 finally { App.showLoading(false); }
             },
+
             toggleBanUser: async (id, ban) => {
                 const reason = ban ? prompt('เหตุผลในการแบน:') : null;
                 if (ban && !reason) return;
@@ -1949,25 +1928,44 @@
                 finally { App.showLoading(false); }
             },
 
+            // ===== SETTINGS: Tab switching + Hero =====
+            switchSettingsTab: (tab) => {
+                document.getElementById('tab-profile').classList.toggle('hidden', tab !== 'profile');
+                document.getElementById('tab-security').classList.toggle('hidden', tab !== 'security');
+                document.getElementById('tab-btn-profile').classList.toggle('active', tab === 'profile');
+                document.getElementById('tab-btn-security').classList.toggle('active', tab === 'security');
+            },
+
             loadSettingsData: () => {
                 if (App.isGuest) return;
                 const isPending = App.profile.role === 'pending';
                 const avatarUrl = App.profile.avatar_url || `https://ui-avatars.com/api/?name=${(App.profile.full_name||'U').charAt(0).toUpperCase()}&background=${isPending?'8B5CF6':'6366F1'}&color=fff&size=150`;
                 document.getElementById('settings-avatar-preview').src = avatarUrl;
+                document.getElementById('settings-avatar-preview2').src = avatarUrl;
+                document.getElementById('settings-hero-name').textContent = App.profile.full_name || 'ผู้ใช้';
+                document.getElementById('settings-hero-email').textContent = App.user.email || '-';
+                let badge = '';
+                if (isPending) badge = '<span class="role-badge pending" style="margin:0;"><i class="fa-solid fa-hourglass-half"></i> กำลังยืนยัน</span>';
+                else if (App.profile.role === 'admin') badge = '<span class="role-badge admin" style="margin:0;"><i class="fa-solid fa-shield-halved"></i> ผู้ดูแลระบบ</span>';
+                else if (App.profile.role === 'teacher') badge = '<span class="role-badge teacher" style="margin:0;"><i class="fa-solid fa-chalkboard-user"></i> ครู</span>';
+                else badge = '<span class="role-badge student" style="margin:0;"><i class="fa-solid fa-user-graduate"></i> นักเรียน</span>';
+                document.getElementById('settings-hero-badge').innerHTML = badge;
+
                 document.getElementById('settings-username').value = App.profile.full_name || '';
                 document.getElementById('settings-birthday').value = App.profile.birthday || '';
                 document.getElementById('settings-homeroom').value = App.profile.homeroom || '';
                 document.getElementById('settings-grade').value = App.profile.grade_level || '';
                 document.getElementById('settings-phone').value = App.profile.phone || '';
                 document.getElementById('account-email').textContent = App.user.email || '-';
-                document.getElementById('account-role').textContent = App.profile.role === 'admin' ? 'ผู้ดูแลระบบ' : (App.profile.role === 'teacher' ? 'ครู' : (App.profile.role === 'pending' ? 'กำลังยืนยัน' : 'นักเรียน'));
+                document.getElementById('account-role').textContent = App.profile.role === 'admin' ? 'ผู้ดูแลระบบ' : (App.profile.role === 'teacher' ? 'ครู' : (isPending ? 'กำลังยืนยัน' : 'นักเรียน'));
                 document.getElementById('account-nickname').textContent = App.profile.nickname || '-';
                 if (App.profile.created_at) document.getElementById('account-created').textContent = App.formatDateTime(App.profile.created_at);
+                App.switchSettingsTab('profile');
             },
 
             handleAvatarUpload: async (e) => {
                 const file = e.target.files[0];
-                if (!file || !['image/png','image/jpeg'].includes(file.type)) { App.toast('error', 'ไฟล์ไม่รองรับ', ''); return; }
+                if (!file || !['image/png','image/jpeg'].includes(file.type)) { App.toast('error', 'ไฟล์ไม่รองรับ', 'กรุณาใช้ไฟล์ PNG หรือ JPG เท่านั้น'); return; }
                 App.showLoading(true);
                 try {
                     if (App.profile.avatar_url) await sb.storage.from('avatars').remove([App.profile.avatar_url.split('/').pop()]);
@@ -2004,19 +2002,19 @@
             },
             updateBirthday: async () => {
                 App.showLoading(true);
-                try { await sb.from('profiles').update({ birthday: document.getElementById('settings-birthday').value || null }).eq('id', App.user.id); App.toast('success', 'สำเร็จ', ''); }
+                try { await sb.from('profiles').update({ birthday: document.getElementById('settings-birthday').value || null }).eq('id', App.user.id); App.toast('success', 'สำเร็จ', 'บันทึกวันเกิดแล้ว'); }
                 catch (err) { App.toast('error', 'ไม่สำเร็จ', err.message); }
                 finally { App.showLoading(false); }
             },
             updateHomeroom: async () => {
                 App.showLoading(true);
-                try { const v = document.getElementById('settings-homeroom').value.trim(); await sb.from('profiles').update({ homeroom: v || null }).eq('id', App.user.id); App.toast('success', 'สำเร็จ', ''); }
+                try { const v = document.getElementById('settings-homeroom').value.trim(); await sb.from('profiles').update({ homeroom: v || null }).eq('id', App.user.id); App.toast('success', 'สำเร็จ', 'บันทึกห้องแล้ว'); }
                 catch (err) { App.toast('error', 'ไม่สำเร็จ', err.message); }
                 finally { App.showLoading(false); }
             },
             updateGrade: async () => {
                 App.showLoading(true);
-                try { const v = document.getElementById('settings-grade').value; await sb.from('profiles').update({ grade_level: v || null }).eq('id', App.user.id); App.toast('success', 'สำเร็จ', ''); }
+                try { const v = document.getElementById('settings-grade').value; await sb.from('profiles').update({ grade_level: v || null }).eq('id', App.user.id); App.toast('success', 'สำเร็จ', 'บันทึกระดับชั้นแล้ว'); }
                 catch (err) { App.toast('error', 'ไม่สำเร็จ', err.message); }
                 finally { App.showLoading(false); }
             },
@@ -2025,7 +2023,7 @@
                 try {
                     const v = document.getElementById('settings-phone').value.trim();
                     if (v && !/^\d{3}-\d{3}-\d{4}$/.test(v)) { App.toast('error', 'รูปแบบไม่ถูกต้อง', '000-000-0000'); App.showLoading(false); return; }
-                    await sb.from('profiles').update({ phone: v || null }).eq('id', App.user.id); App.toast('success', 'สำเร็จ', '');
+                    await sb.from('profiles').update({ phone: v || null }).eq('id', App.user.id); App.toast('success', 'สำเร็จ', 'บันทึกเบอร์แล้ว');
                 } catch (err) { App.toast('error', 'ไม่สำเร็จ', err.message); }
                 finally { App.showLoading(false); }
             },
@@ -2066,7 +2064,6 @@
         bindForm('form-problem', App.handleProblem);
         bindForm('form-announcement', App.handleAnnouncement);
         bindForm('form-admin-accept', App.handleAdminAccept);
-        bindForm('form-change-role', App.handleChangeRole);
         bindForm('form-change-name', App.handleChangeName);
 
         document.getElementById('settings-avatar-input').addEventListener('change', App.handleAvatarUpload);
