@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <meta name="theme-color" content="#6366F1">
+    <meta name="theme-color" content="#D4A373">
+    <meta name="autocomplete" content="off">
     <title>Lost & Found School - โรงเรียนหอวัง ปทุมธานี</title>
     <link rel="icon" type="image/png" href="https://github.com/momo0991588175-sys/Lost_and_Found_School/raw/main/images/logo01.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -54,7 +55,7 @@
         
         body { 
             font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif; 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            background: linear-gradient(135deg, #FAF3E8 0%, #F5E6D3 50%, #EDDCC4 100%);
             color: var(--text); 
             min-height: 100vh;
             -webkit-font-smoothing: antialiased;
@@ -67,55 +68,179 @@
         .fade-in { animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
         @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes bounceIn { 0% { opacity: 0; transform: scale(0.3); } 50% { opacity: 1; transform: scale(1.05); } 70% { transform: scale(0.9); } 100% { transform: scale(1); } }
         @keyframes zoomIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
         @keyframes shakeX { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
-        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        @keyframes gradientFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: var(--border-light); border-radius: 4px; }
         ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 
-        /* ===== AUTH ===== */
-        #page-auth { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: clamp(12px, 3vw, 24px); }
-        .auth-box { width: 100%; max-width: min(520px, 95vw); background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); padding: clamp(24px, 5vw, 40px); border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); }
+        /* ===== AUTH PAGE - NEW WARM BROWN THEME ===== */
+        #page-auth { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            min-height: 100vh; 
+            padding: clamp(12px, 3vw, 24px);
+            background: linear-gradient(135deg, #FAF3E8 0%, #F5E6D3 50%, #EDDCC4 100%);
+            position: relative;
+        }
+        #page-auth::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(212, 163, 115, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(188, 138, 95, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .auth-box { 
+            width: 100%; 
+            max-width: min(520px, 95vw); 
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(20px);
+            padding: clamp(24px, 5vw, 40px); 
+            border-radius: var(--radius-xl); 
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(212, 163, 115, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Version Badge */
+        .version-badge {
+            position: absolute;
+            bottom: 12px;
+            right: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+            z-index: 2;
+        }
+        .version-badge::before {
+            content: '🔒 ';
+        }
+        
         .auth-header { text-align: center; margin-bottom: 24px; }
-        .auth-logo { width: clamp(80px, 18vw, 96px); height: clamp(80px, 18vw, 96px); border-radius: 50%; object-fit: contain; margin-bottom: 16px; box-shadow: var(--shadow-lg); padding: 10px; background: white; border: 3px solid var(--primary-light); transition: var(--transition); }
+        .auth-logo { 
+            width: clamp(80px, 18vw, 96px); 
+            height: clamp(80px, 18vw, 96px); 
+            border-radius: 50%; 
+            object-fit: contain; 
+            margin-bottom: 16px; 
+            box-shadow: var(--shadow-lg); 
+            padding: 10px; 
+            background: white; 
+            border: 3px solid #D4A373;
+            transition: var(--transition);
+        }
         .auth-logo:hover { transform: scale(1.05); }
-        .auth-header h1 { font-size: clamp(20px, 5vw, 26px); font-weight: 700; margin-bottom: 6px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .auth-header h1 { 
+            font-size: clamp(20px, 5vw, 26px); 
+            font-weight: 700; 
+            margin-bottom: 6px; 
+            background: linear-gradient(135deg, #8B6F47, #D4A373);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
         .auth-header p { color: var(--text-secondary); font-size: clamp(12px, 3vw, 14px); }
         
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: clamp(12px, 3vw, 13px); }
         .form-group label .req { color: var(--danger); }
-        .form-control { width: 100%; padding: clamp(10px, 2.5vw, 12px) clamp(12px, 3vw, 16px); border: 2px solid var(--border); border-radius: var(--radius); font-family: inherit; font-size: clamp(13px, 3vw, 14px); transition: var(--transition); background: white; resize: none; user-select: text; -webkit-user-select: text; }
-        .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(99,102,241,0.1); }
+        .form-control { 
+            width: 100%; 
+            padding: clamp(10px, 2.5vw, 12px) clamp(12px, 3vw, 16px); 
+            border: 2px solid var(--border); 
+            border-radius: var(--radius); 
+            font-family: inherit; 
+            font-size: clamp(13px, 3vw, 14px); 
+            transition: var(--transition); 
+            background: white;
+            resize: none;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .form-control:focus { 
+            outline: none; 
+            border-color: var(--primary); 
+            box-shadow: 0 0 0 4px rgba(99,102,241,0.1);
+        }
         .form-control.error { border-color: var(--danger); animation: shakeX 0.4s; }
+        .form-control.valid { border-color: var(--success); }
         textarea.form-control { min-height: 90px; max-height: 300px; }
         .field-hint { font-size: clamp(10px, 2.5vw, 11px); color: var(--text-muted); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
         .field-hint.warn { color: var(--warning-dark); }
+        .field-hint.success { color: var(--success-dark); }
+        .field-hint.error { color: var(--danger); }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         
         .role-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
         .role-option { position: relative; cursor: pointer; }
         .role-option input { position: absolute; opacity: 0; }
-        .role-option-card { border: 2px solid var(--border); border-radius: var(--radius); padding: clamp(12px, 3vw, 16px); text-align: center; transition: var(--transition); background: var(--border-light); }
-        .role-option-card i { font-size: clamp(22px, 5vw, 28px); margin-bottom: 6px; color: var(--text-muted); transition: var(--transition); }
+        .role-option-card { 
+            border: 2px solid var(--border); 
+            border-radius: var(--radius); 
+            padding: clamp(12px, 3vw, 16px); 
+            text-align: center; 
+            transition: var(--transition); 
+            background: var(--border-light);
+        }
+        .role-option-card i { font-size: clamp(22px, 5vw, 28px); margin-bottom: 6px; color: var(--text-muted); }
         .role-option-card .role-name { font-weight: 700; font-size: clamp(13px, 3vw, 15px); color: var(--text-secondary); }
         .role-option-card .role-desc { font-size: clamp(10px, 2.5vw, 11px); color: var(--text-muted); margin-top: 2px; }
         .role-option input[value="student"]:checked + .role-option-card { border-color: var(--student-blue); background: #EFF6FF; }
-        .role-option input[value="student"]:checked + .role-option-card i, .role-option input[value="student"]:checked + .role-option-card .role-name { color: var(--student-blue); }
+        .role-option input[value="student"]:checked + .role-option-card i, 
+        .role-option input[value="student"]:checked + .role-option-card .role-name { color: var(--student-blue); }
         .role-option input[value="teacher"]:checked + .role-option-card { border-color: var(--teacher-red); background: #FEF2F2; }
-        .role-option input[value="teacher"]:checked + .role-option-card i, .role-option input[value="teacher"]:checked + .role-option-card .role-name { color: var(--teacher-red); }
+        .role-option input[value="teacher"]:checked + .role-option-card i, 
+        .role-option input[value="teacher"]:checked + .role-option-card .role-name { color: var(--teacher-red); }
         .role-option-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 
-        .ready-notice { background: linear-gradient(135deg, var(--success-50), #D1FAE5); border: 2px solid var(--success); border-radius: var(--radius); padding: clamp(10px, 2.5vw, 12px) clamp(12px, 3vw, 16px); margin-bottom: 16px; font-size: clamp(11px, 2.8vw, 13px); color: var(--success-dark); display: flex; align-items: center; gap: 10px; }
+        .ready-notice { 
+            background: linear-gradient(135deg, var(--success-50), #D1FAE5); 
+            border: 2px solid var(--success); 
+            border-radius: var(--radius); 
+            padding: clamp(10px, 2.5vw, 12px) clamp(12px, 3vw, 16px); 
+            margin-bottom: 16px; 
+            font-size: clamp(11px, 2.8vw, 13px); 
+            color: var(--success-dark); 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+        }
         .ready-notice i { font-size: 18px; }
 
-        .btn { padding: clamp(10px, 2.5vw, 13px) clamp(16px, 4vw, 22px); border: none; border-radius: var(--radius); font-family: inherit; font-weight: 600; font-size: clamp(12px, 3vw, 14px); cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; position: relative; overflow: hidden; }
+        .btn { 
+            padding: clamp(10px, 2.5vw, 13px) clamp(16px, 4vw, 22px); 
+            border: none; 
+            border-radius: var(--radius); 
+            font-family: inherit; 
+            font-weight: 600; 
+            font-size: clamp(12px, 3vw, 14px); 
+            cursor: pointer; 
+            transition: var(--transition); 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 8px; 
+            width: 100%; 
+            position: relative; 
+            overflow: hidden;
+        }
         .btn::before { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%; background: rgba(255,255,255,0.3); transform: translate(-50%,-50%); transition: width 0.6s, height 0.6s; }
         .btn:active::before { width: 300px; height: 300px; }
         .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; box-shadow: 0 4px 12px rgba(99,102,241,0.3); }
@@ -140,22 +265,259 @@
         .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
         .auth-divider span { padding: 0 12px; }
 
-        /* ===== APP ===== */
-        #app-container { display: flex; flex-direction: column; min-height: 100vh; }
-        .top-header { background: linear-gradient(135deg, #D4A373 0%, #BC8A5F 100%); padding: clamp(10px, 2.5vw, 16px) clamp(12px, 3vw, 32px); box-shadow: var(--shadow-lg); display: flex; align-items: center; justify-content: space-between; gap: 16px; position: sticky; top: 0; z-index: 100; }
+        /* ===== NEW: AI PASSWORD ANALYZER v2 ===== */
+        .password-analyzer-v2 { 
+            background: linear-gradient(135deg, #F8FAFC, #F1F5F9); 
+            border: 2px solid var(--border); 
+            border-radius: var(--radius); 
+            padding: clamp(14px, 3vw, 18px); 
+            margin-top: 12px;
+            animation: slideDown 0.3s ease;
+        }
+        .pa-v2-header { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .pa-v2-icon { 
+            width: 44px; 
+            height: 44px; 
+            border-radius: 12px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 20px; 
+            color: white; 
+            flex-shrink: 0;
+            box-shadow: var(--shadow);
+        }
+        .pa-v2-icon.weak { background: linear-gradient(135deg, var(--danger), var(--danger-dark)); }
+        .pa-v2-icon.medium { background: linear-gradient(135deg, var(--warning), var(--warning-dark)); }
+        .pa-v2-icon.strong { background: linear-gradient(135deg, var(--success), var(--success-dark)); }
+        .pa-v2-icon.very-strong { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+        .pa-v2-icon.ultra { background: linear-gradient(135deg, #8B5CF6, #6D28D9); }
+        .pa-v2-title { font-size: clamp(13px, 3vw, 15px); font-weight: 700; }
+        .pa-v2-subtitle { font-size: clamp(10px, 2.5vw, 12px); color: var(--text-muted); margin-top: 2px; }
+        
+        .pa-v2-meter-container { margin-bottom: 14px; }
+        .pa-v2-meter-label { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: clamp(10px, 2.5vw, 11px);
+            color: var(--text-secondary);
+        }
+        .pa-v2-meter { 
+            height: 10px; 
+            background: var(--border); 
+            border-radius: 5px; 
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .pa-v2-meter-fill { 
+            height: 100%; 
+            border-radius: 5px; 
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1), background 0.6s;
+            background: linear-gradient(90deg, var(--danger), var(--warning), var(--success), var(--primary), #8B5CF6);
+            background-size: 200% 100%;
+            animation: gradientFlow 3s ease infinite;
+        }
+        
+        .pa-v2-stats { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); 
+            gap: 8px; 
+            margin-bottom: 12px;
+        }
+        .pa-v2-stat { 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            padding: 8px 10px; 
+            background: white; 
+            border-radius: 8px; 
+            border: 1px solid var(--border-light); 
+            font-size: clamp(10px, 2.5vw, 12px);
+            transition: var(--transition-fast);
+        }
+        .pa-v2-stat:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+        .pa-v2-stat i { width: 16px; text-align: center; font-size: 12px; }
+        .pa-v2-stat.pass { color: var(--success); }
+        .pa-v2-stat.fail { color: var(--text-muted); }
+        .pa-v2-stat .stat-label { color: var(--text-secondary); flex: 1; }
+        .pa-v2-stat .stat-value { font-weight: 700; color: var(--text); }
+        
+        .pa-v2-crack-time {
+            background: white;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .pa-v2-crack-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--primary-50);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .pa-v2-crack-info { flex: 1; }
+        .pa-v2-crack-label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+        .pa-v2-crack-value { font-size: 14px; font-weight: 700; color: var(--text); margin-top: 2px; }
+        
+        .pa-v2-suggestions { 
+            background: white; 
+            border-radius: 10px; 
+            padding: 12px 14px; 
+            border-left: 4px solid var(--primary);
+        }
+        .pa-v2-suggestions-title { 
+            font-size: clamp(11px, 2.8vw, 12px); 
+            font-weight: 700; 
+            color: var(--primary-dark); 
+            margin-bottom: 8px; 
+            display: flex; 
+            align-items: center; 
+            gap: 6px;
+        }
+        .pa-v2-suggestions ul { list-style: none; padding: 0; margin: 0; }
+        .pa-v2-suggestions li { 
+            font-size: clamp(10px, 2.5vw, 12px); 
+            color: var(--text-secondary); 
+            padding: 3px 0 3px 20px; 
+            position: relative; 
+            line-height: 1.5;
+        }
+        .pa-v2-suggestions li::before { 
+            content: '💡'; 
+            position: absolute; 
+            left: 0; 
+            font-size: 10px;
+        }
+        .pa-v2-suggestions.perfect { 
+            border-left-color: var(--success);
+            background: var(--success-50);
+        }
+        .pa-v2-suggestions.perfect .pa-v2-suggestions-title { color: var(--success-dark); }
+
+        /* ===== APP LAYOUT ===== */
+        #app-container { 
+            display: flex; 
+            flex-direction: column; 
+            min-height: 100vh;
+        }
+        .top-header { 
+            background: linear-gradient(135deg, #D4A373 0%, #BC8A5F 100%); 
+            padding: clamp(10px, 2.5vw, 16px) clamp(12px, 3vw, 32px); 
+            box-shadow: var(--shadow-lg); 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 16px; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100;
+        }
         .header-left { display: flex; align-items: center; gap: clamp(10px, 2.5vw, 16px); min-width: 0; }
-        .school-logo { width: clamp(40px, 9vw, 52px); height: clamp(40px, 9vw, 52px); object-fit: contain; background: white; border-radius: 50%; padding: clamp(4px, 1vw, 6px); box-shadow: var(--shadow-md); border: 2px solid rgba(255,255,255,0.3); transition: var(--transition); flex-shrink: 0; }
+        .school-logo { 
+            width: clamp(40px, 9vw, 52px); 
+            height: clamp(40px, 9vw, 52px); 
+            object-fit: contain; 
+            background: white; 
+            border-radius: 50%; 
+            padding: clamp(4px, 1vw, 6px); 
+            box-shadow: var(--shadow-md); 
+            border: 2px solid rgba(255,255,255,0.3); 
+            transition: var(--transition); 
+            flex-shrink: 0;
+        }
         .school-logo:hover { transform: scale(1.05); }
-        .school-info h1 { color: white; font-size: clamp(14px, 3.5vw, 22px); font-weight: 700; margin-bottom: 2px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .school-info p { color: rgba(255,255,255,0.95); font-size: clamp(10px, 2.5vw, 13px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .header-notification-btn { position: relative; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3); width: clamp(40px, 9vw, 48px); height: clamp(40px, 9vw, 48px); border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); color: white; font-size: clamp(16px, 4vw, 20px); flex-shrink: 0; }
+        .school-info h1 { 
+            color: white; 
+            font-size: clamp(14px, 3.5vw, 22px); 
+            font-weight: 700; 
+            margin-bottom: 2px; 
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .school-info p { 
+            color: rgba(255,255,255,0.95); 
+            font-size: clamp(10px, 2.5vw, 13px);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .header-notification-btn { 
+            position: relative; 
+            background: rgba(255,255,255,0.2); 
+            border: 2px solid rgba(255,255,255,0.3); 
+            width: clamp(40px, 9vw, 48px); 
+            height: clamp(40px, 9vw, 48px); 
+            border-radius: 50%; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            transition: var(--transition); 
+            color: white; 
+            font-size: clamp(16px, 4vw, 20px); 
+            flex-shrink: 0;
+        }
         .header-notification-btn:hover { background: rgba(255,255,255,0.3); transform: scale(1.1); }
-        .notification-dot { position: absolute; top: -2px; right: -2px; width: 14px; height: 14px; background: var(--danger); border-radius: 50%; border: 2px solid white; animation: pulse 1.5s infinite; display: none; }
+        .notification-dot { 
+            position: absolute; 
+            top: -2px; right: -2px; 
+            width: 14px; height: 14px; 
+            background: var(--danger); 
+            border-radius: 50%; 
+            border: 2px solid white; 
+            animation: pulse 1.5s infinite; 
+            display: none;
+        }
         .notification-dot.active { display: block; }
 
         .app-layout { display: flex; flex: 1; }
-        .sidebar { width: clamp(220px, 22vw, 280px); background: rgba(255,255,255,0.98); border-right: 1px solid var(--border); padding: clamp(14px, 2vw, 24px) clamp(10px, 1.5vw, 16px); display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-md); flex-shrink: 0; }
-        .nav-btn { padding: clamp(10px, 2vw, 14px) clamp(12px, 2vw, 18px); border: none; background: transparent; color: var(--text-secondary); border-radius: var(--radius); font-family: inherit; font-weight: 500; font-size: clamp(12px, 2.8vw, 14px); cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: clamp(8px, 1.5vw, 12px); text-align: left; }
+        .sidebar { 
+            width: clamp(220px, 22vw, 280px); 
+            background: rgba(255,255,255,0.98);
+            border-right: 1px solid var(--border); 
+            padding: clamp(14px, 2vw, 24px) clamp(10px, 1.5vw, 16px); 
+            display: flex; 
+            flex-direction: column; 
+            gap: 8px; 
+            box-shadow: var(--shadow-md); 
+            flex-shrink: 0;
+        }
+        .nav-btn { 
+            padding: clamp(10px, 2vw, 14px) clamp(12px, 2vw, 18px); 
+            border: none; 
+            background: transparent; 
+            color: var(--text-secondary); 
+            border-radius: var(--radius); 
+            font-family: inherit; 
+            font-weight: 500; 
+            font-size: clamp(12px, 2.8vw, 14px); 
+            cursor: pointer; 
+            transition: var(--transition); 
+            display: flex; 
+            align-items: center; 
+            gap: clamp(8px, 1.5vw, 12px); 
+            text-align: left;
+        }
         .nav-btn:hover { background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); transform: translateX(4px); color: var(--primary); }
         .nav-btn.active { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; box-shadow: 0 4px 12px rgba(99,102,241,0.3); }
         .nav-btn i { font-size: clamp(14px, 3vw, 18px); width: clamp(18px, 4vw, 24px); }
@@ -163,36 +525,113 @@
 
         .main-content { flex: 1; padding: clamp(16px, 3vw, 32px); overflow-y: auto; min-width: 0; }
         .page-header { display: flex; align-items: center; gap: clamp(10px, 2vw, 16px); margin-bottom: clamp(20px, 4vw, 32px); }
-        .back-btn { background: white; border: 2px solid var(--border); width: clamp(38px, 8vw, 46px); height: clamp(38px, 8vw, 46px); border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); box-shadow: var(--shadow); color: var(--text); flex-shrink: 0; }
+        .back-btn { 
+            background: white; 
+            border: 2px solid var(--border); 
+            width: clamp(38px, 8vw, 46px); 
+            height: clamp(38px, 8vw, 46px); 
+            border-radius: 50%; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            transition: var(--transition); 
+            box-shadow: var(--shadow); 
+            color: var(--text); 
+            flex-shrink: 0;
+        }
         .back-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateX(-4px); }
         .page-title { font-size: clamp(22px, 5vw, 30px); font-weight: 700; color: white; text-shadow: 0 2px 8px rgba(0,0,0,0.2); }
 
-        .card { background: rgba(255,255,255,0.98); border-radius: var(--radius-xl); padding: clamp(20px, 4vw, 36px); box-shadow: var(--shadow-lg); margin-bottom: clamp(16px, 3vw, 24px); }
+        .card { 
+            background: rgba(255,255,255,0.98); 
+            border-radius: var(--radius-xl); 
+            padding: clamp(20px, 4vw, 36px); 
+            box-shadow: var(--shadow-lg); 
+            margin-bottom: clamp(16px, 3vw, 24px);
+        }
         .profile-card { text-align: center; max-width: min(680px, 95vw); margin: 0 auto; }
-        .avatar-large { width: clamp(100px, 22vw, 140px); height: clamp(100px, 22vw, 140px); border-radius: 50%; object-fit: cover; border: 5px solid var(--primary); margin-bottom: 16px; box-shadow: var(--shadow-lg); transition: var(--transition); }
+        .avatar-large { 
+            width: clamp(100px, 22vw, 140px); 
+            height: clamp(100px, 22vw, 140px); 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 5px solid var(--primary); 
+            margin-bottom: 16px; 
+            box-shadow: var(--shadow-lg); 
+            transition: var(--transition);
+        }
         .avatar-large:hover { transform: scale(1.05); }
         .user-name { font-size: clamp(22px, 5vw, 28px); font-weight: 700; margin-bottom: 4px; }
         .user-email { color: var(--text-secondary); font-size: clamp(12px, 3vw, 14px); margin-bottom: 8px; word-break: break-all; }
         
-        .role-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 20px; font-size: clamp(10px, 2.5vw, 12px); font-weight: 600; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+        .role-badge { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 6px; 
+            padding: 6px 16px; 
+            border-radius: 20px; 
+            font-size: clamp(10px, 2.5vw, 12px); 
+            font-weight: 600; 
+            margin-bottom: 16px; 
+            box-shadow: var(--shadow-sm);
+        }
         .role-badge.student { background: linear-gradient(135deg, var(--student-blue), #2563EB); color: white; }
         .role-badge.teacher { background: linear-gradient(135deg, var(--teacher-red), #B91C1C); color: white; }
         .role-badge.admin { background: linear-gradient(135deg, var(--admin-gold), #F59E0B); color: #000; }
         .role-badge.guest { background: linear-gradient(135deg, #9CA3AF, #6B7280); color: white; }
 
         .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: clamp(10px, 2vw, 16px); margin-top: 24px; }
-        .stat-card { background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); padding: clamp(16px, 3vw, 24px); border-radius: var(--radius-lg); border: 2px solid var(--border); box-shadow: var(--shadow); transition: var(--transition); cursor: pointer; position: relative; overflow: hidden; }
+        .stat-card { 
+            background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); 
+            padding: clamp(16px, 3vw, 24px); 
+            border-radius: var(--radius-lg); 
+            border: 2px solid var(--border); 
+            box-shadow: var(--shadow); 
+            transition: var(--transition); 
+            cursor: pointer; 
+            position: relative; 
+            overflow: hidden;
+        }
         .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
         .stat-value { font-size: clamp(26px, 6vw, 34px); font-weight: 700; color: var(--primary); margin-bottom: 6px; }
         .stat-label { font-size: clamp(11px, 2.5vw, 13px); color: var(--text-secondary); font-weight: 500; }
 
         .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: clamp(16px, 3vw, 24px); }
-        .item-card { background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); display: flex; flex-direction: column; border: 1px solid var(--border-light); }
+        .item-card { 
+            background: white; 
+            border-radius: var(--radius-lg); 
+            overflow: hidden; 
+            box-shadow: var(--shadow); 
+            transition: var(--transition); 
+            display: flex; 
+            flex-direction: column; 
+            border: 1px solid var(--border-light);
+        }
         .item-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-        .item-image { width: 100%; height: clamp(180px, 30vw, 220px); object-fit: cover; background: linear-gradient(135deg, #F3F4F6, #E5E7EB); cursor: zoom-in; transition: var(--transition); }
+        .item-image { 
+            width: 100%; 
+            height: clamp(180px, 30vw, 220px); 
+            object-fit: cover; 
+            background: linear-gradient(135deg, #F3F4F6, #E5E7EB); 
+            cursor: zoom-in; 
+            transition: var(--transition);
+        }
         .item-image:hover { opacity: 0.92; }
         .item-content { padding: clamp(16px, 3vw, 24px); flex: 1; display: flex; flex-direction: column; }
-        .item-badge { display: inline-flex; align-items: center; gap: 4px; padding: 6px 14px; border-radius: 20px; font-size: clamp(10px, 2.5vw, 11px); font-weight: 600; margin-bottom: 12px; background: var(--danger-50); color: var(--danger); width: fit-content; }
+        .item-badge { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 4px; 
+            padding: 6px 14px; 
+            border-radius: 20px; 
+            font-size: clamp(10px, 2.5vw, 11px); 
+            font-weight: 600; 
+            margin-bottom: 12px; 
+            background: var(--danger-50); 
+            color: var(--danger); 
+            width: fit-content;
+        }
         .item-badge.found { background: var(--success-50); color: var(--success-dark); }
         .item-title { font-size: clamp(16px, 4vw, 20px); font-weight: 700; margin-bottom: 10px; }
         .item-info { font-size: clamp(11px, 2.8vw, 13px); color: var(--text-secondary); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
@@ -202,13 +641,42 @@
         .item-author.admin { color: var(--admin-gold); }
         .item-actions { display: flex; gap: 10px; margin-top: auto; padding-top: 16px; flex-wrap: wrap; }
 
-        .report-type-selection { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: clamp(16px, 3vw, 24px); max-width: min(900px, 95vw); margin: 0 auto; }
-        .report-type-card { background: rgba(255,255,255,0.98); border-radius: var(--radius-xl); padding: clamp(28px, 5vw, 44px) clamp(20px, 4vw, 28px); text-align: center; cursor: pointer; transition: var(--transition); box-shadow: var(--shadow-lg); border: 3px solid transparent; position: relative; overflow: hidden; }
+        .report-type-selection { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); 
+            gap: clamp(16px, 3vw, 24px); 
+            max-width: min(900px, 95vw); 
+            margin: 0 auto;
+        }
+        .report-type-card { 
+            background: rgba(255,255,255,0.98); 
+            border-radius: var(--radius-xl); 
+            padding: clamp(28px, 5vw, 44px) clamp(20px, 4vw, 28px); 
+            text-align: center; 
+            cursor: pointer; 
+            transition: var(--transition); 
+            box-shadow: var(--shadow-lg); 
+            border: 3px solid transparent;
+            position: relative; 
+            overflow: hidden;
+        }
         .report-type-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-xl); }
         .report-type-card.lost:hover { border-color: var(--danger); }
         .report-type-card.found:hover { border-color: var(--success); }
         .report-type-card.admin:hover { border-color: var(--warning); }
-        .report-type-icon { width: clamp(72px, 15vw, 96px); height: clamp(72px, 15vw, 96px); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: clamp(32px, 7vw, 40px); color: white; box-shadow: var(--shadow-md); transition: var(--transition); }
+        .report-type-icon { 
+            width: clamp(72px, 15vw, 96px); 
+            height: clamp(72px, 15vw, 96px); 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin: 0 auto 20px; 
+            font-size: clamp(32px, 7vw, 40px); 
+            color: white; 
+            box-shadow: var(--shadow-md); 
+            transition: var(--transition);
+        }
         .report-type-card:hover .report-type-icon { transform: scale(1.1); }
         .report-type-card.lost .report-type-icon { background: linear-gradient(135deg, var(--danger), var(--danger-dark)); }
         .report-type-card.found .report-type-icon { background: linear-gradient(135deg, var(--success), var(--success-dark)); }
@@ -217,19 +685,70 @@
         .report-type-title { font-size: clamp(18px, 4vw, 22px); font-weight: 700; margin-bottom: 10px; }
         .report-type-desc { font-size: clamp(12px, 3vw, 13px); color: var(--text-secondary); line-height: 1.6; }
 
-        .file-upload-box { border: 2px dashed var(--border); border-radius: var(--radius); padding: clamp(20px, 4vw, 28px); text-align: center; cursor: pointer; transition: var(--transition); background: var(--border-light); display: block; }
+        .file-upload-box { 
+            border: 2px dashed var(--border); 
+            border-radius: var(--radius); 
+            padding: clamp(20px, 4vw, 28px); 
+            text-align: center; 
+            cursor: pointer; 
+            transition: var(--transition); 
+            background: var(--border-light); 
+            display: block;
+        }
         .file-upload-box:hover { border-color: var(--primary); background: var(--primary-50); }
         .file-upload-box i { font-size: clamp(26px, 5vw, 32px); color: var(--text-muted); margin-bottom: 10px; }
         .preview-container { margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; }
         .preview-item { position: relative; width: 100px; height: 100px; border-radius: 8px; overflow: hidden; border: 2px solid var(--border); box-shadow: var(--shadow-sm); }
         .preview-item img, .preview-item video { width: 100%; height: 100%; object-fit: cover; }
 
-        .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.75); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 10000; animation: fadeIn 0.3s ease; padding: clamp(10px, 2vw, 20px); }
-        .modal-content { background: white; border-radius: var(--radius-xl); padding: clamp(20px, 4vw, 36px); max-width: min(580px, 95vw); width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-xl); animation: zoomIn 0.3s ease; }
+        .modal-overlay { 
+            position: fixed; 
+            inset: 0; 
+            background: rgba(15,23,42,0.75); 
+            backdrop-filter: blur(8px); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            z-index: 10000; 
+            animation: fadeIn 0.3s ease;
+            padding: clamp(10px, 2vw, 20px);
+        }
+        .modal-content { 
+            background: white; 
+            border-radius: var(--radius-xl); 
+            padding: clamp(20px, 4vw, 36px); 
+            max-width: min(580px, 95vw); 
+            width: 100%; 
+            max-height: 90vh; 
+            overflow-y: auto; 
+            box-shadow: var(--shadow-xl); 
+            animation: zoomIn 0.3s ease;
+        }
         .modal-content.large { max-width: min(900px, 95vw); }
-        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--border-light); }
+        .modal-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 24px; 
+            padding-bottom: 16px; 
+            border-bottom: 2px solid var(--border-light);
+        }
         .modal-title { font-size: clamp(18px, 4vw, 22px); font-weight: 700; }
-        .modal-close { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text-muted); transition: var(--transition-fast); width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; flex-shrink: 0; }
+        .modal-close { 
+            background: none; 
+            border: none; 
+            font-size: 22px; 
+            cursor: pointer; 
+            color: var(--text-muted); 
+            transition: var(--transition-fast); 
+            width: 36px; 
+            height: 36px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 50%; 
+            flex-shrink: 0;
+        }
         .modal-close:hover { color: var(--danger); background: var(--danger-50); }
 
         /* ===== LIGHTBOX ===== */
@@ -237,17 +756,58 @@
         .lightbox-inner { position: relative; max-width: 92vw; max-height: 88vh; display: flex; flex-direction: column; align-items: center; }
         .lightbox-img { max-width: 92vw; max-height: 78vh; object-fit: contain; border-radius: var(--radius); box-shadow: 0 0 60px rgba(0,0,0,0.6); animation: zoomIn 0.3s ease; }
         .lightbox-caption { color: white; margin-top: 14px; font-size: clamp(13px, 3vw, 15px); font-weight: 600; text-align: center; text-shadow: 0 2px 8px rgba(0,0,0,0.5); padding: 0 12px; }
-        .lightbox-close { position: absolute; top: -52px; right: 0; background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.3); color: white; width: 44px; height: 44px; border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+        .lightbox-close { 
+            position: absolute; 
+            top: -52px; right: 0; 
+            background: rgba(255,255,255,0.15); 
+            border: 2px solid rgba(255,255,255,0.3); 
+            color: white; 
+            width: 44px; height: 44px; 
+            border-radius: 50%; 
+            font-size: 20px; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            transition: var(--transition);
+        }
         .lightbox-close:hover { background: var(--danger); border-color: var(--danger); transform: rotate(90deg); }
 
         /* ===== ANNOUNCEMENT ===== */
-        .announcement-section { background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); border: 2px solid var(--primary-light); border-radius: var(--radius-xl); padding: clamp(20px, 4vw, 32px); margin-bottom: clamp(20px, 4vw, 32px); box-shadow: var(--shadow-lg); }
-        .announcement-section h3 { color: var(--primary-dark); margin-bottom: 24px; font-size: clamp(18px, 4vw, 22px); display: flex; align-items: center; gap: 12px; }
+        .announcement-section { 
+            background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); 
+            border: 2px solid var(--primary-light); 
+            border-radius: var(--radius-xl); 
+            padding: clamp(20px, 4vw, 32px); 
+            margin-bottom: clamp(20px, 4vw, 32px); 
+            box-shadow: var(--shadow-lg);
+        }
+        .announcement-section h3 { 
+            color: var(--primary-dark); 
+            margin-bottom: 24px; 
+            font-size: clamp(18px, 4vw, 22px); 
+            display: flex; 
+            align-items: center; 
+            gap: 12px;
+        }
         .announcement-form-group { margin-bottom: 18px; }
         .announcement-form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: clamp(12px, 3vw, 14px); }
         .announcement-form-group .required { color: var(--danger); }
-        .announcement-form-group input, .announcement-form-group textarea, .announcement-form-group select { width: 100%; padding: clamp(10px, 2.5vw, 12px) clamp(12px, 3vw, 16px); border: 2px solid var(--border); border-radius: var(--radius); font-family: inherit; font-size: clamp(12px, 3vw, 14px); transition: var(--transition); background: white; }
-        .announcement-form-group input:focus, .announcement-form-group textarea:focus, .announcement-form-group select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+        .announcement-form-group input, .announcement-form-group textarea, .announcement-form-group select { 
+            width: 100%; 
+            padding: clamp(10px, 2.5vw, 12px) clamp(12px, 3vw, 16px); 
+            border: 2px solid var(--border); 
+            border-radius: var(--radius); 
+            font-family: inherit; 
+            font-size: clamp(12px, 3vw, 14px); 
+            transition: var(--transition); 
+            background: white;
+        }
+        .announcement-form-group input:focus, .announcement-form-group textarea:focus, .announcement-form-group select:focus { 
+            outline: none; 
+            border-color: var(--primary); 
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+        }
         .announcement-form-group textarea { min-height: 110px; resize: vertical; }
         .user-selection-box { background: white; border: 2px solid var(--border); border-radius: var(--radius); padding: 16px; margin-top: 8px; }
         .user-selection-box label { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 12px; font-size: 14px; }
@@ -269,9 +829,23 @@
         .status-badge.resolved { background: var(--success-100); color: var(--success-dark); }
         .status-badge.rejected { background: var(--danger-100); color: var(--danger-dark); }
 
-        /* Admin Member Tabs */
-        .member-tabs { display: flex; gap: 12px; margin-bottom: 20px; border-bottom: 2px solid var(--border); padding-bottom: 0; }
-        .member-tab { padding: 12px 20px; background: transparent; border: none; border-bottom: 3px solid transparent; font-family: inherit; font-weight: 600; font-size: 14px; color: var(--text-secondary); cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 8px; margin-bottom: -2px; }
+        .member-tabs { display: flex; gap: 12px; margin-bottom: 20px; border-bottom: 2px solid var(--border); padding-bottom: 0; flex-wrap: wrap; }
+        .member-tab { 
+            padding: 12px 20px; 
+            background: transparent; 
+            border: none; 
+            border-bottom: 3px solid transparent; 
+            font-family: inherit; 
+            font-weight: 600; 
+            font-size: 14px; 
+            color: var(--text-secondary); 
+            cursor: pointer; 
+            transition: var(--transition); 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            margin-bottom: -2px;
+        }
         .member-tab:hover { color: var(--primary); }
         .member-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
         .member-tab .tab-count { background: var(--primary-100); color: var(--primary-dark); padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
@@ -287,22 +861,69 @@
         .admin-report-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
         .admin-report-actions .btn { flex: 1; min-width: 100px; }
 
-        /* ===== SETTINGS PAGE (NEW DESIGN) ===== */
+        /* ===== SETTINGS PAGE ===== */
         .settings-wrapper { max-width: min(1000px, 95vw); margin: 0 auto; }
-        .settings-hero { background: white; border-radius: var(--radius-xl); padding: clamp(20px, 4vw, 32px); display: flex; align-items: center; gap: clamp(16px, 3vw, 28px); box-shadow: var(--shadow-lg); margin-bottom: 24px; flex-wrap: wrap; position: relative; overflow: hidden; }
+        .settings-hero { 
+            background: white; 
+            border-radius: var(--radius-xl); 
+            padding: clamp(20px, 4vw, 32px); 
+            display: flex; 
+            align-items: center; 
+            gap: clamp(16px, 3vw, 28px); 
+            box-shadow: var(--shadow-lg); 
+            margin-bottom: 24px; 
+            flex-wrap: wrap; 
+            position: relative; 
+            overflow: hidden;
+        }
         .settings-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--primary), var(--success), var(--warning)); }
         .hero-avatar-col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-        .hero-avatar { width: clamp(90px, 20vw, 128px); height: clamp(90px, 20vw, 128px); border-radius: 50%; object-fit: cover; border: 5px solid white; box-shadow: 0 0 0 4px var(--primary-light), var(--shadow-lg); transition: var(--transition); }
+        .hero-avatar { 
+            width: clamp(90px, 20vw, 128px); 
+            height: clamp(90px, 20vw, 128px); 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 5px solid white; 
+            box-shadow: 0 0 0 4px var(--primary-light), var(--shadow-lg); 
+            transition: var(--transition);
+        }
         .hero-avatar:hover { transform: scale(1.04); }
         .hero-avatar-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
         .hero-info-col { flex: 1; min-width: min(240px, 100%); }
-        .hero-name { font-size: clamp(20px, 5vw, 26px); font-weight: 800; background: linear-gradient(135deg, var(--text), var(--primary-dark)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; word-break: break-word; }
+        .hero-name { 
+            font-size: clamp(20px, 5vw, 26px); 
+            font-weight: 800; 
+            background: linear-gradient(135deg, var(--text), var(--primary-dark)); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            background-clip: text; 
+            word-break: break-word;
+        }
         .hero-email { font-size: clamp(12px, 3vw, 13px); color: var(--text-secondary); margin-bottom: 10px; word-break: break-all; }
         .hero-chips { display: flex; gap: 8px; flex-wrap: wrap; }
-        .hero-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; font-size: clamp(10px, 2.5vw, 12px); font-weight: 600; background: var(--primary-50); color: var(--primary-dark); border: 1px solid var(--primary-100); }
+        .hero-chip { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 6px; 
+            padding: 5px 12px; 
+            border-radius: 20px; 
+            font-size: clamp(10px, 2.5vw, 12px); 
+            font-weight: 600; 
+            background: var(--primary-50); 
+            color: var(--primary-dark); 
+            border: 1px solid var(--primary-100);
+        }
 
         .settings-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: start; }
-        .settings-panel { background: white; border-radius: var(--radius-lg); padding: clamp(18px, 3.5vw, 26px); box-shadow: var(--shadow); border: 1px solid var(--border-light); margin-bottom: 24px; transition: var(--transition); }
+        .settings-panel { 
+            background: white; 
+            border-radius: var(--radius-lg); 
+            padding: clamp(18px, 3.5vw, 26px); 
+            box-shadow: var(--shadow); 
+            border: 1px solid var(--border-light); 
+            margin-bottom: 24px; 
+            transition: var(--transition);
+        }
         .settings-panel:hover { box-shadow: var(--shadow-md); }
         .panel-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px dashed var(--border); }
         .panel-chip { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; flex-shrink: 0; box-shadow: var(--shadow-sm); }
@@ -320,35 +941,16 @@
         .field-inline .form-control { flex: 1; }
         .field-inline .btn { width: auto; white-space: nowrap; padding: clamp(10px, 2.5vw, 12px) clamp(12px, 3vw, 16px); font-size: clamp(11px, 2.8vw, 13px); }
 
-        /* ===== AI PASSWORD ANALYZER ===== */
-        .password-analyzer { background: linear-gradient(135deg, #F8FAFC, #F1F5F9); border: 2px solid var(--border); border-radius: var(--radius); padding: clamp(12px, 3vw, 16px); margin-top: 12px; }
-        .pa-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-        .pa-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: white; flex-shrink: 0; }
-        .pa-icon.weak { background: linear-gradient(135deg, var(--danger), var(--danger-dark)); }
-        .pa-icon.medium { background: linear-gradient(135deg, var(--warning), var(--warning-dark)); }
-        .pa-icon.strong { background: linear-gradient(135deg, var(--success), var(--success-dark)); }
-        .pa-icon.very-strong { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
-        .pa-title { font-size: clamp(12px, 3vw, 14px); font-weight: 700; }
-        .pa-subtitle { font-size: clamp(10px, 2.5vw, 12px); color: var(--text-muted); }
-        
-        .pa-meter { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 12px; }
-        .pa-meter-fill { height: 100%; border-radius: 4px; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), background 0.5s; }
-        
-        .pa-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 8px; margin-bottom: 12px; }
-        .pa-metric { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: white; border-radius: 8px; border: 1px solid var(--border-light); font-size: clamp(10px, 2.5vw, 12px); }
-        .pa-metric i { width: 16px; text-align: center; }
-        .pa-metric.pass { color: var(--success); }
-        .pa-metric.fail { color: var(--text-muted); }
-        .pa-metric .metric-label { color: var(--text-secondary); }
-        
-        .pa-suggestions { background: white; border-radius: 8px; padding: 12px; border-left: 4px solid var(--primary); }
-        .pa-suggestions-title { font-size: clamp(11px, 2.8vw, 12px); font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
-        .pa-suggestions ul { list-style: none; padding: 0; margin: 0; }
-        .pa-suggestions li { font-size: clamp(10px, 2.5vw, 12px); color: var(--text-secondary); padding: 3px 0; padding-left: 16px; position: relative; line-height: 1.5; }
-        .pa-suggestions li::before { content: '💡'; position: absolute; left: 0; font-size: 10px; }
-
         .account-list { display: flex; flex-direction: column; gap: 12px; }
-        .account-row { display: flex; align-items: center; gap: 12px; padding: clamp(10px, 2.5vw, 12px) clamp(12px, 3vw, 14px); background: var(--border-light); border-radius: var(--radius); transition: var(--transition-fast); }
+        .account-row { 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            padding: clamp(10px, 2.5vw, 12px) clamp(12px, 3vw, 14px); 
+            background: var(--border-light); 
+            border-radius: var(--radius); 
+            transition: var(--transition-fast);
+        }
         .account-row:hover { background: var(--primary-50); }
         .account-row i { width: 32px; height: 32px; border-radius: 10px; background: white; color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 14px; box-shadow: var(--shadow-sm); flex-shrink: 0; }
         .account-row .ar-label { font-size: clamp(10px, 2.5vw, 11px); color: var(--text-muted); }
@@ -363,13 +965,33 @@
         /* ===== NOTIFICATIONS ===== */
         .notification-page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; }
         .notification-actions-bar { display: flex; gap: 12px; flex-wrap: wrap; }
-        .notification-legend-box { background: white; border-radius: var(--radius-lg); padding: clamp(12px, 3vw, 16px) clamp(16px, 3.5vw, 24px); margin-bottom: 24px; box-shadow: var(--shadow); display: flex; align-items: center; gap: clamp(16px, 3vw, 24px); flex-wrap: wrap; border: 1px solid var(--border-light); }
+        .notification-legend-box { 
+            background: white; 
+            border-radius: var(--radius-lg); 
+            padding: clamp(12px, 3vw, 16px) clamp(16px, 3.5vw, 24px); 
+            margin-bottom: 24px; 
+            box-shadow: var(--shadow); 
+            display: flex; 
+            align-items: center; 
+            gap: clamp(16px, 3vw, 24px); 
+            flex-wrap: wrap; 
+            border: 1px solid var(--border-light);
+        }
         .legend-item { display: flex; align-items: center; gap: 8px; font-size: clamp(12px, 3vw, 14px); color: var(--text-secondary); font-weight: 500; }
         .legend-dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
         .legend-dot.success { background: var(--success); }
         .legend-dot.danger { background: var(--danger); }
         .legend-dot.warning { background: var(--warning); }
-        .notification-card { background: white; border-radius: var(--radius); padding: clamp(16px, 3.5vw, 20px) clamp(18px, 4vw, 24px); margin-bottom: 16px; box-shadow: var(--shadow); border-left: 5px solid var(--primary); transition: var(--transition); border: 1px solid var(--border-light); }
+        .notification-card { 
+            background: white; 
+            border-radius: var(--radius); 
+            padding: clamp(16px, 3.5vw, 20px) clamp(18px, 4vw, 24px); 
+            margin-bottom: 16px; 
+            box-shadow: var(--shadow); 
+            border-left: 5px solid var(--primary); 
+            transition: var(--transition); 
+            border: 1px solid var(--border-light);
+        }
         .notification-card:hover { transform: translateX(4px); box-shadow: var(--shadow-md); }
         .notification-card.type-admin_response { border-left-color: var(--success); background: var(--success-50); }
         .notification-card.type-admin_reject { border-left-color: var(--danger); background: var(--danger-50); }
@@ -385,7 +1007,21 @@
         .notif-badge.warning { background: var(--warning-100); color: var(--warning-dark); }
 
         .view-toggle-container { display: flex; gap: 12px; margin-bottom: 32px; background: white; padding: 8px; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
-        .view-toggle-btn { flex: 1; padding: clamp(10px, 2.5vw, 14px) clamp(16px, 3vw, 24px); border: none; border-radius: var(--radius); font-family: inherit; font-weight: 600; font-size: clamp(13px, 3vw, 15px); cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .view-toggle-btn { 
+            flex: 1; 
+            padding: clamp(10px, 2.5vw, 14px) clamp(16px, 3vw, 24px); 
+            border: none; 
+            border-radius: var(--radius); 
+            font-family: inherit; 
+            font-weight: 600; 
+            font-size: clamp(13px, 3vw, 15px); 
+            cursor: pointer; 
+            transition: var(--transition); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 8px;
+        }
         .view-toggle-btn.active.lost { background: linear-gradient(135deg, var(--danger), var(--danger-dark)); color: white; box-shadow: 0 4px 12px rgba(239,68,68,0.3); }
         .view-toggle-btn.active.found { background: linear-gradient(135deg, var(--success), var(--success-dark)); color: white; box-shadow: 0 4px 12px rgba(16,185,129,0.3); }
         .view-toggle-btn:not(.active) { background: var(--border-light); color: var(--text-secondary); }
@@ -399,19 +1035,35 @@
         .user-detail-label { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; font-weight: 500; }
         .user-detail-value { font-size: 14px; font-weight: 600; word-break: break-all; }
 
-        .password-strength { margin-top: 8px; font-size: 12px; }
-        .strength-bar { height: 4px; background: var(--border); border-radius: 2px; margin-top: 4px; overflow: hidden; }
-        .strength-fill { height: 100%; transition: var(--transition); border-radius: 2px; }
-        .strength-weak { background: var(--danger); width: 33%; }
-        .strength-medium { background: var(--warning); width: 66%; }
-        .strength-strong { background: var(--success); width: 100%; }
-
-        .guest-banner { background: linear-gradient(135deg, var(--warning), var(--warning-dark)); color: white; padding: clamp(10px, 2.5vw, 12px) clamp(14px, 3vw, 20px); border-radius: var(--radius); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-md); font-size: clamp(12px, 3vw, 14px); }
+        .guest-banner { 
+            background: linear-gradient(135deg, var(--warning), var(--warning-dark)); 
+            color: white; 
+            padding: clamp(10px, 2.5vw, 12px) clamp(14px, 3vw, 20px); 
+            border-radius: var(--radius); 
+            margin-bottom: 20px; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            box-shadow: var(--shadow-md); 
+            font-size: clamp(12px, 3vw, 14px);
+        }
         .guest-banner i { font-size: 20px; }
         .guest-banner span { font-weight: 600; }
 
         .guest-profile-card { text-align: center; padding: clamp(28px, 6vw, 48px) clamp(20px, 4vw, 36px); }
-        .guest-icon-wrapper { width: clamp(90px, 20vw, 120px); height: clamp(90px, 20vw, 120px); margin: 0 auto 24px; background: linear-gradient(135deg, var(--warning-50), var(--warning-100)); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 4px solid var(--warning); box-shadow: var(--shadow-lg); animation: bounceIn 0.6s ease-out; }
+        .guest-icon-wrapper { 
+            width: clamp(90px, 20vw, 120px); 
+            height: clamp(90px, 20vw, 120px); 
+            margin: 0 auto 24px; 
+            background: linear-gradient(135deg, var(--warning-50), var(--warning-100)); 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border: 4px solid var(--warning); 
+            box-shadow: var(--shadow-lg); 
+            animation: bounceIn 0.6s ease-out;
+        }
         .guest-icon-wrapper i { font-size: clamp(40px, 10vw, 56px); color: var(--warning); }
         .guest-title { font-size: clamp(20px, 5vw, 24px); font-weight: 700; margin-bottom: 12px; }
         .guest-description { font-size: clamp(13px, 3vw, 15px); color: var(--text-secondary); margin-bottom: 28px; line-height: 1.6; max-width: 500px; margin-left: auto; margin-right: auto; }
@@ -425,7 +1077,17 @@
         .guest-cta-buttons .btn { max-width: 200px; }
 
         #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 12px; max-width: min(400px, 90vw); }
-        .toast { background: white; padding: clamp(14px, 3vw, 18px) clamp(16px, 3.5vw, 24px); border-radius: var(--radius); box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 14px; border-left: 5px solid var(--primary); animation: slideIn 0.4s cubic-bezier(0.4,0,0.2,1); }
+        .toast { 
+            background: white; 
+            padding: clamp(14px, 3vw, 18px) clamp(16px, 3.5vw, 24px); 
+            border-radius: var(--radius); 
+            box-shadow: var(--shadow-lg); 
+            display: flex; 
+            align-items: center; 
+            gap: 14px; 
+            border-left: 5px solid var(--primary); 
+            animation: slideIn 0.4s cubic-bezier(0.4,0,0.2,1);
+        }
         .toast.success { border-left-color: var(--success); }
         .toast.error { border-left-color: var(--danger); }
         .toast.warning { border-left-color: var(--warning); }
@@ -434,7 +1096,6 @@
         #loading-overlay { position: fixed; inset: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 9998; }
         .spinner { width: 56px; height: 56px; border: 5px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
 
-        /* Suspension Modal */
         .suspend-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); gap: 10px; margin-bottom: 16px; }
         .suspend-option { position: relative; cursor: pointer; }
         .suspend-option input { position: absolute; opacity: 0; }
@@ -446,37 +1107,21 @@
         .suspend-option input:checked + .suspend-option-card i, .suspend-option input:checked + .suspend-option-card .so-title { color: var(--warning-dark); }
         .suspend-option-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 
-        /* ===== RESPONSIVE BREAKPOINTS ===== */
+        /* ===== RESPONSIVE ===== */
         @media (max-width: 1024px) {
             .settings-grid { grid-template-columns: 1fr; }
         }
-        
         @media (max-width: 768px) {
             .app-layout { flex-direction: column; }
-            .sidebar { 
-                width: 100%; 
-                border-right: none; 
-                border-bottom: 1px solid var(--border); 
-                flex-direction: row; 
-                flex-wrap: wrap; 
-                padding: clamp(10px, 2vw, 16px); 
-                gap: 8px;
-            }
-            .nav-btn { 
-                flex: 1; 
-                min-width: clamp(100px, 25vw, 140px); 
-                padding: clamp(8px, 2vw, 12px) clamp(10px, 2vw, 16px); 
-                font-size: clamp(11px, 2.8vw, 13px); 
-                justify-content: center;
-            }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); flex-direction: row; flex-wrap: wrap; padding: clamp(10px, 2vw, 16px); gap: 8px; }
+            .nav-btn { flex: 1; min-width: clamp(100px, 25vw, 140px); padding: clamp(8px, 2vw, 12px) clamp(10px, 2vw, 16px); font-size: clamp(11px, 2.8vw, 13px); justify-content: center; }
             .form-row { grid-template-columns: 1fr; }
             .field-inline { flex-direction: column; }
             .field-inline .btn { width: 100%; }
             .member-tabs { flex-wrap: wrap; }
             .member-tab { flex: 1; min-width: 120px; justify-content: center; }
-            .pa-metrics { grid-template-columns: 1fr 1fr; }
+            .pa-v2-stats { grid-template-columns: 1fr 1fr; }
         }
-        
         @media (max-width: 480px) {
             .btn { padding: 12px 18px; font-size: 13px; }
             .toast { min-width: 260px; padding: 14px 18px; }
@@ -486,18 +1131,11 @@
             .admin-report-actions { flex-direction: column; }
             .admin-report-actions .btn { width: 100%; }
             .suspend-options { grid-template-columns: 1fr 1fr; }
+            .pa-v2-stats { grid-template-columns: 1fr; }
         }
-        
         @media (max-width: 360px) {
             .school-info p { display: none; }
             .nav-btn span { font-size: 11px; }
-            .pa-metrics { grid-template-columns: 1fr; }
-        }
-        
-        /* Container Queries for modern browsers */
-        @container (max-width: 500px) {
-            .settings-hero { flex-direction: column; text-align: center; }
-            .hero-chips { justify-content: center; }
         }
     </style>
 </head>
@@ -511,14 +1149,14 @@
                 <h1 id="auth-title">เข้าสู่ระบบ</h1>
                 <p>ระบบแจ้งและติดตามของหาย - โรงเรียนหอวัง ปทุมธานี</p>
             </div>
-            <form id="form-login" class="fade-in">
+            <form id="form-login" class="fade-in" autocomplete="off">
                 <div class="form-group">
                     <label>อีเมล</label>
-                    <input type="email" id="login-email" class="form-control" placeholder="name@hwp.ac.th" required>
+                    <input type="email" id="login-email" class="form-control" placeholder="name@hwp.ac.th" required autocomplete="off" data-lpignored="true">
                 </div>
                 <div class="form-group">
                     <label>รหัสผ่าน</label>
-                    <input type="password" id="login-pass" class="form-control" placeholder="••••••••" required>
+                    <input type="password" id="login-pass" class="form-control" placeholder="••••••••" required autocomplete="new-password" data-lpignored="true">
                 </div>
                 <button type="submit" class="btn btn-primary"><i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ</button>
                 <div class="auth-switch">ยังไม่มีบัญชี? <a onclick="App.toggleAuth('register')">สร้างบัญชีใหม่</a></div>
@@ -528,7 +1166,7 @@
                 </button>
             </form>
 
-            <form id="form-register" class="hidden fade-in">
+            <form id="form-register" class="hidden fade-in" autocomplete="off">
                 <div class="role-selector">
                     <label class="role-option">
                         <input type="radio" name="reg-role" value="student" checked onchange="App.toggleRegRole('student')">
@@ -555,20 +1193,20 @@
 
                 <div class="form-group">
                     <label>ชื่อ-นามสกุลจริง <span class="req">*</span></label>
-                    <input type="text" id="reg-realname" class="form-control" placeholder="เช่น เด็กชายสมชาย ใจดี" required>
+                    <input type="text" id="reg-realname" class="form-control" placeholder="เช่น เด็กชายสมชาย ใจดี" required autocomplete="off">
                 </div>
 
                 <div id="reg-student-only">
                     <div class="form-group">
                         <label>ชื่อเล่น <span class="req">*</span></label>
-                        <input type="text" id="reg-nickname" class="form-control" placeholder="เช่น บีม, แอนนี่">
+                        <input type="text" id="reg-nickname" class="form-control" placeholder="เช่น บีม, แอนนี่" autocomplete="off">
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label>อีเมล <span class="req">*</span></label>
-                    <input type="email" id="reg-email" class="form-control" placeholder="name@hwp.ac.th" required>
-                    <div class="field-hint" id="email-hint"><i class="fa-solid fa-circle-info"></i> นักเรียนต้องใช้รูปแบบ @hwp.ac.th เท่านั้น</div>
+                    <input type="email" id="reg-email" class="form-control" placeholder="00000@hwp.ac.th" required autocomplete="off" data-lpignored="true" oninput="App.validateStudentEmail(this.value)">
+                    <div class="field-hint" id="email-hint"><i class="fa-solid fa-circle-info"></i> นักเรียนต้องใช้รูปแบบ <strong>xxxxx@hwp.ac.th</strong> (x = 00000 ถึง 99999)</div>
                 </div>
 
                 <div class="form-row">
@@ -580,7 +1218,7 @@
                     </div>
                     <div class="form-group">
                         <label id="homeroom-label">ห้อง Homeroom <span class="req">*</span></label>
-                        <input type="text" id="reg-homeroom" class="form-control" placeholder="เช่น 101, 205" required>
+                        <input type="text" id="reg-homeroom" class="form-control" placeholder="เช่น 101, 205" required autocomplete="off">
                     </div>
                 </div>
 
@@ -592,19 +1230,22 @@
 
                 <div class="form-group">
                     <label>เบอร์โทรศัพท์ <span class="req">*</span></label>
-                    <input type="tel" id="reg-phone" class="form-control" placeholder="000-000-0000" maxlength="12" required>
+                    <input type="tel" id="reg-phone" class="form-control" placeholder="000-000-0000" maxlength="12" required autocomplete="off">
                     <div class="field-hint warn"><i class="fa-solid fa-triangle-exclamation"></i> บังคับรูปแบบ XXX-XXX-XXXX</div>
                 </div>
 
                 <div class="form-group">
                     <label>รหัสผ่าน (อย่างน้อย 8 ตัวอักษร) <span class="req">*</span></label>
-                    <input type="password" id="reg-pass" class="form-control" placeholder="••••••••" minlength="8" required oninput="App.analyzePassword(this.value, 'reg')">
+                    <input type="password" id="reg-pass" class="form-control" placeholder="••••••••" minlength="8" required autocomplete="new-password" data-lpignored="true" oninput="App.analyzePassword(this.value, 'reg')">
                     <div id="reg-password-analyzer"></div>
                 </div>
 
                 <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> สมัครบัญชี</button>
                 <div class="auth-switch">มีบัญชีแล้ว? <a onclick="App.toggleAuth('login')">เข้าสู่ระบบ</a></div>
             </form>
+            
+            <!-- Version Badge -->
+            <div class="version-badge">V_06H</div>
         </div>
     </div>
 
@@ -682,11 +1323,11 @@
                         <form id="form-problem">
                             <div class="form-group">
                                 <label>หัวข้อเรื่อง <span class="req">*</span></label>
-                                <input type="text" id="problem-subject" class="form-control" placeholder="เช่น ปัญหาการใช้งาน, รายงานข้อผิดพลาด" required>
+                                <input type="text" id="problem-subject" class="form-control" placeholder="เช่น ปัญหาการใช้งาน" required autocomplete="off">
                             </div>
                             <div class="form-group">
                                 <label>รายละเอียดหรือปัญหาที่พบ <span class="req">*</span></label>
-                                <textarea id="problem-description" class="form-control" placeholder="อธิบายรายละเอียดหรือปัญหาที่พบอย่างชัดเจน" required></textarea>
+                                <textarea id="problem-description" class="form-control" placeholder="อธิบายรายละเอียด" required></textarea>
                             </div>
                             <div class="form-group">
                                 <label>รูปภาพประกอบ (ไม่บังคับ)</label>
@@ -712,7 +1353,7 @@
                         <form id="form-lost">
                             <div class="form-group">
                                 <label>ชื่อสิ่งของ <span class="req">*</span></label>
-                                <input type="text" id="lost-title" class="form-control" placeholder="เช่น กระเป๋าสีดำ, นาฬิกา" required>
+                                <input type="text" id="lost-title" class="form-control" placeholder="เช่น กระเป๋าสีดำ" required autocomplete="off">
                             </div>
                             <div class="form-group">
                                 <label>หมวดหมู่ <span class="req">*</span></label>
@@ -724,11 +1365,11 @@
                             </div>
                             <div class="form-group">
                                 <label>สถานที่หาย (หากจำได้)</label>
-                                <input type="text" id="lost-location" class="form-control" placeholder="เช่น ห้อง 10/3, โรงอาหาร">
+                                <input type="text" id="lost-location" class="form-control" placeholder="เช่น ห้อง 10/3" autocomplete="off">
                             </div>
                             <div class="form-group">
                                 <label>รายละเอียดลักษณะของ <span class="req">*</span></label>
-                                <textarea id="lost-desc" class="form-control" placeholder="บอกลักษณะเฉพาะ สี ยี่ห้อ" required></textarea>
+                                <textarea id="lost-desc" class="form-control" placeholder="บอกลักษณะเฉพาะ" required></textarea>
                             </div>
                             <div class="form-group">
                                 <label>รูปภาพหรือวิดีโอ (หากมี - ไม่บังคับ)</label>
@@ -755,7 +1396,7 @@
                         <form id="form-found">
                             <div class="form-group">
                                 <label>ชื่อสิ่งของ <span class="req">*</span></label>
-                                <input type="text" id="found-title" class="form-control" placeholder="เช่น กระเป๋าสีดำ, นาฬิกา" required>
+                                <input type="text" id="found-title" class="form-control" placeholder="เช่น กระเป๋าสีดำ" required autocomplete="off">
                             </div>
                             <div class="form-group">
                                 <label>หมวดหมู่ <span class="req">*</span></label>
@@ -767,11 +1408,11 @@
                             </div>
                             <div class="form-group">
                                 <label>สถานที่พบ <span class="req">*</span></label>
-                                <input type="text" id="found-location" class="form-control" placeholder="เช่น ห้อง 10/3, โรงอาหาร" required>
+                                <input type="text" id="found-location" class="form-control" placeholder="เช่น ห้อง 10/3" required autocomplete="off">
                             </div>
                             <div class="form-group">
                                 <label>รายละเอียดลักษณะของ <span class="req">*</span></label>
-                                <textarea id="found-desc" class="form-control" placeholder="บอกลักษณะเฉพาะ สี ยี่ห้อ" required></textarea>
+                                <textarea id="found-desc" class="form-control" placeholder="บอกลักษณะเฉพาะ" required></textarea>
                             </div>
                             <div class="form-group">
                                 <label>รูปภาพหรือวิดีโอ <span class="req">*</span></label>
@@ -831,7 +1472,7 @@
                         <form id="form-announcement">
                             <div class="announcement-form-group">
                                 <label>หัวข้อประกาศ <span class="required">*</span></label>
-                                <input type="text" id="announcement-title" class="form-control" placeholder="เช่น ปิดระบบบำรุงรักษา" required>
+                                <input type="text" id="announcement-title" class="form-control" placeholder="เช่น ปิดระบบบำรุงรักษา" required autocomplete="off">
                             </div>
                             <div class="announcement-form-group">
                                 <label>รายละเอียด <span class="required">*</span></label>
@@ -865,8 +1506,6 @@
                     <div class="card">
                         <div class="admin-section">
                             <h3><i class="fa-solid fa-users" style="color: var(--primary);"></i> จัดการสมาชิก</h3>
-                            
-                            <!-- NEW: Member Tabs -->
                             <div class="member-tabs">
                                 <button class="member-tab active" onclick="App.switchMemberTab('student')" data-tab="student">
                                     <i class="fa-solid fa-user-graduate"></i> นักเรียน
@@ -877,7 +1516,6 @@
                                     <span class="tab-count" id="tab-teacher-count">0</span>
                                 </button>
                             </div>
-                            
                             <div id="admin-users-list"></div>
                         </div>
                     </div>
@@ -924,7 +1562,7 @@
                                         <div class="field-block">
                                             <label>ชื่อ-นามสกุล</label>
                                             <div class="field-inline">
-                                                <input type="text" id="settings-username" class="form-control" placeholder="ชื่อ-นามสกุล">
+                                                <input type="text" id="settings-username" class="form-control" placeholder="ชื่อ-นามสกุล" autocomplete="off">
                                                 <button class="btn btn-primary" onclick="App.updateUsername()"><i class="fa-solid fa-check"></i> บันทึก</button>
                                             </div>
                                         </div>
@@ -938,7 +1576,7 @@
                                         <div class="field-block">
                                             <label>ห้อง Homeroom</label>
                                             <div class="field-inline">
-                                                <input type="text" id="settings-homeroom" class="form-control" placeholder="เช่น 101, 205">
+                                                <input type="text" id="settings-homeroom" class="form-control" placeholder="เช่น 101, 205" autocomplete="off">
                                                 <button class="btn btn-primary" onclick="App.updateHomeroom()"><i class="fa-solid fa-check"></i> บันทึก</button>
                                             </div>
                                         </div>
@@ -952,7 +1590,7 @@
                                         <div class="field-block">
                                             <label>เบอร์โทรศัพท์</label>
                                             <div class="field-inline">
-                                                <input type="tel" id="settings-phone" class="form-control" placeholder="000-000-0000" maxlength="12">
+                                                <input type="tel" id="settings-phone" class="form-control" placeholder="000-000-0000" maxlength="12" autocomplete="off">
                                                 <button class="btn btn-primary" onclick="App.updatePhone()"><i class="fa-solid fa-check"></i> บันทึก</button>
                                             </div>
                                         </div>
@@ -969,10 +1607,9 @@
                                         <div class="field-block">
                                             <label>รหัสผ่านใหม่ (อย่างน้อย 8 ตัวอักษร)</label>
                                             <div class="field-inline">
-                                                <input type="password" id="settings-password" class="form-control" placeholder="••••••••" oninput="App.analyzePassword(this.value, 'settings')">
+                                                <input type="password" id="settings-password" class="form-control" placeholder="••••••••" autocomplete="new-password" data-lpignored="true" oninput="App.analyzePassword(this.value, 'settings')">
                                                 <button class="btn btn-warning" onclick="App.updatePassword()"><i class="fa-solid fa-shield-halved"></i> เปลี่ยน</button>
                                             </div>
-                                            <!-- NEW: AI Password Analyzer -->
                                             <div id="settings-password-analyzer"></div>
                                             <div class="field-hint" style="margin-top:10px;"><i class="fa-solid fa-lightbulb"></i> ผสมตัวอักษรใหญ่ เล็ก ตัวเลข และสัญลักษณ์ เพื่อความปลอดภัยสูงสุด</div>
                                         </div>
@@ -1059,7 +1696,7 @@
                     </div>
                     <div class="form-group">
                         <label>หัวข้อ <span class="req">*</span></label>
-                        <input type="text" id="accept-title" class="form-control" required>
+                        <input type="text" id="accept-title" class="form-control" required autocomplete="off">
                     </div>
                     <div class="form-group">
                         <label>รายละเอียด <span class="req">*</span></label>
@@ -1071,7 +1708,6 @@
         </div>
     </div>
 
-    <!-- NEW: Edit User Modal (for Admin) -->
     <div id="edit-user-modal" class="hidden">
         <div class="modal-overlay" onclick="App.closeEditUserModal(event)">
             <div class="modal-content" onclick="event.stopPropagation()">
@@ -1083,11 +1719,11 @@
                     <input type="hidden" id="edit-user-id">
                     <div class="form-group">
                         <label>ชื่อ-นามสกุล <span class="req">*</span></label>
-                        <input type="text" id="edit-user-name" class="form-control" required>
+                        <input type="text" id="edit-user-name" class="form-control" required autocomplete="off">
                     </div>
                     <div class="form-group">
                         <label>อีเมล <span class="req">*</span></label>
-                        <input type="email" id="edit-user-email" class="form-control" required>
+                        <input type="email" id="edit-user-email" class="form-control" required autocomplete="off" data-lpignored="true">
                     </div>
                     <div class="form-group">
                         <label>ยศ <span class="req">*</span></label>
@@ -1103,12 +1739,12 @@
                         </div>
                         <div class="form-group">
                             <label>ห้อง Homeroom</label>
-                            <input type="text" id="edit-user-homeroom" class="form-control" placeholder="เช่น 101">
+                            <input type="text" id="edit-user-homeroom" class="form-control" placeholder="เช่น 101" autocomplete="off">
                         </div>
                     </div>
                     <div class="form-group">
                         <label>เบอร์โทรศัพท์</label>
-                        <input type="tel" id="edit-user-phone" class="form-control" placeholder="000-000-0000" maxlength="12">
+                        <input type="tel" id="edit-user-phone" class="form-control" placeholder="000-000-0000" maxlength="12" autocomplete="off">
                     </div>
                     <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> บันทึกการเปลี่ยนแปลง</button>
                 </form>
@@ -1116,7 +1752,6 @@
         </div>
     </div>
 
-    <!-- NEW: Suspend User Modal -->
     <div id="suspend-user-modal" class="hidden">
         <div class="modal-overlay" onclick="App.closeSuspendUserModal(event)">
             <div class="modal-content" onclick="event.stopPropagation()">
@@ -1130,7 +1765,6 @@
                         <i class="fa-solid fa-triangle-exclamation"></i>
                         <span>ผู้ใช้จะไม่สามารถเข้าสู่ระบบได้ในช่วงเวลาที่กำหนด</span>
                     </div>
-                    
                     <div class="form-group">
                         <label>เลือกระยะเวลาการระงับ <span class="req">*</span></label>
                         <div class="suspend-options">
@@ -1184,17 +1818,14 @@
                             </label>
                         </div>
                     </div>
-                    
                     <div class="form-group hidden" id="custom-days-group">
                         <label>จำนวนวัน <span class="req">*</span></label>
-                        <input type="number" id="custom-days" class="form-control" placeholder="เช่น 14" min="1" max="3650">
+                        <input type="number" id="custom-days" class="form-control" placeholder="เช่น 14" min="1" max="3650" autocomplete="off">
                     </div>
-                    
                     <div class="form-group">
                         <label>เหตุผลในการระงับ <span class="req">*</span></label>
                         <textarea id="suspend-reason" class="form-control" placeholder="อธิบายเหตุผลให้ผู้ใช้ทราบ" required></textarea>
                     </div>
-                    
                     <button type="submit" class="btn btn-warning"><i class="fa-solid fa-user-clock"></i> ยืนยันการระงับบัญชี</button>
                 </form>
             </div>
@@ -1224,7 +1855,7 @@
                     <input type="hidden" id="change-name-user-id">
                     <div class="form-group">
                         <label>ชื่อ-นามสกุลใหม่ <span class="req">*</span></label>
-                        <input type="text" id="new-name" class="form-control" required>
+                        <input type="text" id="new-name" class="form-control" required autocomplete="off">
                     </div>
                     <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> บันทึก</button>
                 </form>
@@ -1240,7 +1871,7 @@
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhlY29wbWVqYmx1bG5zbnJtY21nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkwMDgwMDUsImV4cCI6MjEwNDU4NDAwNX0.ad_EFeHFhoFJAvVCycc0E_fZ-kYozNdvK_wy-x6slFA';
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-        // ===== COMMON PASSWORDS LIST (for AI analysis) =====
+        // ===== COMMON PASSWORDS DATABASE =====
         const COMMON_PASSWORDS = new Set([
             'password', '123456', '12345678', 'qwerty', 'abc123', 'monkey', '1234567',
             'letmein', 'trustno1', 'dragon', 'baseball', 'iloveyou', 'master', 'sunshine',
@@ -1249,17 +1880,24 @@
             'root', 'toor', 'pass', 'test', 'guest', '123456789', '1234567890', '000000',
             '111111', '121212', '1234', '12345', '1234567890123456', 'qwerty123', 'qwe123',
             'p@ssw0rd', 'p@ssword', 'changeme', 'welcome', 'welcome1', 'hello', 'charlie',
-            'donald', 'password1!', 'qwerty!', '1q2w3e4r', '1qaz2wsx', 'zaq1xsw2'
+            'donald', 'password1!', 'qwerty!', '1q2w3e4r', '1qaz2wsx', 'zaq1xsw2',
+            'love', 'hockey', 'ranger', 'daniel', 'starwars', '12121212', '00000000',
+            '696969', 'mustang', 'access', 'flower', '654321', '12341234', 'batman',
+            'trustno1', 'jennifer', 'jessica', 'pepper', '111111', 'zxcvbn', '555555',
+            '11111111', '131313', 'freedom', '7777777', 'pass', 'maggie', '159753',
+            'aaaaaa', 'ginger', 'princess', 'joshua', 'cheese', 'amanda', 'summer',
+            'love', 'ashley', 'nicole', 'chelsea', 'biteme', 'matthew', 'access',
+            'yankees', '987654321', 'dallas', 'austin', 'thunder', 'taylor', 'matrix'
         ]);
 
         const COMMON_PATTERNS = [
-            /(.)\1{2,}/,           // ซ้ำกัน 3+ ตัว (aaa, 111)
-            /(012|123|234|345|456|567|678|789|890)/,  // ลำดับตัวเลข
-            /(abc|bcd|cde|def|efg|fgh|ghi|hij|ijk|jkl|klm|lmn|mno|nop|opq|pqr|qrs|rst|stu|tuv|uvw|vwx|wxy|xyz)/i,  // ลำดับตัวอักษร
-            /(qwerty|asdf|zxcv)/i,  // คีย์บอร์ด pattern
-            /^(.+)\1+$/,            // ซ้ำทั้งก้อน (abcabc)
-            /19[0-9]{2}|20[0-9]{2}/, // ปี ค.ศ.
-            /[0-9]{4,}/             // ตัวเลข 4+ ตัวติดกัน
+            /(.)\1{2,}/,
+            /(012|123|234|345|456|567|678|789|890)/,
+            /(abc|bcd|cde|def|efg|fgh|ghi|hij|ijk|jkl|klm|lmn|mno|nop|opq|pqr|qrs|rst|stu|tuv|uvw|vwx|wxy|xyz)/i,
+            /(qwerty|asdf|zxcv|qazwsx|wsxedc)/i,
+            /^(.+)\1+$/,
+            /19[0-9]{2}|20[0-9]{2}/,
+            /[0-9]{4,}/
         ];
 
         const App = {
@@ -1269,8 +1907,7 @@
             profilesCache: {}, unreadNotifications: 0,
             selectedNotifications: new Set(), realtimeChannels: [],
             devToolsCheckInterval: null, devToolsDetected: false,
-            regRole: 'student',
-            currentMemberTab: 'student',
+            regRole: 'student', currentMemberTab: 'student',
 
             init: async () => {
                 try {
@@ -1297,7 +1934,6 @@
                 App.setupPhoneInputMask();
                 App.initSecurityMeasures();
                 
-                // Listen to custom duration radio
                 document.querySelectorAll('input[name="suspend-duration"]').forEach(radio => {
                     radio.addEventListener('change', (e) => {
                         document.getElementById('custom-days-group').classList.toggle('hidden', e.target.value !== 'custom');
@@ -1337,25 +1973,272 @@
                 window.location.href = 'https://www.youtube.com/watch?v=GBIIQ0kP15E';
             },
 
+            // ===== EMAIL VALIDATION FOR STUDENTS =====
+            validateStudentEmail: (email) => {
+                const emailInput = document.getElementById('reg-email');
+                const emailHint = document.getElementById('email-hint');
+                
+                if (App.regRole !== 'student') {
+                    emailInput.classList.remove('error', 'valid');
+                    return true;
+                }
+                
+                // Pattern: exactly 5 digits @hwp.ac.th
+                const pattern = /^\d{5}@hwp\.ac\.th$/i;
+                const match = email.match(pattern);
+                
+                if (!email) {
+                    emailInput.classList.remove('error', 'valid');
+                    emailHint.className = 'field-hint';
+                    emailHint.innerHTML = '<i class="fa-solid fa-circle-info"></i> นักเรียนต้องใช้รูปแบบ <strong>xxxxx@hwp.ac.th</strong> (x = 00000 ถึง 99999)';
+                    return false;
+                }
+                
+                if (match) {
+                    const num = parseInt(email.split('@')[0]);
+                    if (num >= 0 && num <= 99999) {
+                        emailInput.classList.remove('error');
+                        emailInput.classList.add('valid');
+                        emailHint.className = 'field-hint success';
+                        emailHint.innerHTML = `<i class="fa-solid fa-circle-check"></i> รูปแบบอีเมลถูกต้อง (รหัส: ${email.split('@')[0]})`;
+                        return true;
+                    }
+                }
+                
+                emailInput.classList.remove('valid');
+                emailInput.classList.add('error');
+                emailHint.className = 'field-hint error';
+                emailHint.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> ต้องเป็นตัวเลข 5 หลัก (00000-99999) ตามด้วย @hwp.ac.th';
+                return false;
+            },
+
             toggleRegRole: (role) => {
                 App.regRole = role;
                 const studentOnly = document.getElementById('reg-student-only');
                 const emailInput = document.getElementById('reg-email');
                 const emailHint = document.getElementById('email-hint');
                 const gradeLabel = document.getElementById('grade-label');
+                
+                // Reset email validation
+                emailInput.classList.remove('error', 'valid');
+                
                 if (role === 'student') {
                     studentOnly.classList.remove('hidden');
-                    emailInput.placeholder = 'name@hwp.ac.th';
-                    emailHint.innerHTML = '<i class="fa-solid fa-circle-info"></i> นักเรียนต้องใช้รูปแบบ @hwp.ac.th เท่านั้น';
+                    emailInput.placeholder = '00000@hwp.ac.th';
+                    emailHint.className = 'field-hint';
+                    emailHint.innerHTML = '<i class="fa-solid fa-circle-info"></i> นักเรียนต้องใช้รูปแบบ <strong>xxxxx@hwp.ac.th</strong> (x = 00000 ถึง 99999)';
                     gradeLabel.innerHTML = 'ระดับชั้น <span class="req">*</span>';
                     document.getElementById('homeroom-label').innerHTML = 'ห้อง Homeroom <span class="req">*</span>';
                 } else {
                     studentOnly.classList.add('hidden');
                     emailInput.placeholder = 'name@school.ac.th';
+                    emailHint.className = 'field-hint';
                     emailHint.innerHTML = '<i class="fa-solid fa-circle-info"></i> คุณครูใช้อีเมลอะไรก็ได้';
                     gradeLabel.innerHTML = 'ชั้นที่ประจำ <span class="req">*</span>';
                     document.getElementById('homeroom-label').innerHTML = 'ห้อง Homeroom <span class="req">*</span>';
                 }
+            },
+
+            // ===== AI PASSWORD ANALYZER v2 - REAL-TIME =====
+            analyzePassword: (password, context) => {
+                const containerId = context === 'reg' ? 'reg-password-analyzer' : 'settings-password-analyzer';
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                
+                if (!password) { container.innerHTML = ''; return; }
+                
+                const analysis = App.calculatePasswordStrengthV2(password);
+                container.innerHTML = App.renderPasswordAnalysisV2(analysis);
+            },
+
+            calculatePasswordStrengthV2: (password) => {
+                const result = {
+                    score: 0,
+                    level: 'weak',
+                    entropy: 0,
+                    charsetSize: 0,
+                    metrics: {
+                        length: { pass: false, label: 'ความยาว', value: '0 ตัว' },
+                        variety: { pass: false, label: 'หลากหลาย', value: '0 ประเภท' },
+                        uppercase: { pass: false, label: 'พิมพ์ใหญ่ A-Z', value: 'ไม่มี' },
+                        lowercase: { pass: false, label: 'พิมพ์เล็ก a-z', value: 'ไม่มี' },
+                        numbers: { pass: false, label: 'ตัวเลข 0-9', value: 'ไม่มี' },
+                        symbols: { pass: false, label: 'สัญลักษณ์ !@#$', value: 'ไม่มี' },
+                        noCommon: { pass: true, label: 'ไม่อยู่ในลิสต์ทั่วไป', value: '✓' },
+                        noPatterns: { pass: true, label: 'ไม่มีรูปแบบซ้ำ', value: '✓' }
+                    },
+                    suggestions: [],
+                    crackTime: '',
+                    crackTimeSeconds: 0
+                };
+
+                // 1. Length analysis
+                const len = password.length;
+                result.metrics.length.value = `${len} ตัว`;
+                if (len >= 8) { result.metrics.length.pass = true; result.score += 10; }
+                if (len >= 12) { result.score += 10; }
+                if (len >= 16) { result.score += 10; }
+                if (len >= 20) { result.score += 5; }
+
+                // 2. Character variety
+                const hasUpper = /[A-Z]/.test(password);
+                const hasLower = /[a-z]/.test(password);
+                const hasNumber = /[0-9]/.test(password);
+                const hasSymbol = /[^A-Za-z0-9]/.test(password);
+                
+                result.metrics.uppercase.pass = hasUpper;
+                result.metrics.uppercase.value = hasUpper ? '✓' : 'ไม่มี';
+                result.metrics.lowercase.pass = hasLower;
+                result.metrics.lowercase.value = hasLower ? '✓' : 'ไม่มี';
+                result.metrics.numbers.pass = hasNumber;
+                result.metrics.numbers.value = hasNumber ? '✓' : 'ไม่มี';
+                result.metrics.symbols.pass = hasSymbol;
+                result.metrics.symbols.value = hasSymbol ? '✓' : 'ไม่มี';
+                
+                const varietyCount = [hasUpper, hasLower, hasNumber, hasSymbol].filter(Boolean).length;
+                result.metrics.variety.pass = varietyCount >= 3;
+                result.metrics.variety.value = `${varietyCount} ประเภท`;
+                
+                result.score += varietyCount * 7;
+
+                // 3. Charset size calculation
+                let charsetSize = 0;
+                if (hasLower) charsetSize += 26;
+                if (hasUpper) charsetSize += 26;
+                if (hasNumber) charsetSize += 10;
+                if (hasSymbol) charsetSize += 32;
+                result.charsetSize = charsetSize;
+
+                // 4. Entropy calculation (bits)
+                result.entropy = len * Math.log2(Math.max(charsetSize, 1));
+
+                // 5. Common password check
+                const lowerPw = password.toLowerCase();
+                if (COMMON_PASSWORDS.has(lowerPw) || COMMON_PASSWORDS.has(password)) {
+                    result.metrics.noCommon.pass = false;
+                    result.metrics.noCommon.value = '✗ พบบ่อย';
+                    result.score -= 50;
+                    result.suggestions.push('⚠️ รหัสผ่านนี้พบบ่อยมากในข้อมูลรั่วไหล ควรเปลี่ยนเป็นรหัสที่ซับซ้อนกว่า');
+                }
+
+                // 6. Pattern detection
+                let patternCount = 0;
+                COMMON_PATTERNS.forEach(pattern => {
+                    if (pattern.test(password)) patternCount++;
+                });
+                if (patternCount > 0) {
+                    result.metrics.noPatterns.pass = false;
+                    result.metrics.noPatterns.value = `✗ พบ ${patternCount} รูปแบบ`;
+                    result.score -= 15 * patternCount;
+                    if (/(.)\1{2,}/.test(password)) result.suggestions.push('หลีกเลี่ยงตัวอักษรซ้ำกันติดต่อกัน (เช่น aaa, 111)');
+                    if (/(012|123|234|345|456|567|678|789|890)/.test(password)) result.suggestions.push('หลีกเลี่ยงลำดับตัวเลข (เช่น 123, 456)');
+                    if (/(abc|bcd|cde|def)/i.test(password)) result.suggestions.push('หลีกเลี่ยงลำดับตัวอักษร (เช่น abc, def)');
+                    if (/(qwerty|asdf|zxcv)/i.test(password)) result.suggestions.push('หลีกเลี่ยงรูปแบบคีย์บอร์ด (เช่น qwerty, asdf)');
+                    if (/19[0-9]{2}|20[0-9]{2}/.test(password)) result.suggestions.push('หลีกเลี่ยงการใช้ปี ค.ศ. ในรหัสผ่าน');
+                }
+
+                // 7. Crack time calculation (100 billion guesses/sec = modern GPU cluster)
+                const guessesPerSec = 1e11; // 100,000,000,000
+                const combinations = Math.pow(charsetSize || 1, len);
+                const secondsToCrack = combinations / (2 * guessesPerSec); // Average case
+                result.crackTimeSeconds = secondsToCrack;
+                result.crackTime = App.formatCrackTimeV2(secondsToCrack);
+
+                // 8. Additional suggestions
+                if (len < 12) result.suggestions.push('เพิ่มความยาวเป็น 12 ตัวอักษรขึ้นไปจะปลอดภัยกว่ามาก');
+                if (!hasSymbol) result.suggestions.push('เพิ่มสัญลักษณ์พิเศษ เช่น !@#$%^&*()_+-=[]{}');
+                if (!hasUpper) result.suggestions.push('เพิ่มตัวพิมพ์ใหญ่อย่างน้อย 1 ตัว (A-Z)');
+                if (!hasNumber) result.suggestions.push('เพิ่มตัวเลขอย่างน้อย 1 ตัว (0-9)');
+                if (len < 16 && result.score < 70) result.suggestions.push('รหัสผ่านสั้นเกินไป ควรใช้ 16+ ตัวอักษร');
+
+                // Normalize score
+                result.score = Math.max(0, Math.min(100, result.score));
+
+                // Determine level
+                if (result.score < 25) result.level = 'weak';
+                else if (result.score < 50) result.level = 'medium';
+                else if (result.score < 75) result.level = 'strong';
+                else if (result.score < 90) result.level = 'very-strong';
+                else result.level = 'ultra';
+
+                return result;
+            },
+
+            formatCrackTimeV2: (seconds) => {
+                if (!isFinite(seconds) || seconds > 3.154e+25) return 'มากกว่าอายุจักรวาล (∞)';
+                if (seconds < 0.001) return 'น้อยกว่า 1 มิลลิวินาที';
+                if (seconds < 1) return `${Math.round(seconds * 1000)} มิลลิวินาที`;
+                if (seconds < 60) return `${Math.round(seconds)} วินาที`;
+                if (seconds < 3600) return `${Math.round(seconds/60)} นาที`;
+                if (seconds < 86400) return `${Math.round(seconds/3600)} ชั่วโมง`;
+                if (seconds < 2592000) return `${Math.round(seconds/86400)} วัน`;
+                if (seconds < 31536000) return `${Math.round(seconds/2592000)} เดือน`;
+                if (seconds < 31536000 * 100) return `${Math.round(seconds/31536000)} ปี`;
+                if (seconds < 31536000 * 1000) return `${Math.round(seconds/31536000/100 * 10)/10} ศตวรรษ`;
+                if (seconds < 31536000 * 1e6) return `${Math.round(seconds/31536000/1000)} สหัสวรรษ`;
+                if (seconds < 31536000 * 1e9) return `${Math.round(seconds/31536000/1e6)} ล้านปี`;
+                if (seconds < 31536000 * 1e12) return `${Math.round(seconds/31536000/1e9)} พันล้านปี`;
+                if (seconds < 31536000 * 13.8e9) return `${(seconds/31536000/1e9).toExponential(2)} พันล้านปี`;
+                return 'มากกว่าอายุจักรวาล (∞)';
+            },
+
+            renderPasswordAnalysisV2: (analysis) => {
+                const levelConfig = {
+                    'weak': { text: 'อ่อนมาก - อันตราย!', color: 'var(--danger)', icon: 'fa-circle-xmark', bg: 'linear-gradient(135deg, var(--danger), var(--danger-dark))' },
+                    'medium': { text: 'ปานกลาง - ควรปรับปรุง', color: 'var(--warning)', icon: 'fa-circle-exclamation', bg: 'linear-gradient(135deg, var(--warning), var(--warning-dark))' },
+                    'strong': { text: 'แข็งแรง - ดี', color: 'var(--success)', icon: 'fa-circle-check', bg: 'linear-gradient(135deg, var(--success), var(--success-dark))' },
+                    'very-strong': { text: 'แข็งแรงมาก - ดีมาก!', color: 'var(--primary)', icon: 'fa-shield-halved', bg: 'linear-gradient(135deg, var(--primary), var(--primary-dark))' },
+                    'ultra': { text: 'ระดับสูงสุด - ยอดเยี่ยม! 🔒', color: '#8B5CF6', icon: 'fa-lock', bg: 'linear-gradient(135deg, #8B5CF6, #6D28D9)' }
+                };
+                const level = levelConfig[analysis.level];
+                
+                const metricsHtml = Object.values(analysis.metrics).map(m => `
+                    <div class="pa-v2-stat ${m.pass ? 'pass' : 'fail'}">
+                        <i class="fa-solid ${m.pass ? 'fa-check-circle' : 'fa-circle'}"></i>
+                        <span class="stat-label">${m.label}</span>
+                        <span class="stat-value">${m.value}</span>
+                    </div>
+                `).join('');
+                
+                const suggestionsHtml = analysis.suggestions.length > 0 
+                    ? `<div class="pa-v2-suggestions">
+                        <div class="pa-v2-suggestions-title"><i class="fa-solid fa-lightbulb"></i> คำแนะนำจาก AI</div>
+                        <ul>${analysis.suggestions.map(s => `<li>${s}</li>`).join('')}</ul>
+                       </div>` 
+                    : `<div class="pa-v2-suggestions perfect">
+                        <div class="pa-v2-suggestions-title"><i class="fa-solid fa-trophy"></i> ยอดเยี่ยม!</div>
+                        <p style="font-size: 12px; color: var(--success-dark); margin: 0;">รหัสผ่านของคุณมีความปลอดภัยระดับสูงสุด ไม่สามารถแฮ็กได้ในทางปฏิบัติ</p>
+                       </div>`;
+
+                return `
+                    <div class="password-analyzer-v2">
+                        <div class="pa-v2-header">
+                            <div class="pa-v2-icon" style="background: ${level.bg};"><i class="fa-solid ${level.icon}"></i></div>
+                            <div style="flex: 1;">
+                                <div class="pa-v2-title" style="color: ${level.color};">${level.text}</div>
+                                <div class="pa-v2-subtitle">Entropy: ${analysis.entropy.toFixed(1)} bits • Charset: ${analysis.charsetSize} ตัวอักษร</div>
+                            </div>
+                        </div>
+                        <div class="pa-v2-meter-container">
+                            <div class="pa-v2-meter-label">
+                                <span>ระดับความปลอดภัย</span>
+                                <span style="font-weight: 700; color: ${level.color};">${analysis.score}/100</span>
+                            </div>
+                            <div class="pa-v2-meter">
+                                <div class="pa-v2-meter-fill" style="width: ${analysis.score}%;"></div>
+                            </div>
+                        </div>
+                        <div class="pa-v2-crack-time">
+                            <div class="pa-v2-crack-icon"><i class="fa-solid fa-clock"></i></div>
+                            <div class="pa-v2-crack-info">
+                                <div class="pa-v2-crack-label">เวลาโดยประมาณในการแฮ็ก (GPU 100B guesses/sec)</div>
+                                <div class="pa-v2-crack-value" style="color: ${level.color};">${analysis.crackTime}</div>
+                            </div>
+                        </div>
+                        <div class="pa-v2-stats">${metricsHtml}</div>
+                        ${suggestionsHtml}
+                    </div>
+                `;
             },
 
             openLightbox: (url, caption) => {
@@ -1533,9 +2416,7 @@
                         profile = created || { full_name: App.user.email.split('@')[0], role: isAdmin ? 'admin' : 'student', is_banned: false };
                     }
                     if (profile.is_banned && profile.role !== 'admin') {
-                        // Check if suspension has expired
                         if (profile.suspended_until && new Date(profile.suspended_until) < new Date()) {
-                            // Suspension expired, auto-unban
                             await sb.from('profiles').update({ is_banned: false, suspended_until: null, suspension_reason: null }).eq('id', App.user.id);
                             profile.is_banned = false;
                             profile.suspended_until = null;
@@ -1618,165 +2499,6 @@
                 } catch (err) { console.error(err); }
             },
 
-            // ===== AI PASSWORD ANALYZER =====
-            analyzePassword: (password, context) => {
-                const containerId = context === 'reg' ? 'reg-password-analyzer' : 'settings-password-analyzer';
-                const container = document.getElementById(containerId);
-                if (!container) return;
-                
-                if (!password) { container.innerHTML = ''; return; }
-                
-                const analysis = App.calculatePasswordStrength(password);
-                container.innerHTML = App.renderPasswordAnalysis(analysis);
-            },
-
-            calculatePasswordStrength: (password) => {
-                const result = {
-                    score: 0,           // 0-100
-                    level: 'weak',      // weak, medium, strong, very-strong
-                    entropy: 0,
-                    metrics: {
-                        length: { pass: false, label: 'ความยาว (8+ ตัวอักษร)' },
-                        variety: { pass: false, label: 'หลากหลายตัวอักษร' },
-                        uppercase: { pass: false, label: 'ตัวพิมพ์ใหญ่ (A-Z)' },
-                        lowercase: { pass: false, label: 'ตัวพิมพ์เล็ก (a-z)' },
-                        numbers: { pass: false, label: 'ตัวเลข (0-9)' },
-                        symbols: { pass: false, label: 'สัญลักษณ์ (!@#$...)' },
-                        noCommon: { pass: true, label: 'ไม่ใช่รหัสผ่านทั่วไป' },
-                        noPatterns: { pass: true, label: 'ไม่มีรูปแบบซ้ำ' }
-                    },
-                    suggestions: [],
-                    crackTime: ''
-                };
-
-                // 1. Length check
-                if (password.length >= 8) { result.metrics.length.pass = true; result.score += 15; }
-                if (password.length >= 12) result.score += 10;
-                if (password.length >= 16) result.score += 5;
-
-                // 2. Character variety
-                const hasUpper = /[A-Z]/.test(password);
-                const hasLower = /[a-z]/.test(password);
-                const hasNumber = /[0-9]/.test(password);
-                const hasSymbol = /[^A-Za-z0-9]/.test(password);
-                
-                result.metrics.uppercase.pass = hasUpper;
-                result.metrics.lowercase.pass = hasLower;
-                result.metrics.numbers.pass = hasNumber;
-                result.metrics.symbols.pass = hasSymbol;
-                
-                const varietyCount = [hasUpper, hasLower, hasNumber, hasSymbol].filter(Boolean).length;
-                result.metrics.variety.pass = varietyCount >= 3;
-                
-                result.score += varietyCount * 8;
-
-                // 3. Common password check
-                const lowerPw = password.toLowerCase();
-                if (COMMON_PASSWORDS.has(lowerPw) || COMMON_PASSWORDS.has(password)) {
-                    result.metrics.noCommon.pass = false;
-                    result.score -= 40;
-                    result.suggestions.push('รหัสผ่านนี้พบบ่อยมาก ควรเปลี่ยนเป็นรหัสที่ซับซ้อนกว่า');
-                }
-
-                // 4. Pattern detection
-                COMMON_PATTERNS.forEach(pattern => {
-                    if (pattern.test(password)) {
-                        result.metrics.noPatterns.pass = false;
-                        result.score -= 15;
-                        if (!result.suggestions.includes('หลีกเลี่ยงรูปแบบที่คาดเดาง่าย (เช่น 123, abc, qwerty)')) {
-                            result.suggestions.push('หลีกเลี่ยงรูปแบบที่คาดเดาง่าย (เช่น 123, abc, qwerty)');
-                        }
-                    }
-                });
-
-                // 5. Entropy calculation
-                let charsetSize = 0;
-                if (hasLower) charsetSize += 26;
-                if (hasUpper) charsetSize += 26;
-                if (hasNumber) charsetSize += 10;
-                if (hasSymbol) charsetSize += 32;
-                result.entropy = password.length * Math.log2(Math.max(charsetSize, 1));
-
-                // 6. Crack time estimation (assuming 10 billion guesses/sec)
-                const combinations = Math.pow(charsetSize || 1, password.length);
-                const secondsToCrack = combinations / 1e10;
-                result.crackTime = App.formatCrackTime(secondsToCrack);
-
-                // 7. Additional suggestions
-                if (password.length < 12) result.suggestions.push('เพิ่มความยาวเป็น 12 ตัวอักษรขึ้นไปจะปลอดภัยกว่ามาก');
-                if (!hasSymbol) result.suggestions.push('เพิ่มสัญลักษณ์พิเศษ เช่น !@#$%^&*');
-                if (!hasUpper) result.suggestions.push('เพิ่มตัวพิมพ์ใหญ่อย่างน้อย 1 ตัว');
-                if (!hasNumber) result.suggestions.push('เพิ่มตัวเลขอย่างน้อย 1 ตัว');
-                if (/(.)\1{2,}/.test(password)) result.suggestions.push('หลีกเลี่ยงตัวอักษรซ้ำกันติดต่อกัน (เช่น aaa, 111)');
-
-                // Normalize score
-                result.score = Math.max(0, Math.min(100, result.score));
-
-                // Determine level
-                if (result.score < 30) result.level = 'weak';
-                else if (result.score < 60) result.level = 'medium';
-                else if (result.score < 85) result.level = 'strong';
-                else result.level = 'very-strong';
-
-                return result;
-            },
-
-            formatCrackTime: (seconds) => {
-                if (seconds < 1) return 'ทันที';
-                if (seconds < 60) return `${Math.round(seconds)} วินาที`;
-                if (seconds < 3600) return `${Math.round(seconds/60)} นาที`;
-                if (seconds < 86400) return `${Math.round(seconds/3600)} ชั่วโมง`;
-                if (seconds < 31536000) return `${Math.round(seconds/86400)} วัน`;
-                if (seconds < 31536000 * 100) return `${Math.round(seconds/31536000)} ปี`;
-                if (seconds < 31536000 * 1e6) return `${Math.round(seconds/31536000/1000)} พันปี`;
-                if (seconds < 31536000 * 1e9) return `${Math.round(seconds/31536000/1e6)} ล้านปี`;
-                return 'หลายพันล้านปี';
-            },
-
-            renderPasswordAnalysis: (analysis) => {
-                const levelLabels = {
-                    'weak': { text: 'อ่อนมาก', color: 'var(--danger)', icon: 'fa-circle-xmark' },
-                    'medium': { text: 'ปานกลาง', color: 'var(--warning)', icon: 'fa-circle-exclamation' },
-                    'strong': { text: 'แข็งแรง', color: 'var(--success)', icon: 'fa-circle-check' },
-                    'very-strong': { text: 'แข็งแรงมาก', color: 'var(--primary)', icon: 'fa-shield-halved' }
-                };
-                const level = levelLabels[analysis.level];
-                
-                const metricsHtml = Object.values(analysis.metrics).map(m => `
-                    <div class="pa-metric ${m.pass ? 'pass' : 'fail'}">
-                        <i class="fa-solid ${m.pass ? 'fa-check-circle' : 'fa-circle'}"></i>
-                        <span class="metric-label">${m.label}</span>
-                    </div>
-                `).join('');
-                
-                const suggestionsHtml = analysis.suggestions.length > 0 
-                    ? `<div class="pa-suggestions">
-                        <div class="pa-suggestions-title"><i class="fa-solid fa-lightbulb"></i> คำแนะนำจาก AI</div>
-                        <ul>${analysis.suggestions.map(s => `<li>${s}</li>`).join('')}</ul>
-                       </div>` 
-                    : `<div class="pa-suggestions" style="border-left-color: var(--success);">
-                        <div class="pa-suggestions-title" style="color: var(--success-dark);"><i class="fa-solid fa-check-circle"></i> ยอดเยี่ยม!</div>
-                        <p style="font-size: 12px; color: var(--text-secondary); margin: 0;">รหัสผ่านของคุณมีความปลอดภัยสูง</p>
-                       </div>`;
-
-                return `
-                    <div class="password-analyzer" style="animation: slideDown 0.3s ease;">
-                        <div class="pa-header">
-                            <div class="pa-icon ${analysis.level}"><i class="fa-solid ${level.icon}"></i></div>
-                            <div style="flex: 1;">
-                                <div class="pa-title" style="color: ${level.color};">ระดับความแข็งแกร่ง: ${level.text}</div>
-                                <div class="pa-subtitle">Entropy: ${analysis.entropy.toFixed(1)} bits • เวลาแฮกโดยประมาณ: ${analysis.crackTime}</div>
-                            </div>
-                        </div>
-                        <div class="pa-meter">
-                            <div class="pa-meter-fill" style="width: ${analysis.score}%; background: ${level.color};"></div>
-                        </div>
-                        <div class="pa-metrics">${metricsHtml}</div>
-                        ${suggestionsHtml}
-                    </div>
-                `;
-            },
-
             handleLogin: async (e) => {
                 e.preventDefault(); App.showLoading(true);
                 try {
@@ -1800,14 +2522,28 @@
 
                 if (!realName) { App.toast('error', 'กรอกข้อมูลไม่ครบ', 'กรุณากรอกชื่อ-นามสกุลจริง'); return; }
                 if (role === 'student' && !nickname) { App.toast('error', 'กรอกข้อมูลไม่ครบ', 'นักเรียนกรุณากรอกชื่อเล่น'); return; }
-                if (role === 'student' && !/@hwp\.ac\.th$/i.test(email)) { App.toast('error', 'อีเมลไม่ถูกต้อง', 'นักเรียนต้องใช้รูปแบบ @hwp.ac.th เท่านั้น'); return; }
+                
+                // Student email validation
+                if (role === 'student') {
+                    if (!App.validateStudentEmail(email)) {
+                        App.toast('error', 'อีเมลไม่ถูกต้อง', 'นักเรียนต้องใช้รูปแบบ xxxxx@hwp.ac.th (x = 00000-99999)');
+                        return;
+                    }
+                } else {
+                    // Teacher: any valid email
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                        App.toast('error', 'อีเมลไม่ถูกต้อง', 'กรุณากรอกอีเมลที่ถูกต้อง');
+                        return;
+                    }
+                }
+                
                 if (!grade) { App.toast('error', 'กรอกข้อมูลไม่ครบ', 'กรุณาเลือกระดับชั้น'); return; }
                 if (!homeroom) { App.toast('error', 'กรอกข้อมูลไม่ครบ', 'กรุณากรอกห้อง Homeroom'); return; }
                 if (!birthday) { App.toast('error', 'กรอกข้อมูลไม่ครบ', 'กรุณากรอกวันเกิด'); return; }
                 if (!/^\d{3}-\d{3}-\d{4}$/.test(phone)) { App.toast('error', 'เบอร์ไม่ถูกต้อง', 'กรุณาใส่เบอร์ในรูปแบบ 000-000-0000'); return; }
                 if (!password || password.length < 8) { App.toast('error', 'รหัสผ่านไม่ปลอดภัย', 'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร'); return; }
 
-                const analysis = App.calculatePasswordStrength(password);
+                const analysis = App.calculatePasswordStrengthV2(password);
                 if (analysis.level === 'weak') {
                     if (!confirm('รหัสผ่านของคุณอยู่ในระดับ "อ่อนมาก" ระบบแนะนำให้ใช้รหัสที่แข็งแรงกว่า\n\nคุณต้องการดำเนินการต่อหรือไม่?')) return;
                 }
@@ -1835,6 +2571,7 @@
                     App.toggleAuth('login');
                     document.getElementById('form-register').reset();
                     document.getElementById('reg-password-analyzer').innerHTML = '';
+                    document.getElementById('reg-email').classList.remove('error', 'valid');
                     await sb.auth.signOut();
                 } catch (err) { App.toast('error', 'สมัครไม่สำเร็จ', err.message); }
                 finally { App.showLoading(false); }
@@ -2096,7 +2833,6 @@
                 await App.loadAdminUsers();
             },
 
-            // ===== NEW: Member Tabs =====
             switchMemberTab: (tab) => {
                 App.currentMemberTab = tab;
                 document.querySelectorAll('.member-tab').forEach(t => t.classList.remove('active'));
@@ -2186,16 +2922,14 @@
                 finally { App.showLoading(false); }
             },
 
-            // ===== NEW: Admin Users with Tabs =====
             loadAdminUsers: async () => {
                 const container = document.getElementById('admin-users-list');
                 container.innerHTML = '<div style="text-align:center; padding:40px;"><div class="spinner" style="margin:0 auto;"></div></div>';
                 try {
-                    const targetRole = App.currentMemberTab; // 'student' or 'teacher'
+                    const targetRole = App.currentMemberTab;
                     const { data: users, error } = await sb.from('profiles').select('*').eq('role', targetRole).order('created_at', {ascending:false});
                     if (error) throw error;
                     
-                    // Update tab counts
                     const { count: studentCount } = await sb.from('profiles').select('*', {count:'exact', head:true}).eq('role', 'student');
                     const { count: teacherCount } = await sb.from('profiles').select('*', {count:'exact', head:true}).eq('role', 'teacher');
                     document.getElementById('tab-student-count').textContent = studentCount || 0;
@@ -2240,7 +2974,6 @@
                 } catch (err) { container.innerHTML = '<div style="color:var(--danger); padding:20px;">เกิดข้อผิดพลาด: ' + err.message + '</div>'; }
             },
 
-            // ===== NEW: Edit User Modal =====
             openEditUserModal: (userId) => {
                 const u = App.profilesCache[userId];
                 if (!u) { App.toast('error', 'ไม่พบข้อมูล', ''); return; }
@@ -2265,12 +2998,8 @@
                     homeroom: document.getElementById('edit-user-homeroom').value.trim() || null,
                     phone: document.getElementById('edit-user-phone').value.trim() || null
                 };
-                
-                if (!updateData.full_name || !updateData.email) {
-                    App.toast('error', 'กรอกข้อมูลไม่ครบ', ''); return;
-                }
+                if (!updateData.full_name || !updateData.email) { App.toast('error', 'กรอกข้อมูลไม่ครบ', ''); return; }
                 if (!confirm('ยืนยันการแก้ไขข้อมูลผู้ใช้?')) return;
-                
                 App.showLoading(true);
                 try {
                     const { error } = await sb.from('profiles').update(updateData).eq('id', userId);
@@ -2283,7 +3012,6 @@
                 finally { App.showLoading(false); }
             },
 
-            // ===== NEW: Suspend User Modal =====
             openSuspendUserModal: (userId, userName) => {
                 document.getElementById('suspend-user-id').value = userId;
                 document.getElementById('suspend-reason').value = '';
@@ -2298,14 +3026,11 @@
                 const userId = document.getElementById('suspend-user-id').value;
                 const duration = document.querySelector('input[name="suspend-duration"]:checked').value;
                 const reason = document.getElementById('suspend-reason').value.trim();
-                
                 if (!reason) { App.toast('error', 'กรอกข้อมูลไม่ครบ', 'กรุณาระบุเหตุผล'); return; }
-                
                 let suspendedUntil = null;
                 const now = new Date();
-                
                 if (duration === 'permanent') {
-                    suspendedUntil = '9999-12-31T23:59:59Z'; // Far future = permanent
+                    suspendedUntil = '9999-12-31T23:59:59Z';
                 } else {
                     let days = parseInt(duration);
                     if (duration === 'custom') {
@@ -2314,9 +3039,7 @@
                     }
                     suspendedUntil = new Date(now.getTime() + days * 24 * 60 * 60 * 1000).toISOString();
                 }
-                
                 if (!confirm('ยืนยันการระงับบัญชีผู้ใช้?')) return;
-                
                 App.showLoading(true);
                 try {
                     const { error } = await sb.from('profiles').update({
@@ -2326,7 +3049,6 @@
                         banned_at: now.toISOString()
                     }).eq('id', userId);
                     if (error) throw error;
-                    
                     const durationText = duration === 'permanent' ? 'ถาวร' : (duration === 'custom' ? `${document.getElementById('custom-days').value} วัน` : `${duration} วัน`);
                     App.toast('success', 'สำเร็จ', `ระงับบัญชี ${durationText} แล้ว`);
                     App.closeSuspendUserModal();
@@ -2497,7 +3219,7 @@
             updatePassword: async () => {
                 const p = document.getElementById('settings-password').value;
                 if (!p || p.length < 8) { App.toast('error', 'ไม่ปลอดภัย', ''); return; }
-                const analysis = App.calculatePasswordStrength(p);
+                const analysis = App.calculatePasswordStrengthV2(p);
                 if (analysis.level === 'weak') {
                     if (!confirm('รหัสผ่านอยู่ในระดับ "อ่อนมาก" แนะนำให้ใช้รหัสที่แข็งแรงกว่า\n\nต้องการดำเนินการต่อหรือไม่?')) return;
                 }
