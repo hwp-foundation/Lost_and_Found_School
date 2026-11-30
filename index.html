@@ -37,7 +37,6 @@
             --ai-purple: #8B5CF6;
             --ai-purple-dark: #6D28D9;
             --ai-gradient: linear-gradient(135deg, #8B5CF6, #6366F1, #3B82F6);
-            /* ===== NEW: WARM BROWN THEME ===== */
             --cream-50: #FDF9F3;
             --cream-100: #FAF3E8;
             --cream-200: #F5E6D3;
@@ -100,7 +99,7 @@
         ::-webkit-scrollbar-thumb { background: var(--brown-200); border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--brown-300); }
 
-        /* ===== AUTH PAGE (WARM BROWN) ===== */
+        /* ===== AUTH PAGE ===== */
         #page-auth { 
             display: flex; align-items: center; justify-content: center; 
             min-height: 100vh; padding: clamp(12px, 3vw, 24px);
@@ -213,7 +212,7 @@
         .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
         .auth-divider span { padding: 0 12px; }
 
-        /* ===== AI PASSWORD ANALYZER (Real-time via Edge Function) ===== */
+        /* ===== AI PASSWORD ANALYZER ===== */
         .password-analyzer-v2 { background: linear-gradient(135deg, #F8F5F0, #F1EDE6); border: 2px solid var(--border); border-radius: var(--radius); padding: clamp(14px, 3vw, 18px); margin-top: 12px; animation: slideDown 0.3s ease; }
         .pa-v2-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
         .pa-v2-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: white; flex-shrink: 0; box-shadow: var(--shadow); }
@@ -238,7 +237,7 @@
         .pa-v2-skeleton { display: flex; align-items: center; gap: 10px; color: var(--ai-purple); font-size: 12px; font-weight: 600; }
         .pa-v2-skeleton .spinner { width: 18px; height: 18px; border-width: 2px; }
 
-        /* ===== APP LAYOUT (WARM BROWN) ===== */
+        /* ===== APP LAYOUT ===== */
         #app-container { display: flex; flex-direction: column; min-height: 100vh; }
         .top-header { background: linear-gradient(135deg, #D4A373 0%, #BC8A5F 100%); padding: clamp(10px, 2.5vw, 16px) clamp(12px, 3vw, 32px); box-shadow: var(--shadow-lg); display: flex; align-items: center; justify-content: space-between; gap: 16px; position: sticky; top: 0; z-index: 100; }
         .header-left { display: flex; align-items: center; gap: clamp(10px, 2.5vw, 16px); min-width: 0; }
@@ -263,7 +262,6 @@
         .page-header { display: flex; align-items: center; gap: clamp(10px, 2vw, 16px); margin-bottom: clamp(20px, 4vw, 32px); }
         .back-btn { background: white; border: 2px solid var(--border); width: clamp(38px, 8vw, 46px); height: clamp(38px, 8vw, 46px); border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); box-shadow: var(--shadow); color: var(--text); flex-shrink: 0; }
         .back-btn:hover { border-color: var(--brown-200); color: var(--brown-600); transform: translateX(-4px); }
-        /* NEW: page-title เปลี่ยนจากขาว→น้ำตาลเข้ม เพราะ bg เป็นน้ำตาลอ่อนแล้ว */
         .page-title { font-size: clamp(22px, 5vw, 30px); font-weight: 700; color: var(--brown-800); text-shadow: 0 1px 2px rgba(255,255,255,0.5); }
 
         .card { background: rgba(255,255,255,0.98); border-radius: var(--radius-xl); padding: clamp(20px, 4vw, 36px); box-shadow: var(--shadow-lg); margin-bottom: clamp(16px, 3vw, 24px); }
@@ -300,7 +298,6 @@
         .item-author.admin { color: var(--brown-600); }
         .item-actions { display: flex; gap: 10px; margin-top: auto; padding-top: 16px; flex-wrap: wrap; }
 
-        /* NEW: AI Match badge on item cards */
         .ai-match-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; background: var(--ai-gradient); background-size: 200% 200%; animation: gradientFlow 4s ease infinite; color: white; margin-bottom: 10px; cursor: pointer; transition: var(--transition); box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3); }
         .ai-match-badge:hover { transform: scale(1.05); }
         .ai-match-badge.loading { opacity: 0.6; cursor: wait; }
@@ -389,7 +386,6 @@
         .admin-report-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
         .admin-report-actions .btn { flex: 1; min-width: 100px; }
 
-        /* NEW: AI summary box in report detail */
         .ai-summary-box { background: linear-gradient(135deg, #F5F3FF, #EDE9FE); border: 2px solid var(--ai-purple); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 16px; }
         .ai-summary-box .ai-label { font-size: 11px; font-weight: 700; color: var(--ai-purple-dark); display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
         .ai-summary-box .ai-text { font-size: 13px; color: var(--text); line-height: 1.6; }
@@ -519,7 +515,7 @@
         .suspend-option input:checked + .suspend-option-card i, .suspend-option input:checked + .suspend-option-card .so-title { color: var(--warning-dark); }
         .suspend-option-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 
-        /* ===== NEW: AI CHATBOT (Floating) ===== */
+        /* ===== AI CHATBOT ===== */
         #ai-chat-fab { position: fixed; bottom: 24px; right: 24px; width: 64px; height: 64px; border-radius: 50%; background: var(--ai-gradient); background-size: 200% 200%; animation: gradientFlow 4s ease infinite, aiGlow 2.5s infinite; color: white; border: none; font-size: 26px; cursor: pointer; z-index: 9000; display: flex; align-items: center; justify-content: center; transition: var(--transition); box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4); }
         #ai-chat-fab:hover { transform: scale(1.1) rotate(8deg); }
         #ai-chat-fab .fab-badge { position: absolute; top: -4px; right: -4px; background: var(--danger); color: white; font-size: 10px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid white; }
@@ -1093,7 +1089,7 @@
         </div>
     </div>
 
-    <!-- ===== NEW: AI CHATBOT ===== -->
+    <!-- ===== AI CHATBOT ===== -->
     <button id="ai-chat-fab" class="hidden" onclick="App.toggleChat()" title="ผู้ช่วย AI">
         <i class="fa-solid fa-robot"></i>
     </button>
@@ -1296,8 +1292,9 @@
         const SUPABASE_URL = 'https://hecopmejblulnsnrmcmg.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhlY29wbWVqYmx1bG5zbnJtY21nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODkwMDgwMDUsImV4cCI6MjEwNDU4NDAwNX0.ad_EFeHFhoFJAvVCycc0E_fZ-kYozNdvK_wy-x6slFA';
         const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        // ⚠️ แก้ URL ด้านล่างหลัง deploy Edge Function สำเร็จ
-        const AI_FUNCTION_URL = SUPABASE_URL + '/functions/v1/ai-assistant';
+        
+        // ✅ แก้ URL ให้ตรงกับ Edge Function ของคุณ
+        const AI_FUNCTION_URL = 'https://hecopmejblulnsnrmcmg.supabase.co/functions/v1/ai-assistant';
 
         const App = {
             user: null, profile: null, isGuest: false,
@@ -1366,7 +1363,6 @@
             // ============================================================
             // ===== 🤖 AI CORE: Supabase Edge Function + Real-time =====
             // ============================================================
-            // เรียก AI (streaming) → ส่ง callback ทีละ chunk
             callAI: async (mode, messages, onChunk) => {
                 if (!App.user) throw new Error('กรุณาเข้าสู่ระบบก่อนใช้ AI');
                 const { data: { session } } = await sb.auth.getSession();
@@ -1416,13 +1412,12 @@
                 if (!container) return;
                 if (!password) { container.innerHTML = ''; return; }
 
-                // แสดง loading ทันที
                 container.innerHTML = `<div class="password-analyzer-v2"><div class="pa-v2-skeleton"><div class="spinner"></div><span>✨ AI กำลังวิเคราะห์รหัสผ่าน...</span></div></div>`;
 
                 clearTimeout(App.pwTimers[context]);
                 App.pwTimers[context] = setTimeout(async () => {
                     try {
-                        const raw = await App.callAI('password', [{ role: 'user', content: password } ]);
+                        const raw = await App.callAI('password', [{ role: 'user', content: password }]);
                         let data;
                         try { data = JSON.parse(raw.replace(/```json|```/g, '').trim()); } 
                         catch(_) { data = { level: 'medium', score: 60, crackTime: 'ไม่ระบุ', advice: raw, summary: raw }; }
@@ -1473,7 +1468,7 @@
                     </div>`;
             },
 
-            // ===== AI WRITE HELP (ช่วยเขียนรายละเอียด) =====
+            // ===== AI WRITE HELP =====
             aiWriteHelp: async (fieldId, kind) => {
                 const el = document.getElementById(fieldId);
                 const draft = el.value.trim();
@@ -1491,7 +1486,6 @@
             // ===== AI DRAFT RESPONSE (Admin) =====
             aiDraftResponse: async (prefix) => {
                 const subject = document.getElementById('accept-title').value || 'คำร้อง';
-                const desc = document.getElementById('accept-detail').value || '';
                 const detail = prompt('สรุปผลการดำเนินการ (พิมพ์สั้นๆ ให้ AI ร่างเป็นข้อความทางการ):');
                 if (!detail) return;
                 const btn = document.querySelector(`[onclick="App.aiDraftResponse('${prefix}')"]`);
@@ -1505,7 +1499,7 @@
                 finally { if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> ✨ AI ร่าง'; } }
             },
 
-            // ===== AI SMART MATCHING (ของหาย ↔ ของพบ) =====
+            // ===== AI SMART MATCHING =====
             aiMatchItem: async (itemId) => {
                 if (App.matchCache[itemId]) return App.matchCache[itemId];
                 const { data: item } = await sb.from('items').select('*').eq('id', itemId).single();
@@ -1515,8 +1509,6 @@
                 if (!candidates || !candidates.length) return null;
                 const candText = candidates.map(c => `- [${c.id}] ${c.title}: ${c.description} @ ${c.location}`).join('\n');
                 try {
-                    const raw = await App.callAI('match', [{ role: 'user', content: `ของที่ต้องการจับคู่: ${item.title}: ${item.description} @ ${item.location}\n\nรายการที่เทียบ:\n${candText}` }]);
-                    // AI คืน similarity ตัวเดียว → ใช้เทียบทีละรายการแบบ batch
                     let best = null;
                     for (const c of candidates) {
                         try {
@@ -1561,7 +1553,6 @@
                 const botDiv = App.appendChat('bot', '✨ กำลังคิด');
                 botDiv.innerHTML += '<span class="typing-cursor"></span>';
                 try {
-                    // บริบท: รายการของหายล่าสุด (ให้ AI อ้างอิงข้อมูลจริง)
                     let contextHint = '';
                     if (/หา|ค้นหา|เจอ|พบ|ของ/i.test(text)) {
                         const { data: recent } = await sb.from('items').select('title, type, location, description').eq('status','active').order('created_at',{ascending:false}).limit(10);
@@ -1581,7 +1572,7 @@
                 } finally { App.chatBusy = false; btn.disabled = false; }
             },
 
-            // ===== AI SUMMARY (Admin reports) =====
+            // ===== AI SUMMARY =====
             aiSummarize: async (subject, description) => {
                 try {
                     const raw = await App.callAI('summarize', [{ role: 'user', content: `เรื่อง: ${subject}\nรายละเอียด: ${description}` }]);
@@ -1652,7 +1643,7 @@
                 document.querySelectorAll('.page-section').forEach(p=>p.classList.add('hidden'));
                 const t=document.getElementById(`page-${pageId}`); if(t)t.classList.remove('hidden');
                 document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
-                const a=document.querySelector(`.nav-btn[onclick="App.nav('${pageId}')" ]`); if(a)a.classList.add('active');
+                const a=document.querySelector(`.nav-btn[onclick="App.nav('${pageId}')"]`); if(a)a.classList.add('active');
                 window.scrollTo(0,0);
                 if(pageId==='home')App.renderHomePage();
                 if(pageId==='view-lost')App.loadLostItems();
@@ -1689,8 +1680,6 @@
             getProfileName: (id) => { const p=App.profilesCache[id]; if(!p)return'ไม่ระบุชื่อ'; return p.nickname?`${p.full_name} (${p.nickname})`:(p.full_name||'ไม่ระบุชื่อ'); },
             getProfileRole: (id) => App.profilesCache[id]?.role||'student',
             formatDateTime: (d) => { const dt=new Date(d); return `${dt.toLocaleDateString('th-TH')} ${dt.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น.`; },
-
-            // ===== รายการแจ้งเหตุ + AI MATCH BADGE =====
             loadLostItems: async () => {
                 const c=document.getElementById('lost-list');
                 c.innerHTML='<div style="text-align:center;padding:60px;"><div class="spinner" style="margin:0 auto;"></div></div>';
@@ -1718,7 +1707,6 @@
                             <div class="item-actions">${(isOwner||isAdmin)&&!App.isGuest?`<button class="btn btn-warning btn-sm" style="flex:1;" onclick="App.editItem('${item.id}')"><i class="fa-solid fa-pen"></i> แก้ไข</button><button class="btn btn-danger btn-sm" style="flex:1;" onclick="App.deleteItem('${item.id}')"><i class="fa-solid fa-trash"></i> ลบ</button>`:''}</div>
                         </div></div>`;
                     }).join('');
-                    // เรียก AI match แบบ async (ไม่บล็อก UI)
                     data.slice(0,6).forEach(item=>App.runMatchBadge(item.id));
                 }catch(err){ c.innerHTML='<div style="text-align:center;padding:60px;color:var(--danger);">เกิดข้อผิดพลาด</div>'; }
             },
@@ -1734,13 +1722,11 @@
             showMatchResult: (id) => {
                 const m=App.matchCache[id];
                 if(!m||!m.itemId){App.toast('info','ยังไม่มีผลจับคู่','');return;}
-                const {data:item}=sb.from('items').select('*').eq('id',m.itemId).single().then(()=>{});
                 sb.from('items').select('*').eq('id',m.itemId).single().then(({data})=>{
                     if(data){ App.openLightbox(data.image_url||'', ''); document.body.style.overflow=''; }
                     App.toast('info',`🤖 AI: ความคล้าย ${m.similarity}%`, m.reason||'');
                 });
             },
-
             loadNotificationsPage: async () => { if(App.isGuest){App.toast('warning','สิทธิ์ไม่เพียงพอ','');return;} const c=document.getElementById('notifications-list'); c.innerHTML='<div style="text-align:center;padding:40px;"><div class="spinner" style="margin:0 auto;"></div></div>'; try{ const {data:notifications,error}=await sb.from('notifications').select('*').eq('user_id',App.user.id).order('created_at',{ascending:false}); if(error)throw error; if(!notifications||!notifications.length){c.innerHTML='<div style="text-align:center;padding:60px;color:var(--text-muted);"><i class="fa-solid fa-bell-slash" style="font-size:64px;margin-bottom:16px;opacity:0.3;"></i><p>ไม่มีการแจ้งเตือน</p></div>';return;} c.innerHTML=notifications.map(n=>{ let icon,bc,tl; if(n.type==='admin_response'){icon='fa-circle-check';bc='success';tl='คำร้องได้รับการดำเนินการ';} else if(n.type==='admin_reject'){icon='fa-circle-xmark';bc='danger';tl='คำร้องถูกปฏิเสธ';} else if(n.type==='announcement'){icon='fa-bullhorn';bc='warning';tl='ประกาศจากผู้ดูแลระบบ';} else{icon='fa-bell';bc='';tl='แจ้งเตือน';} return `<div class="notification-card type-${n.type}" data-id="${n.id}"><div style="display:flex;align-items:flex-start;gap:12px;"><input type="checkbox" class="notif-checkbox" data-id="${n.id}" ${App.selectedNotifications.has(n.id)?'checked':''} onchange="App.toggleNotification('${n.id}')" style="margin-top:3px;cursor:pointer;"><div style="flex:1;"><div class="notification-header"><div class="notification-title-text"><span class="notif-badge ${bc}"><i class="fa-solid ${icon}"></i> ${tl}</span></div><div class="notification-time"><i class="fa-regular fa-clock"></i> ${App.formatDateTime(n.created_at)}</div></div>${n.title?`<div style="font-weight:600;margin-bottom:6px;font-size:14px;">${n.title}</div>`:''}${n.message?`<div class="notification-message">${n.message}</div>`:''}<div class="notification-actions"><button class="btn btn-outline btn-sm" onclick="App.deleteNotification('${n.id}')" style="width:auto;"><i class="fa-solid fa-trash"></i> ลบ</button></div></div></div></div>`; }).join(''); }catch(err){c.innerHTML='<div style="color:var(--danger);padding:20px;">ผิดพลาด: '+err.message+'</div>';} },
             toggleNotification:(id)=>{App.selectedNotifications.has(id)?App.selectedNotifications.delete(id):App.selectedNotifications.add(id);App.updateSelectAllUI();},
             toggleSelectAll:()=>{const cbs=document.querySelectorAll('.notif-checkbox');const all=cbs.length>0&&cbs.length===App.selectedNotifications.size;cbs.forEach(cb=>{const id=cb.getAttribute('data-id');if(all){cb.checked=false;App.selectedNotifications.delete(id);}else{cb.checked=true;App.selectedNotifications.add(id);}});App.updateSelectAllUI();},
@@ -1751,8 +1737,6 @@
             handleAnnouncement:async(e)=>{e.preventDefault();App.showLoading(true);try{const title=document.getElementById('announcement-title').value,content=document.getElementById('announcement-content').value,type=document.getElementById('announcement-type').value;let recipients=[];if(type==='all'){const {data:users}=await sb.from('profiles').select('id').neq('role','admin').neq('role','guest');recipients=(users||[]).map(u=>u.id);}else{recipients=Array.from(document.getElementById('announcement-users').selectedOptions).map(o=>o.value);}if(!recipients.length){App.toast('warning','ไม่มีผู้รับ','');App.showLoading(false);return;}const {error}=await sb.from('notifications').insert(recipients.map(id=>({user_id:id,type:'announcement',title,message:content,is_read:false})));if(error)throw error;App.toast('success','สำเร็จ',`ส่งถึง ${recipients.length} คน`);document.getElementById('form-announcement').reset();document.getElementById('user-selection').classList.add('hidden');}catch(err){App.toast('error','ส่งไม่สำเร็จ',err.message);}finally{App.showLoading(false);}},
             loadAdminPanel:async()=>{if(App.profile.role!=='admin'){App.toast('error','ไม่มีสิทธิ์','');App.nav('home');return;}await App.loadProfilesCache();await App.loadAdminReports();await App.loadAdminUsers();},
             switchMemberTab:(t)=>{App.currentMemberTab=t;document.querySelectorAll('.member-tab').forEach(x=>x.classList.remove('active'));document.querySelector(`.member-tab[data-tab="${t}"]`).classList.add('active');App.loadAdminUsers();},
-
-            // ===== Admin Reports + AI SUMMARY =====
             loadAdminReports:async()=>{const c=document.getElementById('admin-reports-list');c.innerHTML='<div style="text-align:center;padding:40px;grid-column:span 3;"><div class="spinner" style="margin:0 auto;"></div></div>';try{const {data:reports,error}=await sb.from('admin_reports').select('*').order('created_at',{ascending:false});if(error)throw error;if(!reports||!reports.length){c.innerHTML='<div style="text-align:center;padding:40px;color:var(--text-muted);grid-column:span 3;"><i class="fa-solid fa-inbox" style="font-size:48px;margin-bottom:16px;opacity:0.5;"></i><p>ไม่มีคำร้องขอ</p></div>';return;}c.innerHTML=reports.map(r=>{let badge=r.status==='pending'?'<span class="status-badge pending">รอดำเนินการ</span>':(r.status==='resolved'?'<span class="status-badge resolved">ดำเนินการแล้ว</span>':'<span class="status-badge rejected">ถูกปฏิเสธ</span>');return `<div class="admin-report-card">${r.image_url?`<img src="${r.image_url}" class="admin-report-image" onclick="App.openLightbox('${r.image_url}','รูปประกอบคำร้อง')">`:''}<div class="admin-report-content">${badge}<div class="ai-summary-box" id="aisum-${r.id}"><div class="ai-label"><i class="fa-solid fa-robot"></i> ✨ AI กำลังสรุป...</div></div><h3 class="admin-report-subject">${r.subject}</h3><div class="admin-report-meta"><i class="fa-solid fa-user"></i> ${App.getProfileName(r.user_id)}</div><div class="admin-report-meta"><i class="fa-regular fa-clock"></i> ${App.formatDateTime(r.created_at)}</div><p class="admin-report-desc">${r.description}</p>${r.admin_response?`<div class="admin-report-response"><strong><i class="fa-solid fa-check-circle"></i> ${r.admin_title||'ตอบกลับ'}:</strong><br>${r.admin_response}</div>`:''}<div class="admin-report-actions"><button class="btn btn-primary btn-sm" onclick="App.viewReportDetail('${r.id}')"><i class="fa-solid fa-eye"></i> ดูรายละเอียด</button>${r.status==='pending'?`<button class="btn btn-success btn-sm" onclick="App.openAdminAcceptModal('${r.id}')"><i class="fa-solid fa-hand-holding-heart"></i> รับเรื่อง</button>`:`<button class="btn btn-outline btn-sm" onclick="App.deleteAdminReportOwn('${r.id}')"><i class="fa-solid fa-trash"></i> ลบ</button>`}</div></div></div>`;}).join(''); reports.slice(0,5).forEach(r=>App.runAiSummary(r.id,r.subject,r.description)); }catch(err){c.innerHTML='<div style="color:var(--danger);padding:20px;grid-column:span 3;">ผิดพลาด: '+err.message+'</div>';}},
             runAiSummary:async(id,subject,desc)=>{const box=document.getElementById('aisum-'+id);if(!box)return;const s=await App.aiSummarize(subject,desc);if(s){box.innerHTML=`<div class="ai-label"><i class="fa-solid fa-robot"></i> ✨ AI สรุป (${s.category})</div><div class="ai-text">${s.summary}</div>`;}else{box.innerHTML='<div class="ai-label"><i class="fa-solid fa-robot"></i> AI ไม่พร้อม</div>';}},
             viewReportDetail:async(id)=>{try{const {data:r}=await sb.from('admin_reports').select('*').eq('id',id).single();let badge=r.status==='pending'?'<span class="status-badge pending">รอดำเนินการ</span>':(r.status==='resolved'?'<span class="status-badge resolved">ดำเนินการแล้ว</span>':'<span class="status-badge rejected">ถูกปฏิเสธ</span>');document.getElementById('report-detail-content').innerHTML=`<div style="margin-bottom:16px;"><h4 style="margin-bottom:8px;color:var(--text-muted);font-size:14px;">หัวข้อ:</h4><div style="background:var(--cream-50);padding:14px;border-radius:var(--radius);font-weight:600;">${r.subject}</div></div><div style="margin-bottom:16px;"><h4 style="margin-bottom:8px;color:var(--text-muted);font-size:14px;">รายละเอียด:</h4><div style="background:var(--cream-50);padding:14px;border-radius:var(--radius);white-space:pre-wrap;">${r.description}</div></div>${r.image_url?`<div style="margin-bottom:16px;"><h4 style="margin-bottom:8px;color:var(--text-muted);font-size:14px;">รูปภาพ:</h4><img src="${r.image_url}" style="max-width:100%;border-radius:var(--radius);cursor:zoom-in;" onclick="App.openLightbox('${r.image_url}','รูปประกอบคำร้อง')"></div>`:''}${r.admin_response?`<div style="margin-bottom:16px;"><h4 style="margin-bottom:8px;color:var(--success);">ผลการดำเนินการ:</h4><div style="background:#D1FAE5;padding:14px;border-radius:var(--radius);white-space:pre-wrap;"><strong>${r.admin_title||'ตอบกลับ'}:</strong><br>${r.admin_response}</div></div>`:''}<div style="margin-bottom:16px;">${badge}</div><div style="display:flex;gap:10px;flex-wrap:wrap;">${r.status==='pending'?`<button class="btn btn-success" onclick="App.openAdminAcceptModal('${r.id}');App.closeReportDetailModal();"><i class="fa-solid fa-hand-holding-heart"></i> รับเรื่อง</button>`:`<button class="btn btn-outline" onclick="App.deleteAdminReportOwn('${r.id}');App.closeReportDetailModal();"><i class="fa-solid fa-trash"></i> ลบ</button>`}<button class="btn btn-outline" onclick="App.closeReportDetailModal()"><i class="fa-solid fa-xmark"></i> ปิด</button></div>`;document.getElementById('admin-report-detail-modal').classList.remove('hidden');}catch(err){App.toast('error','โหลดไม่สำเร็จ',err.message);}},
