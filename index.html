@@ -73,7 +73,8 @@
         @keyframes zoomIn { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
         @keyframes shakeX { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
         @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes modalPop { 0% { opacity: 0; transform: scale(0.7); } 100% { opacity: 1; transform: scale(1); } }
+        @keyframes gradientFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes messageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: var(--border-light); border-radius: 4px; }
@@ -111,22 +112,6 @@
             position: relative;
             z-index: 1;
         }
-        
-        .version-badge {
-            position: absolute;
-            bottom: 12px;
-            right: 16px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
-            z-index: 2;
-        }
-        .version-badge::before { content: '🔒 '; }
         
         .auth-header { text-align: center; margin-bottom: 24px; }
         .auth-logo { 
@@ -190,7 +175,7 @@
             transition: var(--transition); 
             background: var(--border-light);
         }
-        .role-option-card i { font-size: clamp(22px, 5vw, 28px); margin-bottom: 6px; color: var(--text-muted); transition: var(--transition); }
+        .role-option-card i { font-size: clamp(22px, 5vw, 28px); margin-bottom: 6px; color: var(--text-muted); }
         .role-option-card .role-name { font-weight: 700; font-size: clamp(13px, 3vw, 15px); color: var(--text-secondary); }
         .role-option-card .role-desc { font-size: clamp(10px, 2.5vw, 11px); color: var(--text-muted); margin-top: 2px; }
         .role-option input[value="student"]:checked + .role-option-card { border-color: var(--student-blue); background: #EFF6FF; }
@@ -301,6 +286,7 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
+        .header-right { display: flex; align-items: center; gap: 12px; }
         .header-notification-btn { 
             position: relative; 
             background: rgba(255,255,255,0.2); 
@@ -330,6 +316,24 @@
         }
         .notification-dot.active { display: block; }
 
+        /* NEW: Version Badge in Header */
+        .header-version-badge {
+            background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: clamp(10px, 2.5vw, 12px);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .header-version-badge i { font-size: 10px; }
+
         .app-layout { display: flex; flex: 1; }
         .sidebar { 
             width: clamp(220px, 22vw, 280px); 
@@ -357,24 +361,25 @@
             align-items: center; 
             gap: clamp(8px, 1.5vw, 12px); 
             text-align: left;
+            position: relative;
         }
         .nav-btn:hover { background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); transform: translateX(4px); color: var(--primary); }
         .nav-btn.active { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; box-shadow: 0 4px 12px rgba(99,102,241,0.3); }
         .nav-btn i { font-size: clamp(14px, 3vw, 18px); width: clamp(18px, 4vw, 24px); }
         .nav-btn.disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
-        .nav-btn.coming-soon { position: relative; }
-        .nav-btn.coming-soon::after {
-            content: 'NEW';
+        .nav-btn .badge-count {
             position: absolute;
-            top: 6px;
-            right: 6px;
-            background: linear-gradient(135deg, var(--danger), var(--danger-dark));
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--danger);
             color: white;
-            font-size: 8px;
+            font-size: 10px;
             font-weight: 700;
-            padding: 2px 5px;
-            border-radius: 8px;
-            letter-spacing: 0.5px;
+            padding: 2px 7px;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
         }
 
         .main-content { flex: 1; padding: clamp(16px, 3vw, 32px); overflow-y: auto; min-width: 0; }
@@ -451,6 +456,276 @@
         .stat-value { font-size: clamp(26px, 6vw, 34px); font-weight: 700; color: var(--primary); margin-bottom: 6px; }
         .stat-label { font-size: clamp(11px, 2.5vw, 13px); color: var(--text-secondary); font-weight: 500; }
 
+        /* ===== CHAT PAGE ===== */
+        .chat-container {
+            max-width: min(900px, 95vw);
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 180px);
+            min-height: 500px;
+        }
+        
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .chat-header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .chat-header-title i { font-size: 22px; }
+        .chat-online-count {
+            font-size: 12px;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 10px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .chat-online-dot {
+            width: 8px;
+            height: 8px;
+            background: #4ADE80;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .chat-message {
+            display: flex;
+            gap: 10px;
+            max-width: 75%;
+            animation: messageIn 0.3s ease;
+        }
+        .chat-message.own {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+        
+        .chat-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+        }
+        
+        .chat-bubble {
+            background: white;
+            border-radius: 16px;
+            padding: 10px 14px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            position: relative;
+        }
+        .chat-message.own .chat-bubble {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+        }
+        
+        .chat-sender-name {
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .chat-message.own .chat-sender-name { color: rgba(255,255,255,0.9); }
+        .chat-sender-role {
+            font-size: 9px;
+            padding: 1px 6px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .chat-sender-role.student { background: var(--student-blue); color: white; }
+        .chat-sender-role.teacher { background: var(--teacher-red); color: white; }
+        .chat-sender-role.admin { background: var(--admin-gold); color: #000; }
+        
+        .chat-text {
+            font-size: 14px;
+            line-height: 1.5;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+        
+        .chat-media {
+            margin-top: 8px;
+            border-radius: 12px;
+            overflow: hidden;
+            max-width: 280px;
+        }
+        .chat-media img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            cursor: zoom-in;
+            border-radius: 12px;
+        }
+        .chat-media video {
+            width: 100%;
+            max-height: 300px;
+            border-radius: 12px;
+        }
+        
+        .chat-time {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            text-align: right;
+        }
+        .chat-message.own .chat-time { color: rgba(255,255,255,0.7); }
+        
+        .chat-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+        .chat-empty i { font-size: 64px; margin-bottom: 16px; opacity: 0.3; }
+        .chat-empty p { font-size: 16px; }
+        
+        .chat-input-area {
+            padding: 16px 20px;
+            background: white;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+        .chat-input-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .chat-input-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .chat-textarea {
+            flex: 1;
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: none;
+            min-height: 42px;
+            max-height: 120px;
+            transition: var(--transition);
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .chat-textarea:focus { outline: none; border-color: var(--primary); }
+        
+        .chat-media-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: white;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .chat-media-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-50); }
+        
+        .chat-send-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+        }
+        .chat-send-btn:hover { transform: scale(1.05); box-shadow: 0 6px 16px rgba(99,102,241,0.4); }
+        .chat-send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        
+        .chat-preview {
+            display: flex;
+            gap: 8px;
+            padding: 8px;
+            background: var(--border-light);
+            border-radius: 12px;
+            align-items: center;
+        }
+        .chat-preview-item {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+        }
+        .chat-preview-item img, .chat-preview-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .chat-preview-remove {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--danger);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+        .chat-preview-name {
+            font-size: 12px;
+            color: var(--text-secondary);
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* ===== ITEMS GRID ===== */
         .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: clamp(16px, 3vw, 24px); }
         .item-card { 
             background: white; 
@@ -604,55 +879,6 @@
             flex-shrink: 0;
         }
         .modal-close:hover { color: var(--danger); background: var(--danger-50); }
-
-        /* ===== COMING SOON MODAL ===== */
-        .coming-soon-modal .modal-content {
-            max-width: min(420px, 90vw);
-            text-align: center;
-            padding: clamp(32px, 6vw, 48px);
-        }
-        .coming-soon-icon {
-            width: 100px;
-            height: 100px;
-            margin: 0 auto 20px;
-            background: linear-gradient(135deg, var(--warning-50), var(--warning-100));
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 4px solid var(--warning);
-            box-shadow: var(--shadow-lg);
-            animation: bounceIn 0.6s ease-out;
-        }
-        .coming-soon-icon i {
-            font-size: 48px;
-            color: var(--warning);
-        }
-        .coming-soon-title {
-            font-size: clamp(20px, 5vw, 24px);
-            font-weight: 700;
-            margin-bottom: 12px;
-            color: var(--text);
-        }
-        .coming-soon-desc {
-            font-size: clamp(13px, 3vw, 14px);
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin-bottom: 24px;
-        }
-        .coming-soon-timer {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            background: var(--primary-50);
-            border-radius: 20px;
-            font-size: 12px;
-            color: var(--primary-dark);
-            font-weight: 600;
-            margin-bottom: 20px;
-        }
-        .coming-soon-timer i { animation: spin 2s linear infinite; }
 
         /* ===== LIGHTBOX ===== */
         #lightbox-modal .modal-overlay { background: rgba(0,0,0,0.88); }
@@ -1024,6 +1250,8 @@
             .field-inline .btn { width: 100%; }
             .member-tabs { flex-wrap: wrap; }
             .member-tab { flex: 1; min-width: 120px; justify-content: center; }
+            .chat-container { height: calc(100vh - 140px); min-height: 400px; }
+            .chat-message { max-width: 85%; }
         }
         @media (max-width: 480px) {
             .btn { padding: 12px 18px; font-size: 13px; }
@@ -1034,6 +1262,7 @@
             .admin-report-actions { flex-direction: column; }
             .admin-report-actions .btn { width: 100%; }
             .suspend-options { grid-template-columns: 1fr 1fr; }
+            .chat-input-area { flex-wrap: wrap; }
         }
         @media (max-width: 360px) {
             .school-info p { display: none; }
@@ -1108,7 +1337,7 @@
                 <div class="form-group">
                     <label>อีเมล <span class="req">*</span></label>
                     <input type="email" id="reg-email" class="form-control" placeholder="00000@hwp.ac.th" required autocomplete="off" data-lpignored="true" oninput="App.validateStudentEmail(this.value)">
-                    <div class="field-hint" id="email-hint"><i class="fa-solid fa-circle-info"></i> นักเรียนต้องใช้รูปแบบ <strong>xxxxx@hwp.ac.th</strong> (x = 00000 ถึง 99999)</div>
+                    <div class="field-hint" id="email-hint"><i class="fa-solid fa-circle-info"></i> นักเรียนต้องใช้รูปแบบ <strong>xxxxx@hwp.ac.th</strong></div>
                 </div>
 
                 <div class="form-row">
@@ -1145,8 +1374,6 @@
                 <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> สมัครบัญชี</button>
                 <div class="auth-switch">มีบัญชีแล้ว? <a onclick="App.toggleAuth('login')">เข้าสู่ระบบ</a></div>
             </form>
-            
-            <div class="version-badge">V_1.2.0H</div>
         </div>
     </div>
 
@@ -1161,6 +1388,11 @@
                 </div>
             </div>
             <div class="header-right">
+                <!-- NEW: Version Badge in Header -->
+                <div class="header-version-badge">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>V_1.21H</span>
+                </div>
                 <button class="header-notification-btn" onclick="App.nav('notifications')" title="การแจ้งเตือน">
                     <i class="fa-solid fa-bell"></i>
                     <span class="notification-dot" id="notification-dot"></span>
@@ -1173,9 +1405,10 @@
                 <button class="nav-btn active" onclick="App.nav('home')"><i class="fa-solid fa-house"></i><span>หน้าหลัก</span></button>
                 <button class="nav-btn" id="nav-report" onclick="App.nav('report')"><i class="fa-solid fa-circle-exclamation"></i><span>หน้าแจ้งเหตุ</span></button>
                 <button class="nav-btn" onclick="App.nav('view-lost')"><i class="fa-solid fa-magnifying-glass"></i><span>รายการแจ้งเหตุ</span></button>
-                <!-- NEW: Coming Soon Button -->
-                <button class="nav-btn coming-soon" id="nav-coming-soon" onclick="App.showComingSoon()">
-                    <i class="fa-solid fa-clock"></i><span>ฟีเจอร์ใหม่</span>
+                <!-- CHANGED: From "ฟีเจอร์ใหม่" to "ข่าวสาร" with chat badge -->
+                <button class="nav-btn" id="nav-chat" onclick="App.nav('chat')">
+                    <i class="fa-solid fa-comments"></i><span>ข่าวสาร</span>
+                    <span class="badge-count hidden" id="chat-badge">0</span>
                 </button>
                 <button class="nav-btn hidden" id="admin-nav-btn" onclick="App.nav('admin')"><i class="fa-solid fa-shield-halved"></i><span>แผงควบคุม Admin</span></button>
                 <div style="flex: 1;"></div>
@@ -1346,6 +1579,47 @@
                     <div id="lost-list" class="items-grid"></div>
                 </div>
 
+                <!-- NEW: CHAT PAGE -->
+                <div id="page-chat" class="page-section hidden fade-in">
+                    <div class="page-header">
+                        <button class="back-btn" onclick="App.nav('home')"><i class="fa-solid fa-arrow-left"></i></button>
+                        <h2 class="page-title">ข่าวสาร</h2>
+                    </div>
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <div class="chat-header-title">
+                                <i class="fa-solid fa-comments"></i>
+                                <span>ห้องแชทสาธารณะ</span>
+                            </div>
+                            <div class="chat-online-count">
+                                <div class="chat-online-dot"></div>
+                                <span id="chat-online-text">กำลังเชื่อมต่อ...</span>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="chat-empty">
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+                                <p>กำลังโหลดข้อความ...</p>
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <div class="chat-input-wrapper">
+                                <div class="chat-input-row">
+                                    <button class="chat-media-btn" onclick="document.getElementById('chat-file-input').click()" title="แนบรูปภาพ/วิดีโอ">
+                                        <i class="fa-solid fa-paperclip"></i>
+                                    </button>
+                                    <input type="file" id="chat-file-input" accept="image/png,image/jpeg,video/mp4" class="hidden">
+                                    <textarea class="chat-textarea" id="chat-input" placeholder="พิมพ์ข้อความ..." rows="1" oninput="App.autoResizeChatInput(this)"></textarea>
+                                    <button class="chat-send-btn" id="chat-send-btn" onclick="App.sendChatMessage()" title="ส่ง">
+                                        <i class="fa-solid fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                                <div id="chat-preview-container" class="hidden"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="page-notifications" class="page-section hidden fade-in">
                     <div class="notification-page-header">
                         <div style="display:flex; align-items:center; gap:16px;">
@@ -1422,6 +1696,25 @@
                                 </button>
                             </div>
                             <div id="admin-users-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- NEW: Chat Management for Admin -->
+                    <div class="card">
+                        <div class="admin-section" style="background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); border: 2px solid var(--primary-light);">
+                            <h3 style="color: var(--primary-dark);"><i class="fa-solid fa-comments"></i> จัดการข่าวสาร</h3>
+                            <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+                                <div style="flex: 1; min-width: 200px;">
+                                    <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 4px;">จำนวนข้อความทั้งหมด</div>
+                                    <div style="font-size: 28px; font-weight: 700; color: var(--primary);" id="admin-chat-count">0</div>
+                                </div>
+                                <button class="btn btn-danger" style="max-width: 250px;" onclick="App.clearAllChat()">
+                                    <i class="fa-solid fa-trash-can"></i> ล้างช่องแชททั้งหมด
+                                </button>
+                            </div>
+                            <div class="field-hint warn" style="margin-top: 12px;">
+                                <i class="fa-solid fa-triangle-exclamation"></i> การล้างแชทจะลบข้อความทั้งหมดออกจากระบบอย่างถาวร
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1564,27 +1857,6 @@
                 <button class="lightbox-close" onclick="App.closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
                 <img src="" id="lightbox-image" class="lightbox-img" alt="Preview">
                 <div class="lightbox-caption" id="lightbox-caption"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- COMING SOON MODAL -->
-    <div id="coming-soon-modal" class="hidden coming-soon-modal">
-        <div class="modal-overlay" onclick="App.closeComingSoon(event)">
-            <div class="modal-content" onclick="event.stopPropagation()">
-                <div class="coming-soon-icon">
-                    <i class="fa-solid fa-hourglass-half"></i>
-                </div>
-                <h3 class="coming-soon-title">ยังไม่พร้อมใช้งาน</h3>
-                <p class="coming-soon-desc">ฟีเจอร์นี้กำลังอยู่ในระหว่างการพัฒนา<br>โปรดติดตามการอัปเดตในเวอร์ชันถัดไป</p>
-                <div class="coming-soon-timer" id="coming-soon-timer">
-                    <i class="fa-solid fa-spinner"></i>
-                    <span>สามารถกดได้อีกใน <strong id="coming-soon-countdown">2</strong> วินาที</span>
-                </div>
-                <br>
-                <button class="btn btn-outline" onclick="App.closeComingSoon()" id="coming-soon-close-btn">
-                    <i class="fa-solid fa-xmark"></i> ปิด
-                </button>
             </div>
         </div>
     </div>
@@ -1804,14 +2076,12 @@
             selectedNotifications: new Set(), realtimeChannels: [],
             devToolsCheckInterval: null, devToolsDetected: false,
             regRole: 'student', currentMemberTab: 'student',
-            
-            // NEW: Coming Soon Debounce
-            comingSoonLastClick: 0,
-            comingSoonDebounceMs: 2000,
-            comingSoonCountdownInterval: null,
-            
-            // NEW: Page State Persistence
             currentPageId: 'home',
+            
+            // Chat state
+            chatMessages: [],
+            chatChannel: null,
+            chatPendingMedia: null,
 
             init: async () => {
                 try {
@@ -1823,7 +2093,6 @@
                         if (App.profile) { 
                             App.showApp(); 
                             App.setupRealtime();
-                            // Restore last page from sessionStorage
                             const savedPage = sessionStorage.getItem('lastPage');
                             if (savedPage && savedPage !== 'home') {
                                 setTimeout(() => App.nav(savedPage), 100);
@@ -1853,18 +2122,6 @@
                     }
                 });
 
-                // Handle browser back/forward
-                window.addEventListener('popstate', (e) => {
-                    if (e.state && e.state.page) {
-                        App.nav(e.state.page, true);
-                    }
-                });
-
-                // Handle tab visibility change (don't reset)
-                document.addEventListener('visibilitychange', () => {
-                    // Do nothing - preserve current state
-                });
-
                 App.generateGradeOptions();
                 App.setupPhoneInputMask();
                 App.initSecurityMeasures();
@@ -1873,6 +2130,34 @@
                     radio.addEventListener('change', (e) => {
                         document.getElementById('custom-days-group').classList.toggle('hidden', e.target.value !== 'custom');
                     });
+                });
+
+                // Chat file input
+                document.getElementById('chat-file-input').addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        App.chatPendingMedia = file;
+                        const url = URL.createObjectURL(file);
+                        const isVideo = file.type.startsWith('video/');
+                        document.getElementById('chat-preview-container').classList.remove('hidden');
+                        document.getElementById('chat-preview-container').innerHTML = `
+                            <div class="chat-preview">
+                                <div class="chat-preview-item">
+                                    ${isVideo ? `<video src="${url}"></video>` : `<img src="${url}">`}
+                                </div>
+                                <div class="chat-preview-name">${file.name}</div>
+                                <button class="chat-preview-remove" onclick="App.clearChatPreview()"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                        `;
+                    }
+                });
+
+                // Enter to send (Shift+Enter for new line)
+                document.getElementById('chat-input').addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        App.sendChatMessage();
+                    }
                 });
             },
 
@@ -1908,7 +2193,6 @@
                 window.location.href = 'https://www.youtube.com/watch?v=GBIIQ0kP15E';
             },
 
-            // ===== EMAIL VALIDATION FOR STUDENTS =====
             validateStudentEmail: (email) => {
                 const emailInput = document.getElementById('reg-email');
                 const emailHint = document.getElementById('email-hint');
@@ -1924,7 +2208,7 @@
                 if (!email) {
                     emailInput.classList.remove('error', 'valid');
                     emailHint.className = 'field-hint';
-                    emailHint.innerHTML = '<i class="fa-solid fa-circle-info"></i> นักเรียนต้องใช้รูปแบบ <strong>xxxxx@hwp.ac.th</strong> (x = 00000 ถึง 99999)';
+                    emailHint.innerHTML = '<i class="fa-solid fa-circle-info"></i> นักเรียนต้องใช้รูปแบบ <strong>xxxxx@hwp.ac.th</strong>';
                     return false;
                 }
                 
@@ -1942,7 +2226,7 @@
                 emailInput.classList.remove('valid');
                 emailInput.classList.add('error');
                 emailHint.className = 'field-hint error';
-                emailHint.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> ต้องเป็นตัวเลข 5 หลัก (00000-99999) ตามด้วย @hwp.ac.th';
+                emailHint.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> ต้องเป็นตัวเลข 5 หลักตามด้วย @hwp.ac.th';
                 return false;
             },
 
@@ -1959,7 +2243,7 @@
                     studentOnly.classList.remove('hidden');
                     emailInput.placeholder = '00000@hwp.ac.th';
                     emailHint.className = 'field-hint';
-                    emailHint.innerHTML = '<i class="fa-solid fa-circle-info"></i> นักเรียนต้องใช้รูปแบบ <strong>xxxxx@hwp.ac.th</strong> (x = 00000 ถึง 99999)';
+                    emailHint.innerHTML = '<i class="fa-solid fa-circle-info"></i> นักเรียนต้องใช้รูปแบบ <strong>xxxxx@hwp.ac.th</strong>';
                     gradeLabel.innerHTML = 'ระดับชั้น <span class="req">*</span>';
                     document.getElementById('homeroom-label').innerHTML = 'ห้อง Homeroom <span class="req">*</span>';
                 } else {
@@ -1970,66 +2254,6 @@
                     gradeLabel.innerHTML = 'ชั้นที่ประจำ <span class="req">*</span>';
                     document.getElementById('homeroom-label').innerHTML = 'ห้อง Homeroom <span class="req">*</span>';
                 }
-            },
-
-            // ===== NEW: COMING SOON MODAL WITH DEBOUNCE =====
-            showComingSoon: () => {
-                const now = Date.now();
-                const timeSinceLastClick = now - App.comingSoonLastClick;
-                
-                if (timeSinceLastClick < App.comingSoonDebounceMs) {
-                    // Still in debounce period - show remaining time
-                    const remaining = Math.ceil((App.comingSoonDebounceMs - timeSinceLastClick) / 1000);
-                    App.toast('warning', 'รอสักครู่', `กรุณารออีก ${remaining} วินาที`);
-                    return;
-                }
-                
-                App.comingSoonLastClick = now;
-                
-                const modal = document.getElementById('coming-soon-modal');
-                const countdownEl = document.getElementById('coming-soon-countdown');
-                const timerEl = document.getElementById('coming-soon-timer');
-                const closeBtn = document.getElementById('coming-soon-close-btn');
-                
-                modal.classList.remove('hidden');
-                timerEl.classList.remove('hidden');
-                closeBtn.disabled = true;
-                closeBtn.style.opacity = '0.5';
-                closeBtn.style.cursor = 'not-allowed';
-                
-                let secondsLeft = 2;
-                countdownEl.textContent = secondsLeft;
-                
-                // Clear previous interval
-                if (App.comingSoonCountdownInterval) {
-                    clearInterval(App.comingSoonCountdownInterval);
-                }
-                
-                App.comingSoonCountdownInterval = setInterval(() => {
-                    secondsLeft--;
-                    countdownEl.textContent = secondsLeft;
-                    
-                    if (secondsLeft <= 0) {
-                        clearInterval(App.comingSoonCountdownInterval);
-                        App.comingSoonCountdownInterval = null;
-                        timerEl.classList.add('hidden');
-                        closeBtn.disabled = false;
-                        closeBtn.style.opacity = '1';
-                        closeBtn.style.cursor = 'pointer';
-                    }
-                }, 1000);
-            },
-
-            closeComingSoon: (event) => {
-                if (event && event.target !== event.currentTarget && event.target.id !== 'coming-soon-close-btn') return;
-                const closeBtn = document.getElementById('coming-soon-close-btn');
-                if (closeBtn.disabled) return;
-                
-                if (App.comingSoonCountdownInterval) {
-                    clearInterval(App.comingSoonCountdownInterval);
-                    App.comingSoonCountdownInterval = null;
-                }
-                document.getElementById('coming-soon-modal').classList.add('hidden');
             },
 
             openLightbox: (url, caption) => {
@@ -2069,6 +2293,30 @@
                             App.showNotificationToast(payload.new);
                         }).subscribe();
                     App.realtimeChannels.push(notifChannel);
+
+                    // NEW: Chat realtime
+                    const chatChannel = sb.channel('chat-changes')
+                        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_messages' }, (payload) => {
+                            App.chatMessages.push(payload.new);
+                            if (!document.getElementById('page-chat').classList.contains('hidden')) {
+                                App.renderChatMessage(payload.new);
+                                App.scrollToBottomChat();
+                            } else {
+                                // Update badge
+                                const badge = document.getElementById('chat-badge');
+                                const current = parseInt(badge.textContent || '0');
+                                badge.textContent = current + 1;
+                                badge.classList.remove('hidden');
+                            }
+                        })
+                        .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'chat_messages' }, () => {
+                            if (!document.getElementById('page-chat').classList.contains('hidden')) {
+                                App.loadChatMessages();
+                            }
+                        })
+                        .subscribe();
+                    App.realtimeChannels.push(chatChannel);
+                    App.chatChannel = chatChannel;
                 }
 
                 if (App.profile?.role === 'admin') {
@@ -2098,6 +2346,7 @@
             cleanupRealtime: () => {
                 App.realtimeChannels.forEach(c => sb.removeChannel(c));
                 App.realtimeChannels = [];
+                App.chatChannel = null;
                 if (App.devToolsCheckInterval) { clearInterval(App.devToolsCheckInterval); App.devToolsCheckInterval = null; }
             },
 
@@ -2147,7 +2396,7 @@
                 document.getElementById('guest-settings').classList.toggle('hidden', !App.isGuest);
                 document.getElementById('regular-settings').classList.toggle('hidden', App.isGuest);
                 document.getElementById('admin-nav-btn').classList.toggle('hidden', App.profile?.role !== 'admin');
-                // Don't force nav to home - let init() handle restoration
+                App.nav('home');
             },
 
             toggleAuth: (mode) => {
@@ -2164,16 +2413,15 @@
 
             goBack: () => { App.nav(App.previousPage || 'home'); },
 
-            // NEW: nav() with history state and sessionStorage
             nav: (pageId, skipHistory = false) => {
                 if (App.isGuest && !['home','view-lost','settings'].includes(pageId)) {
                     App.toast('warning', 'สิทธิ์ไม่เพียงพอ', 'ผู้เยี่ยมชมดูได้เฉพาะหน้ารายการแจ้งเหตุ'); return;
                 }
                 
                 const currentPage = document.querySelector('.page-section:not(.hidden)');
-                if (currentPage && pageId !== 'notifications') {
+                if (currentPage && pageId !== 'notifications' && pageId !== 'chat') {
                     const cur = currentPage.id.replace('page-','');
-                    if (cur !== 'notifications') App.previousPage = cur;
+                    if (cur !== 'notifications' && cur !== 'chat') App.previousPage = cur;
                 }
                 document.querySelectorAll('.page-section').forEach(p => p.classList.add('hidden'));
                 const target = document.getElementById(`page-${pageId}`);
@@ -2183,15 +2431,11 @@
                 if (active) active.classList.add('active');
                 window.scrollTo(0, 0);
                 
-                // Save current page
                 App.currentPageId = pageId;
                 sessionStorage.setItem('lastPage', pageId);
                 
-                // Push history state (only if not restoring)
                 if (!skipHistory) {
-                    try {
-                        history.pushState({ page: pageId }, '', `#${pageId}`);
-                    } catch (e) { /* ignore */ }
+                    try { history.pushState({ page: pageId }, '', `#${pageId}`); } catch (e) { }
                 }
                 
                 if (pageId === 'home') App.renderHomePage();
@@ -2199,6 +2443,7 @@
                 if (pageId === 'notifications') App.loadNotificationsPage();
                 if (pageId === 'admin') App.loadAdminPanel();
                 if (pageId === 'settings') App.loadSettingsData();
+                if (pageId === 'chat') App.loadChatPage();
                 App.loadUnreadNotifications();
             },
 
@@ -2304,6 +2549,181 @@
                 } catch (err) { console.error(err); }
             },
 
+            // ===== CHAT FUNCTIONS =====
+            loadChatPage: async () => {
+                if (App.isGuest) {
+                    App.toast('warning', 'สิทธิ์ไม่เพียงพอ', 'ผู้เยี่ยมชมไม่สามารถเข้าแชทได้');
+                    App.nav('home');
+                    return;
+                }
+                
+                // Clear badge
+                const badge = document.getElementById('chat-badge');
+                badge.textContent = '0';
+                badge.classList.add('hidden');
+                
+                await App.loadChatMessages();
+                
+                // Update online text
+                document.getElementById('chat-online-text').textContent = 'ออนไลน์';
+            },
+
+            loadChatMessages: async () => {
+                const container = document.getElementById('chat-messages');
+                try {
+                    const { data: messages, error } = await sb.from('chat_messages')
+                        .select('*')
+                        .order('created_at', { ascending: true })
+                        .limit(100);
+                    
+                    if (error) throw error;
+                    
+                    App.chatMessages = messages || [];
+                    
+                    if (App.chatMessages.length === 0) {
+                        container.innerHTML = `
+                            <div class="chat-empty">
+                                <i class="fa-regular fa-comment-dots"></i>
+                                <p>ยังไม่มีข้อความ เริ่มสนทนากันเลย!</p>
+                            </div>`;
+                        return;
+                    }
+                    
+                    container.innerHTML = '';
+                    App.chatMessages.forEach(msg => App.renderChatMessage(msg, false));
+                    App.scrollToBottomChat();
+                } catch (err) {
+                    container.innerHTML = `<div class="chat-empty"><i class="fa-solid fa-triangle-exclamation" style="color: var(--danger);"></i><p>เกิดข้อผิดพลาด: ${err.message}</p></div>`;
+                }
+            },
+
+            renderChatMessage: (msg, animate = true) => {
+                const container = document.getElementById('chat-messages');
+                const isOwn = msg.user_id === App.user?.id;
+                const time = new Date(msg.created_at).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+                
+                const avatarUrl = msg.user_avatar || `https://ui-avatars.com/api/?name=${(msg.user_name || 'U').charAt(0)}&background=6366F1&color=fff&size=80`;
+                
+                let mediaHtml = '';
+                if (msg.media_url) {
+                    if (msg.media_type === 'video') {
+                        mediaHtml = `<div class="chat-media"><video src="${msg.media_url}" controls></video></div>`;
+                    } else {
+                        mediaHtml = `<div class="chat-media"><img src="${msg.media_url}" onclick="App.openLightbox('${msg.media_url}', 'รูปภาพจาก ${msg.user_name}')"></div>`;
+                    }
+                }
+                
+                const div = document.createElement('div');
+                div.className = `chat-message ${isOwn ? 'own' : ''}`;
+                if (animate) div.style.animation = 'messageIn 0.3s ease';
+                div.innerHTML = `
+                    <img src="${avatarUrl}" class="chat-avatar" alt="${msg.user_name}">
+                    <div class="chat-bubble">
+                        <div class="chat-sender-name">
+                            ${msg.user_name || 'ไม่ระบุชื่อ'}
+                            <span class="chat-sender-role ${msg.user_role || 'student'}">${msg.user_role === 'admin' ? 'ผู้ดูแล' : (msg.user_role === 'teacher' ? 'ครู' : 'นักเรียน')}</span>
+                        </div>
+                        ${msg.message ? `<div class="chat-text">${msg.message}</div>` : ''}
+                        ${mediaHtml}
+                        <div class="chat-time">${time}</div>
+                    </div>
+                `;
+                container.appendChild(div);
+            },
+
+            scrollToBottomChat: () => {
+                const container = document.getElementById('chat-messages');
+                setTimeout(() => { container.scrollTop = container.scrollHeight; }, 100);
+            },
+
+            autoResizeChatInput: (el) => {
+                el.style.height = 'auto';
+                el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+            },
+
+            clearChatPreview: () => {
+                App.chatPendingMedia = null;
+                document.getElementById('chat-preview-container').classList.add('hidden');
+                document.getElementById('chat-preview-container').innerHTML = '';
+                document.getElementById('chat-file-input').value = '';
+            },
+
+            sendChatMessage: async () => {
+                const input = document.getElementById('chat-input');
+                const text = input.value.trim();
+                const media = App.chatPendingMedia;
+                
+                if (!text && !media) {
+                    App.toast('warning', 'ไม่มีเนื้อหา', 'กรุณาพิมพ์ข้อความหรือแนบไฟล์');
+                    return;
+                }
+                
+                const sendBtn = document.getElementById('chat-send-btn');
+                sendBtn.disabled = true;
+                
+                try {
+                    let media_url = null;
+                    let media_type = null;
+                    
+                    if (media) {
+                        const ext = media.name.split('.').pop();
+                        const fileName = `chat_${App.user.id}_${Date.now()}.${ext}`;
+                        const { error: uploadError } = await sb.storage.from('chat-media').upload(fileName, media);
+                        if (uploadError) {
+                            // If bucket doesn't exist, try item-images
+                            const { error: uploadError2 } = await sb.storage.from('item-images').upload(fileName, media);
+                            if (uploadError2) throw uploadError2;
+                        }
+                        const { data } = sb.storage.from('item-images').getPublicUrl(fileName);
+                        media_url = data.publicUrl;
+                        media_type = media.type.startsWith('video/') ? 'video' : 'image';
+                    }
+                    
+                    const { error } = await sb.from('chat_messages').insert({
+                        user_id: App.user.id,
+                        user_name: App.profile.full_name || 'ไม่ระบุชื่อ',
+                        user_role: App.profile.role,
+                        user_avatar: App.profile.avatar_url,
+                        message: text || null,
+                        media_url: media_url,
+                        media_type: media_type
+                    });
+                    
+                    if (error) throw error;
+                    
+                    input.value = '';
+                    input.style.height = 'auto';
+                    App.clearChatPreview();
+                    
+                } catch (err) {
+                    App.toast('error', 'ส่งไม่สำเร็จ', err.message);
+                } finally {
+                    sendBtn.disabled = false;
+                }
+            },
+
+            clearAllChat: async () => {
+                if (App.profile.role !== 'admin') {
+                    App.toast('error', 'ไม่มีสิทธิ์', 'เฉพาะผู้ดูแลระบบเท่านั้น');
+                    return;
+                }
+                if (!confirm('⚠️ ยืนยันการล้างช่องแชททั้งหมด?\n\nการกระทำนี้ไม่สามารถย้อนกลับได้ ข้อความทั้งหมดจะถูกลบถาวร')) return;
+                if (!confirm('คุณแน่ใจจริงๆ หรือไม่? ข้อความทั้งหมดจะหายไป permanently')) return;
+                
+                App.showLoading(true);
+                try {
+                    const { error } = await sb.from('chat_messages').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+                    if (error) throw error;
+                    App.toast('success', 'สำเร็จ', 'ล้างช่องแชทเรียบร้อยแล้ว');
+                    App.loadChatMessages();
+                    document.getElementById('admin-chat-count').textContent = '0';
+                } catch (err) {
+                    App.toast('error', 'เกิดข้อผิดพลาด', err.message);
+                } finally {
+                    App.showLoading(false);
+                }
+            },
+
             handleLogin: async (e) => {
                 e.preventDefault(); App.showLoading(true);
                 try {
@@ -2330,7 +2750,7 @@
                 
                 if (role === 'student') {
                     if (!App.validateStudentEmail(email)) {
-                        App.toast('error', 'อีเมลไม่ถูกต้อง', 'นักเรียนต้องใช้รูปแบบ xxxxx@hwp.ac.th (x = 00000-99999)');
+                        App.toast('error', 'อีเมลไม่ถูกต้อง', 'นักเรียนต้องใช้รูปแบบ xxxxx@hwp.ac.th');
                         return;
                     }
                 } else {
@@ -2345,8 +2765,6 @@
                 if (!birthday) { App.toast('error', 'กรอกข้อมูลไม่ครบ', 'กรุณากรอกวันเกิด'); return; }
                 if (!/^\d{3}-\d{3}-\d{4}$/.test(phone)) { App.toast('error', 'เบอร์ไม่ถูกต้อง', 'กรุณาใส่เบอร์ในรูปแบบ 000-000-0000'); return; }
                 if (!password || password.length < 8) { App.toast('error', 'รหัสผ่านไม่ปลอดภัย', 'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร'); return; }
-
-                // REMOVED: Password strength warning - user takes responsibility
 
                 App.showLoading(true);
                 try {
@@ -2630,6 +3048,15 @@
                 await App.loadProfilesCache();
                 await App.loadAdminReports();
                 await App.loadAdminUsers();
+                await App.loadAdminChatCount();
+            },
+
+            loadAdminChatCount: async () => {
+                try {
+                    const { count } = await sb.from('chat_messages').select('*', { count: 'exact', head: true });
+                    const el = document.getElementById('admin-chat-count');
+                    if (el) el.textContent = count || 0;
+                } catch (err) { console.error(err); }
             },
 
             switchMemberTab: (tab) => {
@@ -3018,7 +3445,6 @@
             updatePassword: async () => {
                 const p = document.getElementById('settings-password').value;
                 if (!p || p.length < 8) { App.toast('error', 'ไม่ปลอดภัย', 'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร'); return; }
-                // REMOVED: Password strength check - user takes responsibility
                 App.showLoading(true);
                 try { 
                     const { error } = await sb.auth.updateUser({ password: p }); 
