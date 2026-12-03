@@ -316,7 +316,6 @@
         }
         .notification-dot.active { display: block; }
 
-        /* NEW: Version Badge in Header */
         .header-version-badge {
             background: rgba(255,255,255,0.25);
             backdrop-filter: blur(10px);
@@ -574,6 +573,17 @@
             word-break: break-word;
             white-space: pre-wrap;
         }
+        
+        /* NEW: Chat Link Styles */
+        .chat-link {
+            color: #2563EB;
+            text-decoration: underline;
+            word-break: break-all;
+            transition: var(--transition-fast);
+        }
+        .chat-link:hover { color: #1D4ED8; }
+        .chat-message.own .chat-link { color: #BFDBFE; }
+        .chat-message.own .chat-link:hover { color: #DBEAFE; }
         
         .chat-media {
             margin-top: 8px;
@@ -1349,7 +1359,8 @@
                     </div>
                     <div class="form-group">
                         <label id="homeroom-label">ห้อง Homeroom <span class="req">*</span></label>
-                        <input type="text" id="reg-homeroom" class="form-control" placeholder="เช่น 101, 205" required autocomplete="off">
+                        <input type="text" id="reg-homeroom" class="form-control" placeholder="XXX (เช่น 101)" maxlength="3" required autocomplete="off" inputmode="numeric">
+                        <div class="field-hint warn"><i class="fa-solid fa-triangle-exclamation"></i> บังคับตัวเลข 3 หลัก (XXX)</div>
                     </div>
                 </div>
 
@@ -1388,10 +1399,9 @@
                 </div>
             </div>
             <div class="header-right">
-                <!-- NEW: Version Badge in Header -->
                 <div class="header-version-badge">
                     <i class="fa-solid fa-lock"></i>
-                    <span>V_1.21H</span>
+                    <span>V_1.3.0</span>
                 </div>
                 <button class="header-notification-btn" onclick="App.nav('notifications')" title="การแจ้งเตือน">
                     <i class="fa-solid fa-bell"></i>
@@ -1405,7 +1415,6 @@
                 <button class="nav-btn active" onclick="App.nav('home')"><i class="fa-solid fa-house"></i><span>หน้าหลัก</span></button>
                 <button class="nav-btn" id="nav-report" onclick="App.nav('report')"><i class="fa-solid fa-circle-exclamation"></i><span>หน้าแจ้งเหตุ</span></button>
                 <button class="nav-btn" onclick="App.nav('view-lost')"><i class="fa-solid fa-magnifying-glass"></i><span>รายการแจ้งเหตุ</span></button>
-                <!-- CHANGED: From "ฟีเจอร์ใหม่" to "ข่าวสาร" with chat badge -->
                 <button class="nav-btn" id="nav-chat" onclick="App.nav('chat')">
                     <i class="fa-solid fa-comments"></i><span>ข่าวสาร</span>
                     <span class="badge-count hidden" id="chat-badge">0</span>
@@ -1579,7 +1588,7 @@
                     <div id="lost-list" class="items-grid"></div>
                 </div>
 
-                <!-- NEW: CHAT PAGE -->
+                <!-- CHAT PAGE -->
                 <div id="page-chat" class="page-section hidden fade-in">
                     <div class="page-header">
                         <button class="back-btn" onclick="App.nav('home')"><i class="fa-solid fa-arrow-left"></i></button>
@@ -1609,7 +1618,7 @@
                                         <i class="fa-solid fa-paperclip"></i>
                                     </button>
                                     <input type="file" id="chat-file-input" accept="image/png,image/jpeg,video/mp4" class="hidden">
-                                    <textarea class="chat-textarea" id="chat-input" placeholder="พิมพ์ข้อความ..." rows="1" oninput="App.autoResizeChatInput(this)"></textarea>
+                                    <textarea class="chat-textarea" id="chat-input" placeholder="พิมพ์ข้อความ... (ลิงก์จะคลิกได้โดยอัตโนมัติ)" rows="1" oninput="App.autoResizeChatInput(this)"></textarea>
                                     <button class="chat-send-btn" id="chat-send-btn" onclick="App.sendChatMessage()" title="ส่ง">
                                         <i class="fa-solid fa-paper-plane"></i>
                                     </button>
@@ -1699,7 +1708,6 @@
                         </div>
                     </div>
 
-                    <!-- NEW: Chat Management for Admin -->
                     <div class="card">
                         <div class="admin-section" style="background: linear-gradient(135deg, var(--primary-50), var(--primary-100)); border: 2px solid var(--primary-light);">
                             <h3 style="color: var(--primary-dark);"><i class="fa-solid fa-comments"></i> จัดการข่าวสาร</h3>
@@ -1772,11 +1780,12 @@
                                             </div>
                                         </div>
                                         <div class="field-block">
-                                            <label>ห้อง Homeroom</label>
+                                            <label>ห้อง Homeroom (3 หลัก)</label>
                                             <div class="field-inline">
-                                                <input type="text" id="settings-homeroom" class="form-control" placeholder="เช่น 101, 205" autocomplete="off">
+                                                <input type="text" id="settings-homeroom" class="form-control" placeholder="XXX (เช่น 101)" maxlength="3" inputmode="numeric" autocomplete="off">
                                                 <button class="btn btn-primary" onclick="App.updateHomeroom()"><i class="fa-solid fa-check"></i> บันทึก</button>
                                             </div>
+                                            <div class="field-hint warn"><i class="fa-solid fa-triangle-exclamation"></i> บังคับตัวเลข 3 หลัก (XXX)</div>
                                         </div>
                                         <div class="field-block">
                                             <label>ระดับชั้น</label>
@@ -1935,8 +1944,8 @@
                             <select id="edit-user-grade" class="form-control"><option value="">-</option></select>
                         </div>
                         <div class="form-group">
-                            <label>ห้อง Homeroom</label>
-                            <input type="text" id="edit-user-homeroom" class="form-control" placeholder="เช่น 101" autocomplete="off">
+                            <label>ห้อง Homeroom (3 หลัก)</label>
+                            <input type="text" id="edit-user-homeroom" class="form-control" placeholder="XXX" maxlength="3" inputmode="numeric" autocomplete="off">
                         </div>
                     </div>
                     <div class="form-group">
@@ -2077,8 +2086,6 @@
             devToolsCheckInterval: null, devToolsDetected: false,
             regRole: 'student', currentMemberTab: 'student',
             currentPageId: 'home',
-            
-            // Chat state
             chatMessages: [],
             chatChannel: null,
             chatPendingMedia: null,
@@ -2093,10 +2100,9 @@
                         if (App.profile) { 
                             App.showApp(); 
                             App.setupRealtime();
-                            const savedPage = sessionStorage.getItem('lastPage');
-                            if (savedPage && savedPage !== 'home') {
-                                setTimeout(() => App.nav(savedPage), 100);
-                            }
+                            // FIX #1: ฟื้นหน้าเดิมทันที ไม่มี flash
+                            const savedPage = sessionStorage.getItem('lastPage') || 'home';
+                            App.nav(savedPage, true);
                         }
                     } else { App.showAuth(); }
                 } catch (err) { console.error('Init error:', err); App.showAuth(); }
@@ -2108,10 +2114,8 @@
                             if (App.profile) { 
                                 App.showApp(); 
                                 App.setupRealtime();
-                                const savedPage = sessionStorage.getItem('lastPage');
-                                if (savedPage && savedPage !== 'home') {
-                                    setTimeout(() => App.nav(savedPage), 100);
-                                }
+                                const savedPage = sessionStorage.getItem('lastPage') || 'home';
+                                App.nav(savedPage, true);
                             }
                         });
                     } else if (event === 'SIGNED_OUT') {
@@ -2122,8 +2126,18 @@
                     }
                 });
 
+                // FIX #1: รองรับปุ่ม Back/Forward ของเบราว์เซอร์
+                window.addEventListener('popstate', (e) => {
+                    if (e.state && e.state.page) {
+                        App.nav(e.state.page, true);
+                    } else {
+                        App.nav(sessionStorage.getItem('lastPage') || 'home', true);
+                    }
+                });
+
                 App.generateGradeOptions();
                 App.setupPhoneInputMask();
+                App.setupHomeroomMask();  // FIX #3
                 App.initSecurityMeasures();
                 
                 document.querySelectorAll('input[name="suspend-duration"]').forEach(radio => {
@@ -2132,7 +2146,6 @@
                     });
                 });
 
-                // Chat file input
                 document.getElementById('chat-file-input').addEventListener('change', (e) => {
                     const file = e.target.files[0];
                     if (file) {
@@ -2152,7 +2165,6 @@
                     }
                 });
 
-                // Enter to send (Shift+Enter for new line)
                 document.getElementById('chat-input').addEventListener('keydown', (e) => {
                     if (e.key === 'Enter' && !e.shiftKey) {
                         e.preventDefault();
@@ -2192,6 +2204,36 @@
                 App.devToolsDetected = true;
                 window.location.href = 'https://www.youtube.com/watch?v=GBIIQ0kP15E';
             },
+
+            // FIX #3: Homeroom mask - บังคับตัวเลข 3 หลักเท่านั้น
+            setupHomeroomMask: () => {
+                ['reg-homeroom', 'settings-homeroom', 'edit-user-homeroom'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (!el) return;
+                    el.addEventListener('input', (e) => {
+                        let v = e.target.value.replace(/\D/g, '');
+                        if (v.length > 3) v = v.substring(0, 3);
+                        e.target.value = v;
+                        // real-time validation visual
+                        if (v.length === 3) {
+                            e.target.classList.remove('error');
+                            e.target.classList.add('valid');
+                        } else if (v.length > 0) {
+                            e.target.classList.remove('valid');
+                        } else {
+                            e.target.classList.remove('valid', 'error');
+                        }
+                    });
+                    el.addEventListener('blur', (e) => {
+                        if (e.target.value && !/^\d{3}$/.test(e.target.value)) {
+                            e.target.classList.add('error');
+                            e.target.classList.remove('valid');
+                        }
+                    });
+                });
+            },
+
+            validateHomeroom: (value) => /^\d{3}$/.test(value),
 
             validateStudentEmail: (email) => {
                 const emailInput = document.getElementById('reg-email');
@@ -2256,6 +2298,33 @@
                 }
             },
 
+            // FIX #2: HTML escape + Linkify
+            escapeHtml: (str) => {
+                if (!str) return '';
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            },
+
+            linkify: (text) => {
+                const escaped = App.escapeHtml(text);
+                // ตรวจจับ http:// หรือ https:// ตามด้วยตัวอักษรที่ไม่ใช่ช่องว่าง
+                return escaped.replace(/(https?:\/\/[^\s<]+)/g, (match) => {
+                    // ตัดเครื่องหมายวรรคตอนท้ายที่อาจไม่ใช่ส่วนหนึ่งของ URL
+                    let url = match;
+                    let trailing = '';
+                    const trailMatch = url.match(/([.,;:!?)\]]+)$/);
+                    if (trailMatch) {
+                        trailing = trailMatch[1];
+                        url = url.slice(0, -trailing.length);
+                    }
+                    return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="chat-link">${url}</a>${trailing}`;
+                });
+            },
+
             openLightbox: (url, caption) => {
                 document.getElementById('lightbox-image').src = url;
                 document.getElementById('lightbox-caption').textContent = caption || '';
@@ -2294,7 +2363,6 @@
                         }).subscribe();
                     App.realtimeChannels.push(notifChannel);
 
-                    // NEW: Chat realtime
                     const chatChannel = sb.channel('chat-changes')
                         .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_messages' }, (payload) => {
                             App.chatMessages.push(payload.new);
@@ -2302,7 +2370,6 @@
                                 App.renderChatMessage(payload.new);
                                 App.scrollToBottomChat();
                             } else {
-                                // Update badge
                                 const badge = document.getElementById('chat-badge');
                                 const current = parseInt(badge.textContent || '0');
                                 badge.textContent = current + 1;
@@ -2388,6 +2455,7 @@
 
             showAuth: () => { document.getElementById('page-auth').classList.remove('hidden'); document.getElementById('app-container').classList.add('hidden'); },
 
+            // FIX #1: showApp ไม่บังคับ nav('home') อีกต่อไป
             showApp: () => {
                 document.getElementById('page-auth').classList.add('hidden');
                 document.getElementById('app-container').classList.remove('hidden');
@@ -2396,7 +2464,6 @@
                 document.getElementById('guest-settings').classList.toggle('hidden', !App.isGuest);
                 document.getElementById('regular-settings').classList.toggle('hidden', App.isGuest);
                 document.getElementById('admin-nav-btn').classList.toggle('hidden', App.profile?.role !== 'admin');
-                App.nav('home');
             },
 
             toggleAuth: (mode) => {
@@ -2413,9 +2480,11 @@
 
             goBack: () => { App.nav(App.previousPage || 'home'); },
 
+            // FIX #1: nav มี fallback เมื่อถูกจำกัดสิทธิ์ (ไม่จอบน)
             nav: (pageId, skipHistory = false) => {
                 if (App.isGuest && !['home','view-lost','settings'].includes(pageId)) {
-                    App.toast('warning', 'สิทธิ์ไม่เพียงพอ', 'ผู้เยี่ยมชมดูได้เฉพาะหน้ารายการแจ้งเหตุ'); return;
+                    App.toast('warning', 'สิทธิ์ไม่เพียงพอ', 'ผู้เยี่ยมชมดูได้เฉพาะหน้ารายการแจ้งเหตุ'); 
+                    pageId = 'home'; // fallback แทนการ return
                 }
                 
                 const currentPage = document.querySelector('.page-section:not(.hidden)');
@@ -2557,14 +2626,12 @@
                     return;
                 }
                 
-                // Clear badge
                 const badge = document.getElementById('chat-badge');
                 badge.textContent = '0';
                 badge.classList.add('hidden');
                 
                 await App.loadChatMessages();
                 
-                // Update online text
                 document.getElementById('chat-online-text').textContent = 'ออนไลน์';
             },
 
@@ -2597,8 +2664,12 @@
                 }
             },
 
+            // FIX #2: ใช้ linkify + escapeHtml ในข้อความแชท
             renderChatMessage: (msg, animate = true) => {
                 const container = document.getElementById('chat-messages');
+                // กันข้อความซ้ำ (กรณี realtime + load พร้อมกัน)
+                if (container.querySelector(`[data-msg-id="${msg.id}"]`)) return;
+                
                 const isOwn = msg.user_id === App.user?.id;
                 const time = new Date(msg.created_at).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
                 
@@ -2609,21 +2680,24 @@
                     if (msg.media_type === 'video') {
                         mediaHtml = `<div class="chat-media"><video src="${msg.media_url}" controls></video></div>`;
                     } else {
-                        mediaHtml = `<div class="chat-media"><img src="${msg.media_url}" onclick="App.openLightbox('${msg.media_url}', 'รูปภาพจาก ${msg.user_name}')"></div>`;
+                        mediaHtml = `<div class="chat-media"><img src="${msg.media_url}" onclick="App.openLightbox('${msg.media_url}', 'รูปภาพจาก ${App.escapeHtml(msg.user_name)}')"></div>`;
                     }
                 }
                 
+                const messageHtml = msg.message ? `<div class="chat-text">${App.linkify(msg.message)}</div>` : '';
+                
                 const div = document.createElement('div');
                 div.className = `chat-message ${isOwn ? 'own' : ''}`;
-                if (animate) div.style.animation = 'messageIn 0.3s ease';
+                div.dataset.msgId = msg.id;
+                if (!animate) div.style.animation = 'none';
                 div.innerHTML = `
-                    <img src="${avatarUrl}" class="chat-avatar" alt="${msg.user_name}">
+                    <img src="${avatarUrl}" class="chat-avatar" alt="${App.escapeHtml(msg.user_name)}">
                     <div class="chat-bubble">
                         <div class="chat-sender-name">
-                            ${msg.user_name || 'ไม่ระบุชื่อ'}
+                            ${App.escapeHtml(msg.user_name || 'ไม่ระบุชื่อ')}
                             <span class="chat-sender-role ${msg.user_role || 'student'}">${msg.user_role === 'admin' ? 'ผู้ดูแล' : (msg.user_role === 'teacher' ? 'ครู' : 'นักเรียน')}</span>
                         </div>
-                        ${msg.message ? `<div class="chat-text">${msg.message}</div>` : ''}
+                        ${messageHtml}
                         ${mediaHtml}
                         <div class="chat-time">${time}</div>
                     </div>
@@ -2668,14 +2742,9 @@
                     if (media) {
                         const ext = media.name.split('.').pop();
                         const fileName = `chat_${App.user.id}_${Date.now()}.${ext}`;
-                        const { error: uploadError } = await sb.storage.from('chat-media').upload(fileName, media);
-                        if (uploadError) {
-                            // If bucket doesn't exist, try item-images
-                            const { error: uploadError2 } = await sb.storage.from('item-images').upload(fileName, media);
-                            if (uploadError2) throw uploadError2;
-                        }
-                        const { data } = sb.storage.from('item-images').getPublicUrl(fileName);
-                        media_url = data.publicUrl;
+                        const { error: uploadError } = await sb.storage.from('item-images').upload(fileName, media);
+                        if (uploadError) throw uploadError;
+                        media_url = sb.storage.from('item-images').getPublicUrl(fileName).data.publicUrl;
                         media_type = media.type.startsWith('video/') ? 'video' : 'image';
                     }
                     
@@ -2761,7 +2830,15 @@
                 }
                 
                 if (!grade) { App.toast('error', 'กรอกข้อมูลไม่ครบ', 'กรุณาเลือกระดับชั้น'); return; }
+                
+                // FIX #3: validation Homeroom 3 หลัก
                 if (!homeroom) { App.toast('error', 'กรอกข้อมูลไม่ครบ', 'กรุณากรอกห้อง Homeroom'); return; }
+                if (!App.validateHomeroom(homeroom)) {
+                    App.toast('error', 'Homeroom ไม่ถูกต้อง', 'ต้องเป็นตัวเลข 3 หลักเท่านั้น (เช่น 101)');
+                    document.getElementById('reg-homeroom').classList.add('error');
+                    return;
+                }
+                
                 if (!birthday) { App.toast('error', 'กรอกข้อมูลไม่ครบ', 'กรุณากรอกวันเกิด'); return; }
                 if (!/^\d{3}-\d{3}-\d{4}$/.test(phone)) { App.toast('error', 'เบอร์ไม่ถูกต้อง', 'กรุณาใส่เบอร์ในรูปแบบ 000-000-0000'); return; }
                 if (!password || password.length < 8) { App.toast('error', 'รหัสผ่านไม่ปลอดภัย', 'รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร'); return; }
@@ -2789,6 +2866,7 @@
                     App.toggleAuth('login');
                     document.getElementById('form-register').reset();
                     document.getElementById('reg-email').classList.remove('error', 'valid');
+                    document.getElementById('reg-homeroom').classList.remove('error', 'valid');
                     await sb.auth.signOut();
                 } catch (err) { App.toast('error', 'สมัครไม่สำเร็จ', err.message); }
                 finally { App.showLoading(false); }
@@ -3216,15 +3294,22 @@
             handleEditUser: async (e) => {
                 e.preventDefault();
                 const userId = document.getElementById('edit-user-id').value;
+                const homeroom = document.getElementById('edit-user-homeroom').value.trim();
                 const updateData = {
                     full_name: document.getElementById('edit-user-name').value.trim(),
                     email: document.getElementById('edit-user-email').value.trim(),
                     role: document.getElementById('edit-user-role').value,
                     grade_level: document.getElementById('edit-user-grade').value || null,
-                    homeroom: document.getElementById('edit-user-homeroom').value.trim() || null,
+                    homeroom: homeroom || null,
                     phone: document.getElementById('edit-user-phone').value.trim() || null
                 };
                 if (!updateData.full_name || !updateData.email) { App.toast('error', 'กรอกข้อมูลไม่ครบ', ''); return; }
+                // FIX #3: validate homeroom ถ้ามีค่า
+                if (homeroom && !App.validateHomeroom(homeroom)) {
+                    App.toast('error', 'Homeroom ไม่ถูกต้อง', 'ต้องเป็นตัวเลข 3 หลักเท่านั้น');
+                    document.getElementById('edit-user-homeroom').classList.add('error');
+                    return;
+                }
                 if (!confirm('ยืนยันการแก้ไขข้อมูลผู้ใช้?')) return;
                 App.showLoading(true);
                 try {
@@ -3421,15 +3506,22 @@
                 catch (err) { App.toast('error', 'ไม่สำเร็จ', err.message); }
                 finally { App.showLoading(false); }
             },
+            // FIX #3: updateHomeroom validate 3 หลัก
             updateHomeroom: async () => {
+                const v = document.getElementById('settings-homeroom').value.trim();
+                if (v && !App.validateHomeroom(v)) {
+                    App.toast('error', 'รูปแบบไม่ถูกต้อง', 'Homeroom ต้องเป็นตัวเลข 3 หลัก (เช่น 101)');
+                    document.getElementById('settings-homeroom').classList.add('error');
+                    return;
+                }
                 App.showLoading(true);
-                try { const v = document.getElementById('settings-homeroom').value.trim(); await sb.from('profiles').update({ homeroom: v || null }).eq('id', App.user.id); App.profile.homeroom = v; App.loadSettingsData(); App.toast('success', 'สำเร็จ', ''); }
+                try { await sb.from('profiles').update({ homeroom: v || null }).eq('id', App.user.id); App.profile.homeroom = v; App.loadSettingsData(); App.renderHomePage(); App.toast('success', 'สำเร็จ', 'บันทึกห้อง Homeroom แล้ว'); }
                 catch (err) { App.toast('error', 'ไม่สำเร็จ', err.message); }
                 finally { App.showLoading(false); }
             },
             updateGrade: async () => {
                 App.showLoading(true);
-                try { const v = document.getElementById('settings-grade').value; await sb.from('profiles').update({ grade_level: v || null }).eq('id', App.user.id); App.profile.grade_level = v; App.loadSettingsData(); App.toast('success', 'สำเร็จ', ''); }
+                try { const v = document.getElementById('settings-grade').value; await sb.from('profiles').update({ grade_level: v || null }).eq('id', App.user.id); App.profile.grade_level = v; App.loadSettingsData(); App.renderHomePage(); App.toast('success', 'สำเร็จ', ''); }
                 catch (err) { App.toast('error', 'ไม่สำเร็จ', err.message); }
                 finally { App.showLoading(false); }
             },
